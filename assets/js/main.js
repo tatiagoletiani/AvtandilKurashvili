@@ -1,0 +1,5 @@
+const menuButton=document.querySelector('.menu-button');const navLinks=document.querySelector('.nav-links');if(menuButton){menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>navLinks?.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const year=document.querySelector('[data-current-year]');if(year)year.textContent=new Date().getFullYear();
+const form=document.querySelector('#contact-form');if(form){form.addEventListener('submit',e=>{e.preventDefault();document.querySelector('#form-status').textContent='გმადლობთ. ეს სადემონსტრაციო ფორმაა და შეტყობინება არ იგზავნება. რეალური გაგზავნისთვის საჭიროა სერვისის დაკავშირება.';form.reset()})}

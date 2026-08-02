@@ -1,0 +1,1 @@
+const awardsRoot=document.querySelector('#awards');if(awardsRoot){awardsRoot.innerHTML=window.SITE_CONTENT.awards.map((a,i)=>`<article class="card ${i===0?'award-feature':''}"><p class="meta">${a.year}</p><h2>${a.name}</h2><p><strong>${a.institution}</strong></p><p>${a.explanation}</p><p class="meta">დაკავშირებული ღვაწლი: ${a.achievement}</p></article>`).join('')}
