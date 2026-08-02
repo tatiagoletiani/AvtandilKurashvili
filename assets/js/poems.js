@@ -1,0 +1,60 @@
+const poemList = document.querySelector("#poem-list");
+const reader = document.querySelector("#poetry-reader");
+const readerTitle = document.querySelector("#poetry-reader-title");
+const readerText = document.querySelector("#poetry-reader-text");
+const readerSource = document.querySelector("#poetry-reader-source");
+const readerPosition = document.querySelector("#reader-position");
+const poetryContent = window.SITE_CONTENT;
+let readerIndex = 0;
+let readerTrigger = null;
+
+poemList.innerHTML = poetryContent.poems
+  .map(
+    (poem, index) => `
+      <article class="poem-record reveal">
+        <p class="section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
+        <div>
+          <p class="meta">${poem.date} · ${poem.publication}</p>
+          <h2>${poem.title}</h2>
+          <p>${poem.description}</p>
+          <span class="verification-badge verification-${poem.verification}">${poetryContent.verificationLabels[poem.verification]}</span>
+        </div>
+        <button class="text-action poem-open" type="button" data-poem-index="${index}">კითხვის პანელში გახსნა →</button>
+      </article>
+    `,
+  )
+  .join("");
+
+const renderReader = () => {
+  const poem = poetryContent.poems[readerIndex];
+  readerTitle.textContent = poem.title;
+  readerText.textContent = poem.description;
+  readerSource.innerHTML = `<span class="verification-badge verification-${poem.verification}">${poetryContent.verificationLabels[poem.verification]}</span> ${poem.publication} · ${poem.source}`;
+  readerPosition.textContent = `${readerIndex + 1} / ${poetryContent.poems.length}`;
+};
+
+const moveReader = (direction) => {
+  readerIndex = (readerIndex + direction + poetryContent.poems.length) % poetryContent.poems.length;
+  renderReader();
+};
+
+poemList.querySelectorAll(".poem-open").forEach((button) => {
+  button.addEventListener("click", () => {
+    readerIndex = Number(button.dataset.poemIndex);
+    readerTrigger = button;
+    renderReader();
+    reader.showModal();
+  });
+});
+
+reader.querySelector(".dialog-close").addEventListener("click", () => reader.close());
+document.querySelector("#reader-previous").addEventListener("click", () => moveReader(-1));
+document.querySelector("#reader-next").addEventListener("click", () => moveReader(1));
+reader.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") moveReader(-1);
+  if (event.key === "ArrowRight") moveReader(1);
+});
+reader.addEventListener("click", (event) => {
+  if (event.target === reader) reader.close();
+});
+reader.addEventListener("close", () => readerTrigger?.focus());

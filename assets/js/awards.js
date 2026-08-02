@@ -1,1 +1,22 @@
-const awardsRoot=document.querySelector('#awards');if(awardsRoot){awardsRoot.innerHTML=window.SITE_CONTENT.awards.map((a,i)=>`<article class="card ${i===0?'award-feature':''}"><p class="meta">${a.year}</p><h2>${a.name}</h2><p><strong>${a.institution}</strong></p><p>${a.explanation}</p><p class="meta">დაკავშირებული ღვაწლი: ${a.achievement}</p></article>`).join('')}
+const awardsRoot = document.querySelector("#awards");
+const awardsContent = window.SITE_CONTENT;
+
+if (awardsRoot) {
+  awardsRoot.innerHTML = awardsContent.awards
+    .map(
+      (award, index) => `
+        <article class="card award-record ${index === 0 ? "award-feature" : ""}">
+          <p class="meta">${award.date} · ${award.category}</p>
+          <h2>${award.title}</h2>
+          <p><strong>${award.institution}</strong></p>
+          <p>${award.description}</p>
+          <p class="meta">დაკავშირებული ღვაწლი: ${award.achievement}</p>
+          <div class="record-source">
+            <span class="verification-badge verification-${award.verification}">${awardsContent.verificationLabels[award.verification]}</span>
+            <span>წყარო: ${award.source}</span>
+          </div>
+        </article>
+      `,
+    )
+    .join("");
+}

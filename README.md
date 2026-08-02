@@ -4,7 +4,11 @@ A responsive, multi-page static website starter for the Georgian writer Avtandil
 
 ## Visual concept
 
-The design follows a restrained literary-archive aesthetic: ivory paper backgrounds, charcoal text, muted burgundy, deep green, subtle gold, Georgian serif typography, generous spacing, and minimal motion. It is intended to resemble a cultural institution or curated author archive rather than a commercial landing page.
+The design follows a contemporary literary-house aesthetic: parchment and stone
+surfaces, ink-blue structure, restrained terracotta and olive accents, Georgian
+serif typography, asymmetric editorial grids, and accessible interaction. It is
+intended to resemble a cultural institution or curated author archive rather
+than a commercial product.
 
 ## Technology stack
 
@@ -21,6 +25,7 @@ This was chosen because you requested a beginner-friendly HTML/CSS/JavaScript st
 - `index.html` — home
 - `pages/biography.html` — biography and timeline
 - `pages/books.html` — filterable book catalogue
+- `pages/poems.html` — accessible short-excerpt poetry reader
 - `pages/awards.html` — awards and recognition
 - `pages/archive.html` — PDF archive
 - `pages/media.html` — gallery and lightbox
@@ -47,7 +52,12 @@ avtandil-kurashvili-website/
     ├── css/styles.css
     ├── js/
     │   ├── main.js
+    │   ├── home.js
+    │   ├── biography.js
     │   ├── catalogue.js
+    │   ├── poems.js
+    │   ├── press.js
+    │   ├── media.js
     │   ├── awards.js
     │   └── archive.js
     ├── images/
@@ -80,23 +90,34 @@ Then open `http://localhost:8000` in your browser.
 
 ## Replace text and structured content
 
-Books, awards, and PDF records are stored in:
+All collection-driven content is stored in:
 
 ```text
 data/content.js
 ```
 
-Edit the arrays named:
+Edit the collections named:
 
+- `biography`
 - `books`
+- `poems`
 - `awards`
-- `documents`
+- `press`
+- `media`
+- `archiveDocuments`
+- `quotations`
+- `statistics`
 
-Preserve quotation marks, commas, and braces. A JavaScript syntax error can stop the catalogue from rendering.
+Each content entry includes `title`, `date`, `category`, `description`, `source`,
+`sourceUrl`, and `verification`. Use one of these verification values:
 
-Biography, press, gallery captions, and contact details are currently edited directly in their corresponding HTML files.
+- `verified`
+- `needs-review`
+- `placeholder`
 
-All text in square brackets, such as `[წელი დასაზუსტებელია]`, is intentionally marked as placeholder content.
+Preserve quotation marks, commas, and braces. A JavaScript syntax error can stop
+the corresponding collection from rendering. Placeholder and review-required
+records are visibly labelled by the interface.
 
 ## Replace the portrait and book covers
 

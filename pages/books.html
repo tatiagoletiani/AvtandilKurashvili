@@ -1,1 +1,85 @@
-<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>წიგნები — ავთანდილ ყურაშვილი</title><meta name="description" content="ავთანდილ ყურაშვილის წიგნებისა და პუბლიკაციების კატალოგი."><meta property="og:title" content="წიგნები — ავთანდილ ყურაშვილი"><meta property="og:description" content="ავთანდილ ყურაშვილის წიგნებისა და პუბლიკაციების კატალოგი."><meta property="og:type" content="website"><meta property="og:locale" content="ka_GE"><meta property="og:image" content="../assets/images/portrait-placeholder.svg"><link rel="icon" href="../assets/images/favicon.svg"><link rel="stylesheet" href="../assets/css/styles.css"></head><body><a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a><header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a></nav></div></header><main id="main"><header class="page-hero"><div class="container"><p class="eyebrow">გამოცემათა კატალოგი</p><h1>წიგნები და პუბლიკაციები</h1><p class="prose">კატალოგი აგებულია მონაცემებზე დაფუძნებული ფორმით. თითოეული ჩანაწერი მარტივად იცვლება <code>data/content.js</code> ფაილში.</p></div></header><section><div class="container"><div class="notice">ყველა დროებითი ბიბლიოგრაფიული მონაცემი მონიშნულია კვადრატული ფრჩხილებით. საჯაროდ გამოქვეყნებამდე გადაამოწმეთ ეროვნული ბიბლიოთეკის კატალოგსა და გამოცემის სატიტულო გვერდებზე.</div><div class="filters" aria-label="წიგნების ფილტრები"><button class="active" data-filter="ყველა">ყველა</button><button data-filter="პოეზია">პოეზია</button><button data-filter="პროზა">პროზა</button><button data-filter="კრებული">კრებულები</button><button data-filter="რომანი">რომანი</button></div><div id="catalogue" class="catalogue"></div></div></section><script src="../data/content.js"></script><script src="../assets/js/catalogue.js"></script></main><footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer><script src="../assets/js/main.js"></script></body></html>
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>წიგნები — ავთანდილ ყურაშვილი</title>
+  <meta name="description" content="ავთანდილ ყურაშვილის წიგნებისა და პუბლიკაციების საძიებო კატალოგი.">
+  <meta property="og:title" content="წიგნები — ავთანდილ ყურაშვილი">
+  <meta property="og:description" content="ავთანდილ ყურაშვილის წიგნებისა და პუბლიკაციების კატალოგი.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
+  <link rel="icon" href="../assets/images/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="page-enter">
+  <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button>
+      <nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია">
+        <a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="container page-hero-grid">
+        <div><p class="eyebrow">გამოცემათა კატალოგი</p><h1>წიგნები და პუბლიკაციები</h1></div>
+        <p>მოძებნეთ სათაურით, გაფილტრეთ ჟანრითა და ათწლეულით, შემდეგ გახსენით სრული ბიბლიოგრაფიული აღწერა.</p>
+      </div>
+    </header>
+
+    <section class="catalogue-section">
+      <div class="container">
+        <div class="notice">დროებითი მონაცემები თვალსაჩინოდ არის მონიშნული. საჯაროდ გამოყენებამდე ჩანაწერი უნდა შედარდეს გამოცემის სატიტულო გვერდსა და სანდო კატალოგთან.</div>
+        <form id="catalogue-controls" class="catalogue-controls" role="search">
+          <label>
+            <span>ძიება სათაურით</span>
+            <input id="book-search" type="search" autocomplete="off" placeholder="შეიყვანეთ წიგნის სათაური">
+          </label>
+          <label>
+            <span>ჟანრი</span>
+            <select id="book-genre">
+              <option value="all">ყველა ჟანრი</option>
+              <option value="პოეზია">პოეზია</option>
+              <option value="პროზა">პროზა</option>
+            </select>
+          </label>
+          <label>
+            <span>ათწლეული</span>
+            <select id="book-decade">
+              <option value="all">ყველა ათწლეული</option>
+              <option value="1970">1970-იანი</option>
+              <option value="1980">1980-იანი</option>
+              <option value="1990">1990-იანი</option>
+              <option value="2020">2020-იანი</option>
+            </select>
+          </label>
+          <button class="button secondary" id="reset-catalogue" type="reset">გასუფთავება</button>
+        </form>
+        <p id="catalogue-status" class="results-status" role="status" aria-live="polite"></p>
+        <div id="catalogue" class="interactive-catalogue"></div>
+        <div id="catalogue-empty" class="empty-state" hidden>
+          <h2>ჩანაწერი ვერ მოიძებნა</h2>
+          <p>შეცვალეთ საძიებო სიტყვა ან ფილტრები.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="cover-dialog" class="cover-dialog" aria-labelledby="cover-dialog-title">
+    <button class="dialog-close" type="button" aria-label="ყდის გადიდებული ნახვის დახურვა">დახურვა ×</button>
+    <img id="cover-dialog-image" alt="">
+    <p id="cover-dialog-title"></p>
+  </dialog>
+
+  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
+  <script src="../data/content.js"></script>
+  <script src="../assets/js/catalogue.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
