@@ -2,8 +2,10 @@ const pressRoot = document.querySelector("#press-list");
 const pressStatus = document.querySelector("#press-status");
 const pressFilters = [...document.querySelectorAll("[data-press-filter]")];
 const pressContent = window.SITE_CONTENT;
-const pressReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let pressFilterTimer;
+const pressVerificationLabels = {
+  verified: "დადასტურებული",
+  "needs-review": "გადასამოწმებელია",
+};
 
 const renderPress = (category = "all") => {
   const entries = pressContent.press.filter((entry) => category === "all" || entry.category === category);
@@ -25,15 +27,18 @@ const renderPress = (category = "all") => {
             <h2>${entry.title}</h2>
             <p>${entry.description}</p>
             <div class="record-source">
-              <span class="verification-badge verification-${entry.verification}">${pressContent.verificationLabels[entry.verification]}</span>
+              <span class="verification-badge verification-${entry.verification}">${pressVerificationLabels[entry.verification] || pressContent.verificationLabels[entry.verification]}</span>
               <span>მესამე მხარის წყარო: ${entry.source}</span>
             </div>
+            ${entry.rightsNote ? `<p class="meta">${entry.rightsNote}</p>` : ""}
           </div>
           <div>
             ${
               entry.sourceUrl
                 ? `<a class="text-action" href="${entry.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს გახსნა ↗</a>`
-                : `<span class="source-unavailable">ბმული დასამატებელია</span>`
+                : entry.sourceNote
+                  ? `<span class="source-unavailable">${entry.sourceNote}</span>`
+                  : ""
             }
           </div>
         </article>
@@ -43,19 +48,9 @@ const renderPress = (category = "all") => {
 };
 
 const schedulePressRender = (category) => {
-  if (pressReducedMotion.matches) {
-    renderPress(category);
-    return;
-  }
-  window.clearTimeout(pressFilterTimer);
-  pressRoot.classList.add("is-filtering");
-  pressFilterTimer = window.setTimeout(
-    () => {
-      renderPress(category);
-      pressRoot.classList.remove("is-filtering");
-    },
-    140,
-  );
+  const update = () => renderPress(category);
+  if (window.MotionSystem) window.MotionSystem.transitionContent(pressRoot, update);
+  else update();
 };
 
 pressFilters.forEach((button) => {

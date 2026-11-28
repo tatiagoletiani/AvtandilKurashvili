@@ -63,8 +63,6 @@ if (statisticsRoot) {
     .join("");
 
   const counters = statisticsRoot.querySelectorAll("[data-statistic-value]");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   const completeCounter = (counter) => {
     counter.textContent = `${counter.dataset.statisticValue}${counter.dataset.statisticSuffix}`;
   };
@@ -81,21 +79,65 @@ if (statisticsRoot) {
     requestAnimationFrame(tick);
   };
 
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    counters.forEach(completeCounter);
-  } else {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.5 },
-    );
-    counters.forEach((counter) => counterObserver.observe(counter));
-  }
+  requestAnimationFrame(() => {
+    if (window.MotionSystem?.reducedMotion) counters.forEach(completeCounter);
+    else if (window.MotionSystem) window.MotionSystem.observeOnce(counters, animateCounter);
+    else counters.forEach(completeCounter);
+  });
+}
+
+const homeTimeline = document.querySelector("#home-timeline-preview");
+if (homeTimeline) {
+  const selectedMoments = homeContent.biography.filter((entry) => entry.year).slice(0, 5);
+  homeTimeline.innerHTML = selectedMoments
+    .map(
+      (entry, index) => `
+        <article class="home-timeline-item reveal" data-reveal-delay="${Math.min(index * 80, 240)}">
+          <time datetime="${entry.year}">${entry.date}</time>
+          <div>
+            <p class="meta">${entry.categoryLabel}</p>
+            <h3>${entry.title}</h3>
+            <span class="verification-badge verification-${entry.verification}">${verificationLabel(entry.verification)}</span>
+          </div>
+        </article>
+      `,
+    )
+    .join("");
+}
+
+const homeMedia = document.querySelector("#home-media-preview");
+if (homeMedia) {
+  const previewIds = [
+    "ceremonial-evening-2013",
+    "kurashvili-tavadze-2023",
+    "kutaisi-public-library-2023",
+  ];
+  const selectedMedia = previewIds
+    .map((id) => homeContent.media.find((item) => item.id === id))
+    .filter(Boolean);
+  homeMedia.innerHTML = selectedMedia
+    .map(
+      (item, index) => `
+        <figure class="home-media-item home-media-item-${item.category} reveal" data-reveal-delay="${index * 80}">
+          <div class="home-media-frame">
+            <img
+              src="${item.image.replace("../", "")}"
+              alt="${item.alt}"
+              width="640"
+              height="480"
+              ${index === 0 ? "" : 'loading="lazy"'}
+            >
+          </div>
+          <figcaption>
+            <p class="meta">${item.categoryLabel} · ${item.date}</p>
+            <strong>${item.title}</strong>
+            <span class="media-rights">გამოსახულება დაცულია საავტორო უფლებებით — იხილეთ პირველწყარო.</span>
+            <a class="text-action" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">პირველწყაროს ნახვა ↗</a>
+          </figcaption>
+        </figure>
+      `,
+    )
+    .join("");
 }
 
 const poemPreview = document.querySelector("#home-poem-preview");
@@ -131,7 +173,8 @@ const openPoem = (index) => {
   if (!poemDialog) return;
   poemIndex = index;
   renderPoemDialog();
-  poemDialog.showModal();
+  if (window.MotionSystem) window.MotionSystem.openDialog(poemDialog);
+  else poemDialog.showModal();
 };
 
 const movePoem = (direction) => {
@@ -139,7 +182,12 @@ const movePoem = (direction) => {
   renderPoemDialog();
 };
 
-poemDialog?.querySelector(".dialog-close")?.addEventListener("click", () => poemDialog.close());
+const closeHomePoem = () => {
+  if (window.MotionSystem) window.MotionSystem.closeDialog(poemDialog);
+  else poemDialog?.close();
+};
+
+poemDialog?.querySelector(".dialog-close")?.addEventListener("click", closeHomePoem);
 document.querySelector("#poem-previous")?.addEventListener("click", () => movePoem(-1));
 document.querySelector("#poem-next")?.addEventListener("click", () => movePoem(1));
 poemDialog?.addEventListener("keydown", (event) => {
@@ -147,7 +195,11 @@ poemDialog?.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") movePoem(1);
 });
 poemDialog?.addEventListener("click", (event) => {
-  if (event.target === poemDialog) poemDialog.close();
+  if (event.target === poemDialog) closeHomePoem();
+});
+poemDialog?.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeHomePoem();
 });
 
 renderPoemPreview();

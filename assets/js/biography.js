@@ -1,8 +1,6 @@
 const timelineRoot = document.querySelector("#biography-timeline");
 const timelineFilters = [...document.querySelectorAll("[data-timeline-filter]")];
 const biographyContent = window.SITE_CONTENT;
-const timelineReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let timelineFilterTimer;
 
 const timelineBadge = (status) =>
   `<span class="verification-badge verification-${status}">${biographyContent.verificationLabels[status]}</span>`;
@@ -64,16 +62,9 @@ const activateFilter = (button) => {
     filter.classList.toggle("active", active);
     filter.setAttribute("aria-pressed", String(active));
   });
-  if (timelineReducedMotion.matches) {
-    renderTimeline(button.dataset.timelineFilter);
-    return;
-  }
-  window.clearTimeout(timelineFilterTimer);
-  timelineRoot.classList.add("is-filtering");
-  timelineFilterTimer = window.setTimeout(() => {
-    renderTimeline(button.dataset.timelineFilter);
-    requestAnimationFrame(() => timelineRoot.classList.remove("is-filtering"));
-  }, 140);
+  const update = () => renderTimeline(button.dataset.timelineFilter);
+  if (window.MotionSystem) window.MotionSystem.transitionContent(timelineRoot, update);
+  else update();
 };
 
 timelineFilters.forEach((button, index) => {

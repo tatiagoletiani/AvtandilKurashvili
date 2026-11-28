@@ -11,9 +11,9 @@
   <meta property="og:locale" content="ka_GE">
   <meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261128-burgundy">
 </head>
-<body class="page-enter">
+<body class="page-books">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
   <header class="site-header">
     <div class="container nav">
@@ -59,6 +59,14 @@
               <option value="2020">2020-იანი</option>
             </select>
           </label>
+          <label>
+            <span>გამოცემის ტიპი</span>
+            <select id="book-type">
+              <option value="all">ყველა ტიპი</option>
+              <option value="კრებული">კრებული</option>
+              <option value="რომანი">რომანი</option>
+            </select>
+          </label>
           <button class="button secondary" id="reset-catalogue" type="reset">გასუფთავება</button>
         </form>
         <p id="catalogue-status" class="results-status" role="status" aria-live="polite"></p>
@@ -79,7 +87,7 @@
 
   <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
   <script src="../data/content.js"></script>
-  <script src="../assets/js/catalogue.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/catalogue.js?v=20260805-motion"></script>
+  <script src="../assets/js/main.js?v=20260805-native-nav"></script>
 </body>
 </html>

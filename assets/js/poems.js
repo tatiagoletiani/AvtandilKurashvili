@@ -43,11 +43,17 @@ poemList.querySelectorAll(".poem-open").forEach((button) => {
     readerIndex = Number(button.dataset.poemIndex);
     readerTrigger = button;
     renderReader();
-    reader.showModal();
+    if (window.MotionSystem) window.MotionSystem.openDialog(reader);
+    else reader.showModal();
   });
 });
 
-reader.querySelector(".dialog-close").addEventListener("click", () => reader.close());
+const closeReader = () => {
+  if (window.MotionSystem) window.MotionSystem.closeDialog(reader);
+  else reader.close();
+};
+
+reader.querySelector(".dialog-close").addEventListener("click", closeReader);
 document.querySelector("#reader-previous").addEventListener("click", () => moveReader(-1));
 document.querySelector("#reader-next").addEventListener("click", () => moveReader(1));
 reader.addEventListener("keydown", (event) => {
@@ -55,6 +61,10 @@ reader.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") moveReader(1);
 });
 reader.addEventListener("click", (event) => {
-  if (event.target === reader) reader.close();
+  if (event.target === reader) closeReader();
+});
+reader.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeReader();
 });
 reader.addEventListener("close", () => readerTrigger?.focus());

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">საარქივო ფოტოს ნეიტრალური ჩანაცვლება</title>
+  <desc id="desc">დროებითი გრაფიკული გამოსახულება გამოიყენება მანამდე, სანამ ფოტოს გამოქვეყნების უფლება არ იქნება მიღებული.</desc>
+  <rect width="800" height="600" fill="#e7e0d4"/>
+  <rect x="34" y="34" width="732" height="532" fill="#f3efe7" stroke="#244e43" stroke-width="2"/>
+  <path d="M96 466 274 290l112 105 98-82 220 153" fill="none" stroke="#8f8272" stroke-width="9"/>
+  <circle cx="596" cy="190" r="46" fill="none" stroke="#84344d" stroke-width="7"/>
+  <path d="M96 118h214M96 142h154" stroke="#244e43" stroke-width="5"/>
+  <path d="M96 510h608" stroke="#84344d" stroke-width="3"/>
+  <text x="400" y="548" text-anchor="middle" font-family="serif" font-size="22" fill="#244e43">საარქივო ჩანაწერი · პირველწყაროს ბმული</text>
+</svg>

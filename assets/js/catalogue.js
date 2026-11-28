@@ -2,6 +2,7 @@ const catalogueRoot = document.querySelector("#catalogue");
 const searchInput = document.querySelector("#book-search");
 const genreSelect = document.querySelector("#book-genre");
 const decadeSelect = document.querySelector("#book-decade");
+const typeSelect = document.querySelector("#book-type");
 const controls = document.querySelector("#catalogue-controls");
 const status = document.querySelector("#catalogue-status");
 const emptyState = document.querySelector("#catalogue-empty");
@@ -9,8 +10,6 @@ const coverDialog = document.querySelector("#cover-dialog");
 const coverDialogImage = document.querySelector("#cover-dialog-image");
 const coverDialogTitle = document.querySelector("#cover-dialog-title");
 const catalogueContent = window.SITE_CONTENT;
-const catalogueReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let catalogueFilterTimer;
 
 const bookBadge = (verification) =>
   `<span class="verification-badge verification-${verification}">${catalogueContent.verificationLabels[verification]}</span>`;
@@ -20,11 +19,13 @@ const renderCatalogue = () => {
   const query = searchInput.value.trim().toLocaleLowerCase("ka");
   const genre = genreSelect.value;
   const decade = decadeSelect.value;
+  const type = typeSelect.value;
   const books = catalogueContent.books.filter((book) => {
     const matchesSearch = !query || book.title.toLocaleLowerCase("ka").includes(query);
     const matchesGenre = genre === "all" || book.genre === genre;
     const matchesDecade = decade === "all" || book.decade === decade;
-    return matchesSearch && matchesGenre && matchesDecade;
+    const matchesType = type === "all" || book.type === type;
+    return matchesSearch && matchesGenre && matchesDecade && matchesType;
   });
 
   status.textContent = `ნაპოვნია ${books.length} ჩანაწერი`;
@@ -34,7 +35,7 @@ const renderCatalogue = () => {
       (book) => `
         <article class="catalogue-record reveal visible">
           <button class="cover-preview" type="button" data-cover-title="${book.title}" data-cover-src="${book.cover}" aria-label="${book.title} — ყდის გადიდება">
-            <img src="${book.cover}" alt="${book.title} — წიგნის ყდის დროებითი ნიმუში">
+            <img src="${book.cover}" alt="${book.title} — წიგნის ყდის დროებითი ნიმუში" width="360" height="540" loading="lazy">
           </button>
           <div class="catalogue-record-main">
             <div class="catalogue-record-head">
@@ -72,35 +73,35 @@ const renderCatalogue = () => {
       coverDialogImage.src = button.dataset.coverSrc;
       coverDialogImage.alt = `${button.dataset.coverTitle} — წიგნის ყდა`;
       coverDialogTitle.textContent = button.dataset.coverTitle;
-      coverDialog.showModal();
+      if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog);
+      else coverDialog.showModal();
     });
   });
 };
 
 const scheduleCatalogueRender = () => {
-  if (catalogueReducedMotion.matches) {
-    renderCatalogue();
-    return;
-  }
-  window.clearTimeout(catalogueFilterTimer);
-  catalogueRoot.classList.add("is-filtering");
-  catalogueFilterTimer = window.setTimeout(
-    () => {
-      renderCatalogue();
-      catalogueRoot.classList.remove("is-filtering");
-    },
-    120,
-  );
+  if (window.MotionSystem) window.MotionSystem.transitionContent(catalogueRoot, renderCatalogue);
+  else renderCatalogue();
 };
 
-[searchInput, genreSelect, decadeSelect].forEach((control) => {
+[searchInput, genreSelect, decadeSelect, typeSelect].forEach((control) => {
   control?.addEventListener(control === searchInput ? "input" : "change", scheduleCatalogueRender);
 });
 
 controls?.addEventListener("reset", () => requestAnimationFrame(scheduleCatalogueRender));
-coverDialog?.querySelector(".dialog-close")?.addEventListener("click", () => coverDialog.close());
+coverDialog?.querySelector(".dialog-close")?.addEventListener("click", () => {
+  if (window.MotionSystem) window.MotionSystem.closeDialog(coverDialog);
+  else coverDialog.close();
+});
 coverDialog?.addEventListener("click", (event) => {
-  if (event.target === coverDialog) coverDialog.close();
+  if (event.target !== coverDialog) return;
+  if (window.MotionSystem) window.MotionSystem.closeDialog(coverDialog);
+  else coverDialog.close();
+});
+coverDialog?.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  if (window.MotionSystem) window.MotionSystem.closeDialog(coverDialog);
+  else coverDialog.close();
 });
 
 renderCatalogue();
