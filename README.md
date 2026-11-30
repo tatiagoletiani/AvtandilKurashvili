@@ -80,13 +80,17 @@ avtandil-kurashvili-website/
 
 ### Alternative: Python local server
 
-Open a terminal inside the project folder and run:
+Open the Terminal in the project folder.
+
+Run in Terminal:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open in your browser:
+
+http://localhost:8000
 
 ## Replace text and structured content
 

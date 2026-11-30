@@ -6,23 +6,52 @@
   <meta name="description" content="ავთანდილ ყურაშვილის გადამოწმებული ფოტომატიანე და საარქივო ჩანაწერები.">
   <meta property="og:title" content="მედია — ავთანდილ ყურაშვილი"><meta property="og:description" content="ავთანდილ ყურაშვილის ფოტომატიანე და მედიაარქივი."><meta property="og:type" content="website"><meta property="og:locale" content="ka_GE"><meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261128-burgundy">
+  <script src="../assets/js/motion.js?v=20261130-page-sequence"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261130-page-sequence">
+  <link rel="expect" href="#site-content-ready" blocking="render">
 </head>
-<body class="page-media">
+<body class="page-shell page-media">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
-  <header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a></nav></div></header>
-  <main id="main">
-    <header class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">ფოტომატიანე</p><h1>მედია და გალერეა</h1></div><p>გადამოწმებული ფოტოგრაფიული ჩანაწერები წარმოდგენილია თარიღის, კატეგორიისა და პირველწყაროს მიხედვით.</p></div></header>
-    <section>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button>
+      <nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია">
+        <a href="../index.html">მთავარი</a>
+        <a href="biography.html">ბიოგრაფია</a>
+        <a href="books.html">წიგნები</a>
+        <a href="poems.html">ლექსები</a>
+        <a href="awards.html">ჯილდოები</a>
+        <a href="archive.html">არქივი</a>
+        <a href="media.html" aria-current="page">მედია</a>
+        <a href="press.html">პრესა</a>
+        <a href="contact.html">კონტაქტი</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <header class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">ფოტომატიანე</p>
+          <h1>მედია და გალერეა</h1>
+        </div>
+        <p class="page-intro">გადამოწმებული ფოტოგრაფიული ჩანაწერები წარმოდგენილია თარიღის, კატეგორიისა და პირველწყაროს მიხედვით.</p>
+      </div>
+    </header>
+
+    <section class="page-content">
       <div class="container">
         <div class="notice">ეროვნული ბიბლიოთეკის ორიგინალი ფოტოები ამ საიტზე არ ქვეყნდება. ნაჩვენებია ნეიტრალური საარქივო ჩანაცვლება და ბმული ოფიციალურ პირველწყაროზე.</div>
-        <div class="filter-group media-filters" role="toolbar" aria-label="მედიის კატეგორიები">
+        <div class="filter-group" role="toolbar" aria-label="მედიის კატეგორიები">
           <button class="active" type="button" data-media-filter="all">ყველა</button>
           <button type="button" data-media-filter="literary-evening">ლიტერატურული საღამო</button>
           <button type="button" data-media-filter="public-appearance">საჯარო გამოსვლა</button>
           <button type="button" data-media-filter="library">ბიბლიოთეკა</button>
           <button type="button" data-media-filter="cultural-event">კულტურული ღონისძიება</button>
         </div>
+        <p id="media-status" class="results-status" role="status" aria-live="polite"></p>
         <div id="media-gallery" class="media-gallery"></div>
       </div>
     </section>
@@ -32,12 +61,23 @@
     <div class="media-lightbox-inner">
       <button class="dialog-close" type="button" aria-label="გალერეის დახურვა">დახურვა ×</button>
       <img id="media-lightbox-image" alt="">
-      <div class="media-lightbox-caption"><h2 id="media-lightbox-title"></h2><p id="media-lightbox-description"></p><div id="media-lightbox-source" class="media-lightbox-source"></div></div>
-      <div class="dialog-navigation"><button id="media-previous" type="button">← წინა</button><span id="media-position" aria-live="polite"></span><button id="media-next" type="button">შემდეგი →</button></div>
+      <div class="media-lightbox-caption">
+        <h2 id="media-lightbox-title"></h2>
+        <p id="media-lightbox-description"></p>
+        <div id="media-lightbox-source" class="media-lightbox-source"></div>
+      </div>
+      <div class="dialog-navigation">
+        <button id="media-previous" type="button">← წინა</button>
+        <span id="media-position" aria-live="polite"></span>
+        <button id="media-next" type="button">შემდეგი →</button>
+      </div>
     </div>
   </dialog>
 
-  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
-  <script src="../data/content.js?v=20260806-media-six"></script><script src="../assets/js/media.js?v=20260806-media-six"></script><script src="../assets/js/main.js?v=20260805-native-nav"></script>
+  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
+  <script src="../data/content.js?v=20260806-media-six"></script>
+  <script src="../assets/js/media.js?v=20261130-slow-handoff"></script>
+  <script src="../assets/js/main.js?v=20261130-crossfade"></script>
+  <span id="site-content-ready" hidden></span>
 </body>
 </html>

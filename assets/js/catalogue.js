@@ -33,7 +33,7 @@ const renderCatalogue = () => {
   catalogueRoot.innerHTML = books
     .map(
       (book) => `
-        <article class="catalogue-record reveal visible">
+        <article class="editorial-record catalogue-record reveal visible">
           <button class="cover-preview" type="button" data-cover-title="${book.title}" data-cover-src="${book.cover}" aria-label="${book.title} — ყდის გადიდება">
             <img src="${book.cover}" alt="${book.title} — წიგნის ყდის დროებითი ნიმუში" width="360" height="540" loading="lazy">
           </button>

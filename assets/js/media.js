@@ -1,4 +1,5 @@
 const mediaRoot = document.querySelector("#media-gallery");
+const mediaStatus = document.querySelector("#media-status");
 const mediaFilters = [...document.querySelectorAll("[data-media-filter]")];
 const mediaContent = window.SITE_CONTENT;
 const lightbox = document.querySelector("#media-lightbox");
@@ -11,13 +12,22 @@ let visibleMedia = [];
 let mediaIndex = 0;
 let mediaTrigger = null;
 
-const rightsMarkup = (item) =>
-  item.rights === "external-copyright"
-    ? `
-      <span class="media-rights">გამოსახულება დაცულია საავტორო უფლებებით — იხილეთ პირველწყარო.</span>
-      <a class="text-action" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">პირველწყაროს ნახვა ↗</a>
-    `
-    : '<span class="media-rights">პორტრეტის გამოყენების უფლების ჩანაწერი დასაზუსტებელია.</span>';
+const renderMediaSource = (item) => {
+  const rightsNote = item.rights === "external-copyright"
+    ? "გამოსახულება დაცულია საავტორო უფლებებით — იხილეთ პირველწყარო."
+    : "პორტრეტის გამოყენების უფლების ჩანაწერი დასაზუსტებელია.";
+  const sourceLink = item.sourceUrl
+    ? `<a class="text-action" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">პირველწყაროს ნახვა ↗</a>`
+    : "";
+  return `
+    <div class="record-source">
+      <span class="verification-badge verification-${item.verification}">${mediaContent.verificationLabels[item.verification]}</span>
+      <span><strong>წყარო:</strong> ${item.source}</span>
+    </div>
+    <p class="notice">${rightsNote}</p>
+    ${sourceLink}
+  `;
+};
 
 const renderLightbox = () => {
   const item = visibleMedia[mediaIndex];
@@ -25,11 +35,7 @@ const renderLightbox = () => {
   lightboxImage.alt = item.alt;
   lightboxTitle.textContent = item.title;
   lightboxDescription.textContent = item.description;
-  lightboxSource.innerHTML = `
-    <span class="verification-badge verification-${item.verification}">${mediaContent.verificationLabels[item.verification]}</span>
-    <span>წყარო: ${item.source}</span>
-    ${rightsMarkup(item)}
-  `;
+  lightboxSource.innerHTML = renderMediaSource(item);
   mediaPosition.textContent = `${mediaIndex + 1} / ${visibleMedia.length}`;
 };
 
@@ -44,6 +50,7 @@ const openLightbox = (index, trigger) => {
 const moveMedia = (direction) => {
   mediaIndex = (mediaIndex + direction + visibleMedia.length) % visibleMedia.length;
   renderLightbox();
+  window.MotionSystem?.animateContent(lightboxImage, lightbox.querySelector(".media-lightbox-caption"));
 };
 
 const closeLightbox = () => {
@@ -54,6 +61,7 @@ const closeLightbox = () => {
 const renderMedia = (category = "all") => {
   const items = mediaContent.media.filter((item) => category === "all" || item.category === category);
   visibleMedia = items;
+  mediaStatus.textContent = `ნაჩვენებია ${items.length} ჩანაწერი`;
   if (!items.length) {
     mediaRoot.innerHTML =
       '<div class="empty-state"><h2>მასალა ვერ მოიძებნა</h2><p>აირჩიეთ სხვა კატეგორია.</p></div>';
@@ -61,28 +69,15 @@ const renderMedia = (category = "all") => {
   }
   mediaRoot.innerHTML = items
     .map((item, imageIndex) => `
-        <figure class="media-card media-card-${item.category}">
+        <figure class="editorial-record media-card media-card-${item.category}">
           <button class="media-open" type="button" data-media-index="${imageIndex}" aria-label="${item.title} — გადიდება">
             <img src="${item.image}" alt="${item.alt}" width="720" height="540" loading="lazy">
           </button>
-          <figcaption>
+          <figcaption class="catalogue-record-main">
             <p class="meta">${item.categoryLabel} · ${item.date}</p>
             <h2>${item.title}</h2>
-            <p>${item.description}</p>
-            <p class="media-source"><strong>წყარო:</strong> ${item.source}</p>
-            ${
-              item.rights === "external-copyright"
-                ? '<p class="media-rights">გამოსახულება დაცულია საავტორო უფლებებით — იხილეთ პირველწყარო.</p>'
-                : '<p class="media-rights">პორტრეტის გამოყენების უფლების ჩანაწერი დასაზუსტებელია.</p>'
-            }
-            <div class="media-card-actions">
-              <span class="verification-badge verification-${item.verification}">${mediaContent.verificationLabels[item.verification]}</span>
-              ${
-                item.sourceUrl
-                  ? `<a class="text-action" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">პირველწყაროს ნახვა ↗</a>`
-                  : ""
-              }
-            </div>
+            <p class="record-description">${item.description}</p>
+            ${renderMediaSource(item)}
           </figcaption>
         </figure>
       `)

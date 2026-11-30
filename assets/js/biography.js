@@ -14,7 +14,7 @@ const renderTimeline = (category = "all") => {
   timelineRoot.innerHTML = entries
     .map(
       (entry, index) => `
-        <article class="interactive-timeline-item reveal visible">
+        <article class="editorial-record interactive-timeline-item reveal visible">
           <time datetime="${entry.year || ""}">${entry.date}</time>
           <div>
             <p class="meta">${entry.categoryLabel}</p>

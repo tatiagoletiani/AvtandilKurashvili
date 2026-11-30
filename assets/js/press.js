@@ -18,10 +18,10 @@ const renderPress = (category = "all") => {
   pressRoot.innerHTML = entries
     .map(
       (entry, index) => `
-        <article class="press-record reveal visible">
-          <p class="press-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
+        <article class="editorial-record press-record reveal visible">
+          <p class="editorial-index press-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
           <div>
-            <div class="press-record-meta">
+            <div class="meta press-record-meta">
               <span>${entry.categoryLabel}</span><span>${entry.date}</span><span>${entry.publication}</span>
             </div>
             <h2>${entry.title}</h2>
@@ -30,14 +30,14 @@ const renderPress = (category = "all") => {
               <span class="verification-badge verification-${entry.verification}">${pressVerificationLabels[entry.verification] || pressContent.verificationLabels[entry.verification]}</span>
               <span>მესამე მხარის წყარო: ${entry.source}</span>
             </div>
-            ${entry.rightsNote ? `<p class="meta">${entry.rightsNote}</p>` : ""}
+            ${entry.rightsNote ? `<p class="notice">${entry.rightsNote}</p>` : ""}
           </div>
           <div>
             ${
               entry.sourceUrl
                 ? `<a class="text-action" href="${entry.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს გახსნა ↗</a>`
                 : entry.sourceNote
-                  ? `<span class="source-unavailable">${entry.sourceNote}</span>`
+                  ? `<span class="notice">${entry.sourceNote}</span>`
                   : ""
             }
           </div>

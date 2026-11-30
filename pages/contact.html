@@ -6,16 +6,27 @@
   <meta name="description" content="პროფესიული საკონტაქტო ფორმა გამომცემლობებისთვის, ჟურნალისტებისა და მკვლევრებისთვის.">
   <meta property="og:title" content="კონტაქტი — ავთანდილ ყურაშვილი"><meta property="og:description" content="პროფესიული საკონტაქტო ფორმა კულტურული და კვლევითი თანამშრომლობისთვის."><meta property="og:type" content="website"><meta property="og:locale" content="ka_GE"><meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261128-burgundy">
+  <script src="../assets/js/motion.js?v=20261130-page-sequence"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261130-page-sequence">
+  <link rel="expect" href="#site-content-ready" blocking="render">
 </head>
-<body class="page-contact">
+<body class="page-shell page-contact">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
-  <header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a></nav></div></header>
-  <main id="main">
-    <header class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">პროფესიული კავშირი</p><h1>კონტაქტი</h1></div><p>გამომცემლობებისთვის, ჟურნალისტებისთვის, კულტურული ინსტიტუციებისთვის, ღონისძიების ორგანიზატორებისა და მკვლევრებისთვის.</p></div></header>
-    <section><div class="container contact-grid"><div><h2>პროფესიული კავშირი</h2><ul class="contact-audiences" aria-label="თანამშრომლობის მიმართულებები"><li><span>01</span>გამომცემლობები</li><li><span>02</span>ჟურნალისტები და მედია</li><li><span>03</span>კულტურული ინსტიტუციები</li><li><span>04</span>მკვლევრები და არქივები</li></ul><p><strong>ელფოსტა:</strong> [ოფიციალური მისამართი]</p><p><strong>წარმომადგენელი ან არქივი:</strong> [სახელი და ორგანიზაცია]</p><p><strong>მისამართი:</strong> [საჯარო სამუშაო მისამართი, საჭიროების შემთხვევაში]</p><p class="placeholder-note">პირადი ტელეფონი ან საცხოვრებელი მისამართი არ განათავსოთ საჯაროდ.</p></div><form id="contact-form"><div class="form-field"><label for="name">სახელი და გვარი</label><input id="name" name="name" autocomplete="name" required></div><div class="form-field"><label for="email">ელფოსტა</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="form-field"><label for="org">ორგანიზაცია</label><input id="org" name="organization" autocomplete="organization"></div><div class="form-field"><label for="subject">საკითხი</label><input id="subject" name="subject" required></div><div class="form-field"><label for="message">შეტყობინება</label><textarea id="message" name="message" required></textarea></div><button class="button" type="submit">შეტყობინების გაგზავნა</button><p id="form-status" role="status" aria-live="polite"></p></form></div></section>
+  <header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html" aria-current="page">კონტაქტი</a></nav></div></header>
+  <main id="main" tabindex="-1">
+    <header class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">პროფესიული კავშირი</p>
+          <h1>კონტაქტი</h1>
+        </div>
+        <p class="page-intro">გამომცემლობებისთვის, ჟურნალისტებისთვის, კულტურული ინსტიტუციებისთვის, ღონისძიების ორგანიზატორებისა და მკვლევრებისთვის.</p>
+      </div>
+    </header>
+    <section class="page-content"><div class="container contact-grid"><div><h2>პროფესიული კავშირი</h2><ul class="contact-audiences" aria-label="თანამშრომლობის მიმართულებები"><li><span class="editorial-index" aria-hidden="true">01</span>გამომცემლობები</li><li><span class="editorial-index" aria-hidden="true">02</span>ჟურნალისტები და მედია</li><li><span class="editorial-index" aria-hidden="true">03</span>კულტურული ინსტიტუციები</li><li><span class="editorial-index" aria-hidden="true">04</span>მკვლევრები და არქივები</li></ul><p><strong>ელფოსტა:</strong> [ოფიციალური მისამართი]</p><p><strong>წარმომადგენელი ან არქივი:</strong> [სახელი და ორგანიზაცია]</p><p><strong>მისამართი:</strong> [საჯარო სამუშაო მისამართი, საჭიროების შემთხვევაში]</p><p class="notice">პირადი ტელეფონი ან საცხოვრებელი მისამართი არ განათავსოთ საჯაროდ.</p></div><form id="contact-form"><div class="form-field"><label for="name">სახელი და გვარი</label><input id="name" name="name" autocomplete="name" required></div><div class="form-field"><label for="email">ელფოსტა</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="form-field"><label for="org">ორგანიზაცია</label><input id="org" name="organization" autocomplete="organization"></div><div class="form-field"><label for="subject">საკითხი</label><input id="subject" name="subject" required></div><div class="form-field"><label for="message">შეტყობინება</label><textarea id="message" name="message" required></textarea></div><button class="button" type="submit">შეტყობინების გაგზავნა</button><p id="form-status" role="status" aria-live="polite"></p></form></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
-  <script src="../assets/js/main.js?v=20260805-native-nav"></script>
+  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
+  <script src="../assets/js/main.js?v=20261130-crossfade"></script>
+  <span id="site-content-ready" hidden></span>
 </body>
 </html>

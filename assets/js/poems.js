@@ -11,8 +11,8 @@ let readerTrigger = null;
 poemList.innerHTML = poetryContent.poems
   .map(
     (poem, index) => `
-      <article class="poem-record reveal">
-        <p class="section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
+      <article class="editorial-record poem-record reveal">
+        <p class="editorial-index section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
         <div>
           <p class="meta">${poem.date} · ${poem.publication}</p>
           <h2>${poem.title}</h2>
@@ -36,6 +36,7 @@ const renderReader = () => {
 const moveReader = (direction) => {
   readerIndex = (readerIndex + direction + poetryContent.poems.length) % poetryContent.poems.length;
   renderReader();
+  window.MotionSystem?.animateContent(readerTitle, readerText, readerSource);
 };
 
 poemList.querySelectorAll(".poem-open").forEach((button) => {

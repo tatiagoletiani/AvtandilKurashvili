@@ -92,7 +92,7 @@ if (homeTimeline) {
   homeTimeline.innerHTML = selectedMoments
     .map(
       (entry, index) => `
-        <article class="home-timeline-item reveal" data-reveal-delay="${Math.min(index * 80, 240)}">
+        <article class="editorial-record home-timeline-item reveal" data-reveal-delay="${Math.min(index * 80, 240)}">
           <time datetime="${entry.year}">${entry.date}</time>
           <div>
             <p class="meta">${entry.categoryLabel}</p>
@@ -118,7 +118,7 @@ if (homeMedia) {
   homeMedia.innerHTML = selectedMedia
     .map(
       (item, index) => `
-        <figure class="home-media-item home-media-item-${item.category} reveal" data-reveal-delay="${index * 80}">
+        <figure class="editorial-record home-media-item home-media-item-${item.category} reveal" data-reveal-delay="${index * 80}">
           <div class="home-media-frame">
             <img
               src="${item.image.replace("../", "")}"
@@ -131,7 +131,7 @@ if (homeMedia) {
           <figcaption>
             <p class="meta">${item.categoryLabel} · ${item.date}</p>
             <strong>${item.title}</strong>
-            <span class="media-rights">გამოსახულება დაცულია საავტორო უფლებებით — იხილეთ პირველწყარო.</span>
+            <span class="notice">გამოსახულება დაცულია საავტორო უფლებებით — იხილეთ პირველწყარო.</span>
             <a class="text-action" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">პირველწყაროს ნახვა ↗</a>
           </figcaption>
         </figure>
@@ -180,6 +180,11 @@ const openPoem = (index) => {
 const movePoem = (direction) => {
   poemIndex = (poemIndex + direction + homeContent.poems.length) % homeContent.poems.length;
   renderPoemDialog();
+  window.MotionSystem?.animateContent(
+    poemDialog?.querySelector("h2"),
+    poemDialog?.querySelector(".poem-text"),
+    poemDialog?.querySelector(".reading-source"),
+  );
 };
 
 const closeHomePoem = () => {

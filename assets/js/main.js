@@ -11,11 +11,10 @@
   const siteHeader = document.querySelector(".site-header");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileMenuQuery = window.matchMedia("(max-width: 1024px)");
-  const FILTER_OUT_DURATION = 160;
-  const FILTER_TOTAL_DURATION = 420;
-  const DIALOG_DURATION = 420;
+  const motionDuration = (token) => Number.parseFloat(getComputedStyle(root).getPropertyValue(token));
   let scrollFrame = 0;
   let menuReturnFocus = null;
+  let menuFocusFrame = 0;
   root.classList.add("motion-enhanced");
 
   const progress = document.createElement("div");
@@ -33,7 +32,9 @@
   const setMenuState = (open, options = {}) => {
     if (!menuButton || !navLinks) return;
     const wasOpen = navLinks.classList.contains("open");
+    cancelAnimationFrame(menuFocusFrame);
     navLinks.classList.toggle("open", open);
+    navLinks.inert = !open && mobileMenuQuery.matches;
     navLinks.setAttribute("aria-hidden", String(!open && mobileMenuQuery.matches));
     menuButton.setAttribute("aria-expanded", String(open));
     body.classList.toggle("menu-open", open);
@@ -41,10 +42,7 @@
     if (open && !wasOpen) {
       menuReturnFocus = document.activeElement;
       if (options.focus !== false) {
-        window.setTimeout(
-          () => navLinks.querySelector("a")?.focus(),
-          reducedMotion.matches ? 0 : 240,
-        );
+        menuFocusFrame = requestAnimationFrame(() => navLinks.querySelector("a")?.focus({ preventScroll: true }));
       }
     } else if (!open && wasOpen && options.restoreFocus) {
       (menuReturnFocus instanceof HTMLElement ? menuReturnFocus : menuButton).focus();
@@ -53,10 +51,8 @@
 
   if (menuButton && navLinks) {
     menuButton.type = "button";
-    [...navLinks.querySelectorAll("a")].forEach((link, index) => {
-      link.style.setProperty("--nav-index", String(index));
-    });
     navLinks.setAttribute("aria-hidden", String(mobileMenuQuery.matches));
+    navLinks.inert = mobileMenuQuery.matches;
 
     menuButton.addEventListener("click", () => {
       setMenuState(!navLinks.classList.contains("open"));
@@ -86,14 +82,15 @@
     });
 
     mobileMenuQuery.addEventListener?.("change", (event) => {
-      if (!event.matches) {
-        setMenuState(false);
-        navLinks.removeAttribute("aria-hidden");
-      } else {
-        navLinks.setAttribute("aria-hidden", String(!navLinks.classList.contains("open")));
-      }
+      setMenuState(false);
+      if (!event.matches) navLinks.removeAttribute("aria-hidden");
     });
   }
+
+  document.addEventListener("site:fragment-navigation", () => setMenuState(false));
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) setMenuState(false);
+  });
 
   const currentPage = window.location.pathname.endsWith("/")
     ? "index.html"
@@ -117,97 +114,13 @@
       <span>ლიტერატურული არქივი · © <span data-current-year></span></span>
     `;
     footerNotice.classList.add("footer-notice");
-    const pagePrefix = currentPage === "index.html" ? "pages/" : "";
-    const homePath = currentPage === "index.html" ? "index.html" : "../index.html";
     const footerNavigation = document.createElement("nav");
     footerNavigation.className = "footer-navigation";
     footerNavigation.setAttribute("aria-label", "ქვედა ნავიგაცია");
-    footerNavigation.innerHTML = `
-      <a href="${homePath}">მთავარი</a>
-      <a href="${pagePrefix}biography.html">ბიოგრაფია</a>
-      <a href="${pagePrefix}books.html">წიგნები</a>
-      <a href="${pagePrefix}poems.html">ლექსები</a>
-      <a href="${pagePrefix}awards.html">ჯილდოები</a>
-      <a href="${pagePrefix}archive.html">არქივი</a>
-      <a href="${pagePrefix}media.html">მედია</a>
-      <a href="${pagePrefix}contact.html">კონტაქტი</a>
-    `;
+    navLinks?.querySelectorAll("a[href]").forEach((link) => {
+      footerNavigation.append(link.cloneNode(true));
+    });
     footerGrid.append(footerNavigation);
-  }
-
-  const navIndicator = document.createElement("span");
-  navIndicator.className = "nav-indicator";
-  navIndicator.setAttribute("aria-hidden", "true");
-  navLinks?.append(navIndicator);
-  const activeNavLink = navLinks?.querySelector('a[aria-current="page"]');
-
-  const positionIndicator = (link, immediate = false) => {
-    if (!navLinks || !link || mobileMenuQuery.matches) return;
-    const navRect = navLinks.getBoundingClientRect();
-    const linkRect = link.getBoundingClientRect();
-    navIndicator.classList.toggle("is-immediate", immediate);
-    navIndicator.style.setProperty("--indicator-x", `${linkRect.left - navRect.left}px`);
-    navIndicator.style.setProperty("--indicator-width", `${linkRect.width}px`);
-    navIndicator.classList.add("is-visible");
-    if (immediate) requestAnimationFrame(() => navIndicator.classList.remove("is-immediate"));
-  };
-
-  if (navLinks && activeNavLink) {
-    requestAnimationFrame(() => positionIndicator(activeNavLink, true));
-    navLinks.addEventListener("pointerover", (event) => {
-      const link = event.target.closest("a");
-      if (link) positionIndicator(link);
-    });
-    navLinks.addEventListener("focusin", (event) => {
-      const link = event.target.closest("a");
-      if (link) positionIndicator(link);
-    });
-    navLinks.addEventListener("pointerleave", () => positionIndicator(activeNavLink));
-    navLinks.addEventListener("focusout", (event) => {
-      if (!navLinks.contains(event.relatedTarget)) positionIndicator(activeNavLink);
-    });
-    window.addEventListener("resize", () => {
-      requestAnimationFrame(() => positionIndicator(activeNavLink, true));
-    }, { passive: true });
-  }
-
-  const filterIndicators = [];
-  document.querySelectorAll(".filter-group").forEach((group) => {
-    const indicator = document.createElement("span");
-    indicator.className = "filter-indicator";
-    indicator.setAttribute("aria-hidden", "true");
-    group.append(indicator);
-    const update = (candidate, immediate = false) => {
-      const button =
-        candidate ||
-        group.querySelector('button[aria-pressed="true"], button.active');
-      if (!button) return;
-      const groupRect = group.getBoundingClientRect();
-      const buttonRect = button.getBoundingClientRect();
-      indicator.classList.toggle("is-immediate", immediate);
-      indicator.style.setProperty("--filter-x", `${buttonRect.left - groupRect.left}px`);
-      indicator.style.setProperty("--filter-y", `${buttonRect.bottom - groupRect.top - 2}px`);
-      indicator.style.setProperty("--filter-width", `${buttonRect.width}px`);
-      indicator.classList.add("is-visible");
-      if (immediate) requestAnimationFrame(() => indicator.classList.remove("is-immediate"));
-    };
-    requestAnimationFrame(() => update(null, true));
-    group.addEventListener("click", (event) => {
-      const button = event.target.closest("button");
-      if (button) requestAnimationFrame(() => update(button));
-    });
-    group.addEventListener("focusin", (event) => {
-      const button = event.target.closest("button");
-      if (button) update(button);
-    });
-    group.addEventListener("pointerleave", () => update());
-    filterIndicators.push(() => update(null, true));
-  });
-
-  if (filterIndicators.length) {
-    window.addEventListener("resize", () => {
-      requestAnimationFrame(() => filterIndicators.forEach((update) => update()));
-    }, { passive: true });
   }
 
   const syncScrollState = () => {
@@ -227,7 +140,7 @@
   window.addEventListener("scroll", requestScrollSync, { passive: true });
   window.addEventListener("resize", requestScrollSync, { passive: true });
   backToTop.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
   });
 
   const revealCallbacks = new WeakMap();
@@ -237,56 +150,14 @@
           (entries) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
-              const callback = revealCallbacks.get(entry.target);
-              if (callback) {
-                callback(entry.target);
-                revealCallbacks.delete(entry.target);
-              } else {
-                entry.target.classList.add("visible");
-              }
+              revealCallbacks.get(entry.target)?.(entry.target);
+              revealCallbacks.delete(entry.target);
               revealObserver.unobserve(entry.target);
             });
           },
           { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
         )
       : null;
-
-  const stageChildren = (scope) => {
-    scope
-      .querySelectorAll(
-        ".works-heading, .media-preview-heading, .timeline-toolbar, .contact-grid",
-      )
-      .forEach((group) => {
-        [...group.children].slice(0, 4).forEach((element, index) => {
-          element.dataset.reveal = "";
-          if (!element.dataset.revealDelay) {
-            element.dataset.revealDelay = String(index * 80);
-          }
-        });
-      });
-
-    scope
-      .querySelectorAll(
-        ".grid-3, .book-catalogue, .archive-explorer, .statistics-grid, .media-gallery, .poem-list, #documents",
-      )
-      .forEach((group) => {
-        [...group.children].forEach((element, index) => {
-          element.classList.add("reveal");
-          if (!element.dataset.revealDelay) {
-            element.dataset.revealDelay = String(Math.min(index * 80, 240));
-          }
-        });
-      });
-
-    scope
-      .querySelectorAll(".section-rail, .interactive-timeline-item, .catalogue-record, .press-record")
-      .forEach((element, index) => {
-        element.classList.add("reveal");
-        if (!element.dataset.revealDelay) {
-          element.dataset.revealDelay = String(Math.min((index % 4) * 80, 240));
-        }
-      });
-  };
 
   const lineHosts = [
     ".works-list",
@@ -302,16 +173,7 @@
     ".grid-3",
   ];
 
-  const addLineReveals = (scope) => {
-    scope.querySelectorAll(".section-rail").forEach((host) => {
-      host.classList.add("line-reveal");
-      if (revealObserver) {
-        host.classList.remove("line-visible");
-        revealObserver.observe(host);
-      } else {
-        host.classList.add("line-visible");
-      }
-    });
+  const ensureDividers = (scope) => {
     scope.querySelectorAll(lineHosts.join(",")).forEach((host) => {
       if (host.querySelector(":scope > .motion-line")) return;
       host.classList.add("motion-line-host");
@@ -319,8 +181,6 @@
       line.className = "motion-line";
       line.setAttribute("aria-hidden", "true");
       host.prepend(line);
-      if (revealObserver) revealObserver.observe(line);
-      else line.classList.add("visible");
     });
   };
 
@@ -337,6 +197,7 @@
       expansion.append(inner);
       details.append(expansion);
       summary.setAttribute("aria-expanded", String(details.open));
+      expansion.inert = !details.open;
       if (details.open) expansion.classList.add("is-open");
       let closeTimer = 0;
 
@@ -344,73 +205,71 @@
         event.preventDefault();
         const opening = summary.getAttribute("aria-expanded") !== "true";
         summary.setAttribute("aria-expanded", String(opening));
+        expansion.inert = !opening;
         if (opening) {
           window.clearTimeout(closeTimer);
           details.open = true;
-          requestAnimationFrame(() => expansion.classList.add("is-open"));
+          expansion.getBoundingClientRect();
+          expansion.classList.add("is-open");
         } else {
           expansion.classList.remove("is-open");
-          closeTimer = window.setTimeout(() => {
+          if (reducedMotion.matches) {
             details.open = false;
-          }, reducedMotion.matches ? 0 : DIALOG_DURATION);
+          } else {
+            closeTimer = window.setTimeout(() => {
+              details.open = false;
+            }, motionDuration("--duration-medium"));
+          }
         }
       });
     });
   };
 
-  const revealWithin = (scope = document) => {
-    stageChildren(scope);
-    addLineReveals(scope);
+  const enhanceRecords = (scope = document) => {
+    ensureDividers(scope);
     enhanceDetails(scope);
-    scope.querySelectorAll(".reveal, [data-reveal]").forEach((element) => {
-      const delay = Number(element.dataset.revealDelay || 0);
-      element.style.setProperty("--reveal-delay", `${Math.min(delay, 240)}ms`);
-      if (revealObserver) {
-        element.classList.remove("visible");
-        revealObserver.observe(element);
-      } else {
-        element.classList.add("visible");
-      }
-    });
   };
 
-  const filterTimers = new WeakMap();
+  const contentAnimations = new WeakMap();
+  const fadeContent = (element, duration) => {
+    if (!element) return;
+    contentAnimations.get(element)?.cancel();
+    if (reducedMotion.matches || !element.animate) return;
+    const animation = element.animate([{ opacity: 0.72 }, { opacity: 1 }], {
+      duration: motionDuration(duration),
+      easing: getComputedStyle(root).getPropertyValue("--ease-premium").trim(),
+    });
+    animation.id = "site-content-motion";
+    contentAnimations.set(element, animation);
+  };
+
+  const animateContent = (...elements) => {
+    elements.forEach((element) => fadeContent(element, "--duration-medium"));
+  };
+
+  reducedMotion.addEventListener?.("change", () => {
+    if (!reducedMotion.matches) return;
+    document.getAnimations().filter((animation) => animation.id === "site-content-motion")
+      .forEach((animation) => animation.cancel());
+  });
+
   const transitionContent = (container, update) => {
     if (!container || typeof update !== "function") return;
-    const previous = filterTimers.get(container);
-    if (previous) {
-      window.clearTimeout(previous.updateTimer);
-      window.clearTimeout(previous.finishTimer);
+    update();
+    enhanceRecords(container);
+    if (contentAnimations.get(container)?.playState !== "running") {
+      fadeContent(container, "--duration-filter");
     }
-    if (reducedMotion.matches) {
-      update();
-      revealWithin(container);
-      return;
-    }
-
-    container.classList.remove("is-filter-entering");
-    container.classList.add("is-filtering");
-    const updateTimer = window.setTimeout(() => {
-      update();
-      revealWithin(container);
-      container.classList.remove("is-filtering");
-      container.classList.add("is-filter-entering");
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => container.classList.remove("is-filter-entering"));
-      });
-    }, FILTER_OUT_DURATION);
-    const finishTimer = window.setTimeout(() => {
-      container.classList.remove("is-filtering", "is-filter-entering");
-      filterTimers.delete(container);
-    }, FILTER_TOTAL_DURATION);
-    filterTimers.set(container, { updateTimer, finishTimer });
   };
 
   const dialogTimers = new WeakMap();
   const openDialog = (dialog) => {
     if (!dialog) return;
     const timer = dialogTimers.get(dialog);
-    if (timer) window.clearTimeout(timer);
+    if (timer) {
+      window.clearTimeout(timer);
+      dialogTimers.delete(dialog);
+    }
     dialog.classList.remove("is-closing");
     if (!dialog.open) dialog.showModal();
     dialog.getBoundingClientRect();
@@ -430,7 +289,7 @@
     }
     dialog.classList.remove("is-open");
     dialog.classList.add("is-closing");
-    const timer = window.setTimeout(finish, DIALOG_DURATION);
+    const timer = window.setTimeout(finish, motionDuration("--duration-medium"));
     dialogTimers.set(dialog, timer);
   };
 
@@ -446,16 +305,15 @@
   };
 
   window.MotionSystem = {
+    animateContent,
     closeDialog,
-    enhanceWithin: revealWithin,
     openDialog,
     observeOnce,
     reducedMotion: reducedMotion.matches,
-    revealWithin,
     transitionContent,
   };
 
-  revealWithin(document);
+  enhanceRecords();
 
   const readingModeButton = document.createElement("button");
   readingModeButton.className = "reading-mode-toggle";
@@ -463,23 +321,37 @@
   readingModeButton.setAttribute("aria-label", "კითხვის ფერის რეჟიმის შეცვლა");
   menuButton?.before(readingModeButton);
 
+  if (siteHeader) {
+    const syncHeaderBlockSize = () => {
+      root.style.setProperty("--header-block-size", `${siteHeader.getBoundingClientRect().height}px`);
+    };
+    syncHeaderBlockSize();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(syncHeaderBlockSize).observe(siteHeader, { box: "border-box" });
+    } else {
+      window.addEventListener("resize", syncHeaderBlockSize);
+    }
+  }
+
   const applyReadingMode = (dark) => {
     root.dataset.readingMode = dark ? "dark" : "light";
     readingModeButton.setAttribute("aria-pressed", String(dark));
     readingModeButton.textContent = dark ? "დღის კითხვა" : "ღამის კითხვა";
   };
 
-  let savedReadingMode = "light";
-  try {
-    savedReadingMode = localStorage.getItem("reading-mode") || "light";
-  } catch {
-    savedReadingMode = "light";
-  }
-  applyReadingMode(savedReadingMode === "dark");
+  applyReadingMode(root.dataset.readingMode === "dark");
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) applyReadingMode(root.dataset.readingMode === "dark");
+  });
+  let themeTimer = 0;
 
   readingModeButton.addEventListener("click", () => {
     const dark = root.dataset.readingMode !== "dark";
+    root.classList.add("reading-mode-changing");
     applyReadingMode(dark);
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(() => root.classList.remove("reading-mode-changing"),
+      motionDuration("--duration-medium"));
     try {
       localStorage.setItem("reading-mode", dark ? "dark" : "light");
     } catch {

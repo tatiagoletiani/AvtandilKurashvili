@@ -6,14 +6,24 @@
   <meta name="description" content="ინტერვიუები, სტატიები, ლიტერატურული მასალები და ღონისძიებები.">
   <meta property="og:title" content="პრესა — ავთანდილ ყურაშვილი"><meta property="og:description" content="ინტერვიუები, სტატიები, ლიტერატურული მასალები და ღონისძიებები."><meta property="og:type" content="website"><meta property="og:locale" content="ka_GE"><meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261128-burgundy">
+  <script src="../assets/js/motion.js?v=20261130-page-sequence"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261130-page-sequence">
+  <link rel="expect" href="#site-content-ready" blocking="render">
 </head>
-<body class="page-press">
+<body class="page-shell page-press">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
-  <header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a></nav></div></header>
-  <main id="main">
-    <header class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">საჯარო საუბრები</p><h1>პრესა და ინტერვიუები</h1></div><p>ინტერვიუები, სტატიები, ლიტერატურული მასალები და ღონისძიებები წყაროსა და სტატუსის მითითებით.</p></div></header>
-    <section>
+  <header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html" aria-current="page">პრესა</a><a href="contact.html">კონტაქტი</a></nav></div></header>
+  <main id="main" tabindex="-1">
+    <header class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">საჯარო საუბრები</p>
+          <h1>პრესა და ინტერვიუები</h1>
+        </div>
+        <p class="page-intro">ინტერვიუები, სტატიები, ლიტერატურული მასალები და ღონისძიებები წყაროსა და სტატუსის მითითებით.</p>
+      </div>
+    </header>
+    <section class="page-content">
       <div class="container">
         <div class="notice">მესამე მხარის ბმულები ახალ ჩანართში იხსნება.</div>
         <div class="filter-group press-filters" role="toolbar" aria-label="პრესის კატეგორიები">
@@ -28,7 +38,8 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
-  <script src="../data/content.js?v=20261128-press"></script><script src="../assets/js/press.js?v=20261128-press"></script><script src="../assets/js/main.js?v=20260805-native-nav"></script>
+  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
+  <script src="../data/content.js?v=20261128-press"></script><script src="../assets/js/press.js?v=20261129-editorial-notes"></script><script src="../assets/js/main.js?v=20261130-crossfade"></script>
+  <span id="site-content-ready" hidden></span>
 </body>
 </html>

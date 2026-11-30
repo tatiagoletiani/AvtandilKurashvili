@@ -5,7 +5,7 @@ if (awardsRoot) {
   awardsRoot.innerHTML = awardsContent.awards
     .map(
       (award, index) => `
-        <article class="card award-record ${index === 0 ? "award-feature" : ""}">
+        <article class="editorial-record card award-record ${index === 0 ? "award-feature" : ""}">
           <p class="meta">${award.date} · ${award.category}</p>
           <h2>${award.title}</h2>
           <p><strong>${award.institution}</strong></p>

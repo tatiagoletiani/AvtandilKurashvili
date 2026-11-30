@@ -20,8 +20,8 @@ const renderDocuments = () => {
   documentsRoot.innerHTML = documents
     .map(
       (documentRecord, index) => `
-        <article class="document-row">
-          <span class="document-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        <article class="editorial-record document-row">
+          <span class="editorial-index document-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
           <div>
             <p class="meta">${documentRecord.category} · ${documentRecord.date}</p>
             <h2>${documentRecord.title}</h2>

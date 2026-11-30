@@ -11,21 +11,23 @@
   <meta property="og:locale" content="ka_GE">
   <meta property="og:image" content="assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="assets/images/favicon.svg">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128-burgundy">
+  <script src="assets/js/motion.js?v=20261130-page-sequence"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261130-page-sequence">
+  <link rel="expect" href="#site-content-ready" blocking="render">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav"><span>მენიუ</span></button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button>
       <nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია">
         <a href="index.html" aria-current="page">მთავარი</a><a href="pages/biography.html">ბიოგრაფია</a><a href="pages/books.html">წიგნები</a><a href="pages/poems.html">ლექსები</a><a href="pages/awards.html">ჯილდოები</a><a href="pages/archive.html">არქივი</a><a href="pages/media.html">მედია</a><a href="pages/press.html">პრესა</a><a href="pages/contact.html">კონტაქტი</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-stage">
         <div class="hero-copy">
@@ -49,7 +51,7 @@
 
     <section class="focus-section" aria-labelledby="focus-heading">
       <div class="container focus-grid">
-        <div class="section-rail"><span>02</span><p>ავტორი ფოკუსში</p></div>
+        <div class="section-rail"><span class="editorial-index" aria-hidden="true">02</span><p>ავტორი ფოკუსში</p></div>
         <div class="focus-statement reveal">
           <p class="eyebrow">ლიტერატურული პორტრეტი</p>
           <h2 id="focus-heading">სიტყვის, თარგმანისა და სარედაქციო კულტურის მრავალწლიანი მსახურება.</h2>
@@ -65,24 +67,24 @@
     <section class="works-section" aria-labelledby="books-heading">
       <div class="container">
         <header class="works-heading">
-          <div class="section-rail"><span>03</span><p>რჩეული გამოცემები</p></div>
+          <div class="section-rail"><span class="editorial-index" aria-hidden="true">03</span><p>რჩეული გამოცემები</p></div>
           <h2 id="books-heading">წიგნები, როგორც დროის ნიშნები</h2>
           <p>არჩეული გამოცემები წარმოდგენილია ბიბლიოგრაფიული სიზუსტისადმი ყურადღებით. დროებითი ცნობები შესაბამისი ნიშნითაა გამოყოფილი.</p>
         </header>
         <div class="book-catalogue curated-works">
-          <article class="book-entry book-feature reveal">
-            <span class="entry-number" aria-hidden="true">01</span>
+          <article class="editorial-record book-entry book-feature reveal">
+            <span class="editorial-index entry-number" aria-hidden="true">01</span>
             <img src="assets/images/book-placeholder.svg" alt="სინათლის ნაპირის ყდის დროებითი ნიმუში" width="360" height="540">
             <div><p class="meta">პოეზია</p><span class="verification-badge verification-placeholder">დროებითი მონაცემი</span><h3>სინათლის ნაპირი</h3><p>კატალოგური აღწერა დასაზუსტებელია.</p></div>
           </article>
           <div class="works-list">
-            <article class="book-entry reveal">
-              <span class="entry-number" aria-hidden="true">02</span>
+            <article class="editorial-record book-entry reveal">
+              <span class="editorial-index entry-number" aria-hidden="true">02</span>
               <img src="assets/images/book-placeholder.svg" alt="რკინის ყვავილების ყდის დროებითი ნიმუში" width="240" height="360" loading="lazy">
               <div><p class="meta">პოეზია</p><span class="verification-badge verification-placeholder">დროებითი მონაცემი</span><h3>რკინის ყვავილები</h3><p>ანოტაცია დასამატებელია.</p></div>
             </article>
-            <article class="book-entry reveal">
-              <span class="entry-number" aria-hidden="true">03</span>
+            <article class="editorial-record book-entry reveal">
+              <span class="editorial-index entry-number" aria-hidden="true">03</span>
               <img src="assets/images/book-placeholder.svg" alt="ცდომილთა დღესასწაულის ყდის დროებითი ნიმუში" width="240" height="360" loading="lazy">
               <div><p class="meta">პროზა · რომანი</p><span class="verification-badge verification-needs-review">საჭიროებს გადამოწმებას</span><h3>ცდომილთა დღესასწაული</h3><p>რომანი მოხსენიებულია ეროვნულ ბიბლიოთეკის ბიოგრაფიულ ჩანაწერში.</p></div>
             </article>
@@ -95,7 +97,7 @@
     <section class="quotation-section" aria-labelledby="quotation-heading">
       <div class="quotation-field" aria-hidden="true">„</div>
       <div class="container quotation-layout">
-        <div class="section-rail section-rail-light"><span>04</span><p>ხმის ჩანაწერი</p></div>
+        <div class="section-rail section-rail-light"><span class="editorial-index" aria-hidden="true">04</span><p>ხმის ჩანაწერი</p></div>
         <div id="quotation-slider" class="quotation-slider" role="region" aria-roledescription="ციტატების სლაიდერი" aria-label="ავტორის ციტატები" tabindex="0">
           <p class="eyebrow" id="quotation-heading">ავტორის ციტატები</p>
           <div id="quotation-content" aria-live="polite"><blockquote class="quote">ციტატები იტვირთება…</blockquote></div>
@@ -111,7 +113,7 @@
     <section class="timeline-preview-section" aria-labelledby="timeline-preview-heading">
       <div class="container timeline-preview-grid">
         <header>
-          <div class="section-rail"><span>05</span><p>ქრონოლოგია</p></div>
+          <div class="section-rail"><span class="editorial-index" aria-hidden="true">05</span><p>ქრონოლოგია</p></div>
           <p class="eyebrow">ცხოვრება და მოღვაწეობა</p>
           <h2 id="timeline-preview-heading">წლები, რომლებმაც შექმნა ლიტერატურული გზა</h2>
           <a class="text-action" href="pages/biography.html">ინტერაქტიული ბიოგრაფია</a>
@@ -123,13 +125,13 @@
     <section class="legacy-section" aria-labelledby="legacy-heading">
       <div class="container legacy-layout">
         <div class="legacy-title">
-          <div class="section-rail section-rail-light"><span>06</span><p>მემკვიდრეობა</p></div>
+          <div class="section-rail section-rail-light"><span class="editorial-index" aria-hidden="true">06</span><p>მემკვიდრეობა</p></div>
           <h2 id="legacy-heading">სიტყვა, თარგმანი, რედაქტორობა</h2>
         </div>
         <div class="legacy-notes">
-          <article class="reveal"><span>01</span><h3>პოეზია და პროზა</h3><p>შემოქმედებითი მემკვიდრეობის სრული აღწერა დაემატება დადასტურებული ბიბლიოგრაფიის მიხედვით.</p></article>
-          <article class="reveal"><span>02</span><h3>ჟურნალი „განთიადი“</h3><p>ავტორის რედაქციული საქმიანობის ქრონოლოგია წარმოდგენილია ბიოგრაფიის გვერდზე.</p></article>
-          <article class="reveal"><span>03</span><h3>ლიტერატურული დიალოგი</h3><p>თარგმანების ჩამონათვალი და გამოცემათა მონაცემები საჭიროებს სრულ კატალოგურ დაზუსტებას.</p></article>
+          <article class="editorial-record reveal"><span class="editorial-index" aria-hidden="true">01</span><h3>პოეზია და პროზა</h3><p>შემოქმედებითი მემკვიდრეობის სრული აღწერა დაემატება დადასტურებული ბიბლიოგრაფიის მიხედვით.</p></article>
+          <article class="editorial-record reveal"><span class="editorial-index" aria-hidden="true">02</span><h3>ჟურნალი „განთიადი“</h3><p>ავტორის რედაქციული საქმიანობის ქრონოლოგია წარმოდგენილია ბიოგრაფიის გვერდზე.</p></article>
+          <article class="editorial-record reveal"><span class="editorial-index" aria-hidden="true">03</span><h3>ლიტერატურული დიალოგი</h3><p>თარგმანების ჩამონათვალი და გამოცემათა მონაცემები საჭიროებს სრულ კატალოგურ დაზუსტებას.</p></article>
         </div>
       </div>
     </section>
@@ -137,7 +139,7 @@
     <section id="media-preview" class="media-preview-section" aria-labelledby="media-preview-heading">
       <div class="container">
         <header class="media-preview-heading">
-          <div class="section-rail"><span>07</span><p>ვიზუალური არქივი</p></div>
+          <div class="section-rail"><span class="editorial-index" aria-hidden="true">07</span><p>ვიზუალური არქივი</p></div>
           <h2 id="media-preview-heading">კადრები მეხსიერებიდან</h2>
           <a class="text-action" href="pages/media.html">სრული მედიაარქივი</a>
         </header>
@@ -148,7 +150,7 @@
     <section class="poem-feature" aria-labelledby="poem-feature-heading">
       <div class="container poem-feature-grid">
         <div class="poem-feature-title">
-          <div class="section-rail"><span>08</span><p>კითხვის ოთახი</p></div>
+          <div class="section-rail"><span class="editorial-index" aria-hidden="true">08</span><p>კითხვის ოთახი</p></div>
           <p class="eyebrow">პოეზიის მოკლე ამონარიდი</p>
           <h2 id="poem-feature-heading">წაიკითხეთ ლექსი</h2>
         </div>
@@ -161,22 +163,22 @@
         <p class="eyebrow">სრული ციფრული კოლექცია</p>
         <h2 id="archive-gateway-heading">შეისწავლეთ მემკვიდრეობა საკუთარი გზით.</h2>
         <nav class="archive-explorer" aria-label="არქივის განყოფილებები">
-          <a href="pages/biography.html"><span>01</span><strong>ბიოგრაფია</strong></a>
-          <a href="pages/books.html"><span>02</span><strong>წიგნები</strong></a>
-          <a href="pages/poems.html"><span>03</span><strong>ლექსები</strong></a>
-          <a href="pages/awards.html"><span>04</span><strong>ჯილდოები</strong></a>
-          <a href="pages/archive.html"><span>05</span><strong>არქივი</strong></a>
-          <a href="pages/media.html"><span>06</span><strong>მედია</strong></a>
+          <a href="pages/biography.html"><span class="editorial-index" aria-hidden="true">01</span><strong>ბიოგრაფია</strong></a>
+          <a href="pages/books.html"><span class="editorial-index" aria-hidden="true">02</span><strong>წიგნები</strong></a>
+          <a href="pages/poems.html"><span class="editorial-index" aria-hidden="true">03</span><strong>ლექსები</strong></a>
+          <a href="pages/awards.html"><span class="editorial-index" aria-hidden="true">04</span><strong>ჯილდოები</strong></a>
+          <a href="pages/archive.html"><span class="editorial-index" aria-hidden="true">05</span><strong>არქივი</strong></a>
+          <a href="pages/media.html"><span class="editorial-index" aria-hidden="true">06</span><strong>მედია</strong></a>
         </nav>
         <div class="archive-gateway-note">
-          <p>საიტი ეტაპობრივად ივსება გადამოწმებული ბიბლიოგრაფიული და საარქივო ცნობებით.</p>
+          <p class="notice">საიტი ეტაპობრივად ივსება გადამოწმებული ბიბლიოგრაფიული და საარქივო ცნობებით.</p>
           <a class="button button-light" href="pages/archive.html">არქივის გახსნა</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
+  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
 
   <dialog id="poem-dialog" class="reading-dialog" aria-labelledby="poem-dialog-title">
     <div class="reading-dialog-inner">
@@ -189,7 +191,8 @@
     </div>
   </dialog>
   <script src="data/content.js?v=20260806-media-six"></script>
-  <script src="assets/js/home.js?v=20260806-media-six"></script>
-  <script src="assets/js/main.js?v=20260805-native-nav"></script>
+  <script src="assets/js/home.js?v=20261130-slow-handoff"></script>
+  <script src="assets/js/main.js?v=20261130-crossfade"></script>
+  <span id="site-content-ready" hidden></span>
 </body>
 </html>

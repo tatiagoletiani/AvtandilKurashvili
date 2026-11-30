@@ -11,9 +11,11 @@
   <meta property="og:locale" content="ka_GE">
   <meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261128-burgundy">
+  <script src="../assets/js/motion.js?v=20261130-page-sequence"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261130-page-sequence">
+  <link rel="expect" href="#site-content-ready" blocking="render">
 </head>
-<body class="page-biography">
+<body class="page-shell page-biography">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
   <header class="site-header">
     <div class="container nav">
@@ -21,7 +23,7 @@
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button>
       <nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია">
         <a href="../index.html">მთავარი</a>
-        <a href="biography.html">ბიოგრაფია</a>
+        <a href="biography.html" aria-current="page">ბიოგრაფია</a>
         <a href="books.html">წიგნები</a>
         <a href="poems.html">ლექსები</a>
         <a href="awards.html">ჯილდოები</a>
@@ -33,18 +35,18 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <header class="page-hero">
       <div class="container page-hero-grid">
         <div>
           <p class="eyebrow">ცხოვრება და მოღვაწეობა</p>
           <h1>ბიოგრაფია</h1>
         </div>
-        <p>ქრონოლოგიური ჩანაწერები დაყოფილია თემებად. თითოეულ ეტაპს ახლავს წყარო და გადამოწმების სტატუსი.</p>
+        <p class="page-intro">ქრონოლოგიური ჩანაწერები დაყოფილია თემებად. თითოეულ ეტაპს ახლავს წყარო და გადამოწმების სტატუსი.</p>
       </div>
     </header>
 
-    <section class="timeline-section">
+    <section class="page-content timeline-section">
       <div class="container">
         <div class="notice"><strong>სარედაქციო შენიშვნა:</strong> ჩანაწერები, რომლებსაც პირველწყარო ჯერ არ ახლავს, შესაბამისი სტატუსითაა მონიშნული.</div>
         <div class="timeline-toolbar">
@@ -66,12 +68,13 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div>
-      <div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div>
+      <div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div>
     </div>
   </footer>
 
   <script src="../data/content.js"></script>
-  <script src="../assets/js/biography.js?v=20260805-motion"></script>
-  <script src="../assets/js/main.js?v=20260805-native-nav"></script>
+  <script src="../assets/js/biography.js?v=20261128-design-system"></script>
+  <script src="../assets/js/main.js?v=20261130-crossfade"></script>
+  <span id="site-content-ready" hidden></span>
 </body>
 </html>

@@ -6,26 +6,54 @@
   <meta name="description" content="ავთანდილ ყურაშვილის დოკუმენტები, ხელნაწერები, ინტერვიუები და PDF მასალები.">
   <meta property="og:title" content="არქივი — ავთანდილ ყურაშვილი"><meta property="og:description" content="ავთანდილ ყურაშვილის დოკუმენტები, ხელნაწერები, ინტერვიუები და PDF მასალები."><meta property="og:type" content="website"><meta property="og:locale" content="ka_GE"><meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261128-burgundy">
+  <script src="../assets/js/motion.js?v=20261130-page-sequence"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261130-page-sequence">
+  <link rel="expect" href="#site-content-ready" blocking="render">
 </head>
-<body class="page-archive">
+<body class="page-shell page-archive">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
-  <header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a></nav></div></header>
-  <main id="main">
-    <header class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">ციფრული კოლექცია</p><h1>არქივი და PDF დოკუმენტები</h1></div><p>ხელნაწერები, ინტერვიუები, წერილები, წიგნის ამონარიდები და ბიბლიოგრაფიული მასალები ერთიან საცავში.</p></div></header>
-    <section class="archive-collection"><div class="container">
-      <div class="notice">PDF ფაილები ჯერ არ არის დამატებული. განათავსეთ მხოლოდ უფლებამოსილი დოკუმენტები <code>assets/documents/</code>-ში და განაახლეთ <code>data/content.js</code>.</div>
-      <form id="archive-controls" class="archive-controls" role="search">
-        <label><span>დოკუმენტის ძიება</span><input id="archive-search" type="search" autocomplete="off" placeholder="სათაური ან აღწერა"></label>
-        <label><span>კატეგორია</span><select id="archive-category"><option value="all">ყველა კატეგორია</option><option value="ბიბლიოგრაფია">ბიბლიოგრაფია</option><option value="წიგნის ამონარიდი">წიგნის ამონარიდი</option><option value="ინტერვიუ">ინტერვიუ</option></select></label>
-        <button class="button secondary" type="reset">გასუფთავება</button>
-      </form>
-      <p id="archive-status" class="results-status" role="status" aria-live="polite"></p>
-      <div id="documents" class="archive-documents"></div>
-      <div id="archive-empty" class="empty-state" hidden><h2>დოკუმენტი ვერ მოიძებნა</h2><p>შეცვალეთ საძიებო სიტყვა ან კატეგორია.</p></div>
-    </div></section>
+  <header class="site-header"><div class="container nav"><a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a><button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button><nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია"><a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html" aria-current="page">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a></nav></div></header>
+  <main id="main" tabindex="-1">
+    <header class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">ციფრული კოლექცია</p>
+          <h1>არქივი და PDF დოკუმენტები</h1>
+        </div>
+        <p class="page-intro">ხელნაწერები, ინტერვიუები, წერილები, წიგნის ამონარიდები და ბიბლიოგრაფიული მასალები ერთიან საცავში.</p>
+      </div>
+    </header>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="notice">PDF ფაილები ჯერ არ არის დამატებული. განათავსეთ მხოლოდ უფლებამოსილი დოკუმენტები <code>assets/documents/</code>-ში და განაახლეთ <code>data/content.js</code>.</div>
+        <form id="archive-controls" class="filter-fields" role="search">
+          <label>
+            <span>დოკუმენტის ძიება</span>
+            <input id="archive-search" type="search" autocomplete="off" placeholder="სათაური ან აღწერა">
+          </label>
+          <label>
+            <span>კატეგორია</span>
+            <select id="archive-category">
+              <option value="all">ყველა კატეგორია</option>
+              <option value="ბიბლიოგრაფია">ბიბლიოგრაფია</option>
+              <option value="წიგნის ამონარიდი">წიგნის ამონარიდი</option>
+              <option value="ინტერვიუ">ინტერვიუ</option>
+            </select>
+          </label>
+          <button type="reset">გასუფთავება</button>
+        </form>
+        <p id="archive-status" class="results-status" role="status" aria-live="polite"></p>
+        <div id="documents" class="archive-documents"></div>
+        <div id="archive-empty" class="empty-state" hidden>
+          <h2>დოკუმენტი ვერ მოიძებნა</h2>
+          <p>შეცვალეთ საძიებო სიტყვა ან კატეგორია.</p>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
-  <script src="../data/content.js"></script><script src="../assets/js/archive.js?v=20260805-motion"></script><script src="../assets/js/main.js?v=20260805-native-nav"></script>
+  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
+  <script src="../data/content.js"></script><script src="../assets/js/archive.js?v=20261128-design-system"></script><script src="../assets/js/main.js?v=20261130-crossfade"></script>
+  <span id="site-content-ready" hidden></span>
 </body>
 </html>

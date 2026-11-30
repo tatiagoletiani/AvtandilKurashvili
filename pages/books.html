@@ -11,32 +11,37 @@
   <meta property="og:locale" content="ka_GE">
   <meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261128-burgundy">
+  <script src="../assets/js/motion.js?v=20261130-page-sequence"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261130-page-sequence">
+  <link rel="expect" href="#site-content-ready" blocking="render">
 </head>
-<body class="page-books">
+<body class="page-shell page-books">
   <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button>
       <nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია">
-        <a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a>
+        <a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html" aria-current="page">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <header class="page-hero">
       <div class="container page-hero-grid">
-        <div><p class="eyebrow">გამოცემათა კატალოგი</p><h1>წიგნები და პუბლიკაციები</h1></div>
-        <p>მოძებნეთ სათაურით, გაფილტრეთ ჟანრითა და ათწლეულით, შემდეგ გახსენით სრული ბიბლიოგრაფიული აღწერა.</p>
+        <div>
+          <p class="eyebrow">გამოცემათა კატალოგი</p>
+          <h1>წიგნები და პუბლიკაციები</h1>
+        </div>
+        <p class="page-intro">მოძებნეთ სათაურით, გაფილტრეთ ჟანრითა და ათწლეულით, შემდეგ გახსენით სრული ბიბლიოგრაფიული აღწერა.</p>
       </div>
     </header>
 
-    <section class="catalogue-section">
+    <section class="page-content catalogue-section">
       <div class="container">
         <div class="notice">დროებითი მონაცემები თვალსაჩინოდ არის მონიშნული. საჯაროდ გამოყენებამდე ჩანაწერი უნდა შედარდეს გამოცემის სატიტულო გვერდსა და სანდო კატალოგთან.</div>
-        <form id="catalogue-controls" class="catalogue-controls" role="search">
+        <form id="catalogue-controls" class="filter-fields" role="search">
           <label>
             <span>ძიება სათაურით</span>
             <input id="book-search" type="search" autocomplete="off" placeholder="შეიყვანეთ წიგნის სათაური">
@@ -67,7 +72,7 @@
               <option value="რომანი">რომანი</option>
             </select>
           </label>
-          <button class="button secondary" id="reset-catalogue" type="reset">გასუფთავება</button>
+          <button id="reset-catalogue" type="reset">გასუფთავება</button>
         </form>
         <p id="catalogue-status" class="results-status" role="status" aria-live="polite"></p>
         <div id="catalogue" class="interactive-catalogue"></div>
@@ -85,9 +90,10 @@
     <p id="cover-dialog-title"></p>
   </dialog>
 
-  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div>საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
+  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
   <script src="../data/content.js"></script>
-  <script src="../assets/js/catalogue.js?v=20260805-motion"></script>
-  <script src="../assets/js/main.js?v=20260805-native-nav"></script>
+  <script src="../assets/js/catalogue.js?v=20261128-design-system"></script>
+  <script src="../assets/js/main.js?v=20261130-crossfade"></script>
+  <span id="site-content-ready" hidden></span>
 </body>
 </html>
