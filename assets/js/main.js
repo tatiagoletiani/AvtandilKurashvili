@@ -9,12 +9,12 @@
   const menuButton = document.querySelector(".menu-button");
   const navLinks = document.querySelector(".nav-links");
   const siteHeader = document.querySelector(".site-header");
+  const readingModeButton = document.querySelector(".reading-mode-toggle");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileMenuQuery = window.matchMedia("(max-width: 1024px)");
   const motionDuration = (token) => Number.parseFloat(getComputedStyle(root).getPropertyValue(token));
   let scrollFrame = 0;
   let menuReturnFocus = null;
-  let menuFocusFrame = 0;
   root.classList.add("motion-enhanced");
 
   const progress = document.createElement("div");
@@ -23,26 +23,28 @@
   body.prepend(progress);
 
   const backToTop = document.createElement("button");
-  backToTop.className = "back-to-top";
+  backToTop.className = "button back-to-top";
   backToTop.type = "button";
-  backToTop.setAttribute("aria-label", "გვერდის დასაწყისში დაბრუნება");
+  backToTop.setAttribute("aria-label", "ზემოთ — გვერდის დასაწყისში დაბრუნება");
   backToTop.textContent = "ზემოთ ↑";
   body.append(backToTop);
 
   const setMenuState = (open, options = {}) => {
     if (!menuButton || !navLinks) return;
     const wasOpen = navLinks.classList.contains("open");
-    cancelAnimationFrame(menuFocusFrame);
     navLinks.classList.toggle("open", open);
     navLinks.inert = !open && mobileMenuQuery.matches;
     navLinks.setAttribute("aria-hidden", String(!open && mobileMenuQuery.matches));
     menuButton.setAttribute("aria-expanded", String(open));
     body.classList.toggle("menu-open", open);
+    document.querySelectorAll("main, .site-footer, .skip-link, .back-to-top").forEach((element) => {
+      element.inert = open;
+    });
 
     if (open && !wasOpen) {
       menuReturnFocus = document.activeElement;
       if (options.focus !== false) {
-        menuFocusFrame = requestAnimationFrame(() => navLinks.querySelector("a")?.focus({ preventScroll: true }));
+        navLinks.querySelector("a")?.focus({ preventScroll: true });
       }
     } else if (!open && wasOpen && options.restoreFocus) {
       (menuReturnFocus instanceof HTMLElement ? menuReturnFocus : menuButton).focus();
@@ -104,29 +106,12 @@
     else link.removeAttribute("aria-current");
   });
 
-  const footerGrid = document.querySelector(".footer-grid");
-  if (footerGrid && !footerGrid.querySelector(".footer-navigation")) {
-    const footerBrand = footerGrid.children[0];
-    const footerNotice = footerGrid.children[1];
-    footerBrand.classList.add("footer-brand");
-    footerBrand.innerHTML = `
-      <strong>ავთანდილ ყურაშვილი</strong>
-      <span>ლიტერატურული არქივი · © <span data-current-year></span></span>
-    `;
-    footerNotice.classList.add("footer-notice");
-    const footerNavigation = document.createElement("nav");
-    footerNavigation.className = "footer-navigation";
-    footerNavigation.setAttribute("aria-label", "ქვედა ნავიგაცია");
-    navLinks?.querySelectorAll("a[href]").forEach((link) => {
-      footerNavigation.append(link.cloneNode(true));
-    });
-    footerGrid.append(footerNavigation);
-  }
-
   const syncScrollState = () => {
     scrollFrame = 0;
     siteHeader?.classList.toggle("is-scrolled", window.scrollY > 24);
-    backToTop.classList.toggle("is-visible", window.scrollY > 560);
+    const showBackToTop = window.scrollY > 560;
+    backToTop.classList.toggle("is-visible", showBackToTop);
+    backToTop.tabIndex = showBackToTop ? 0 : -1;
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;
     progress.style.transform = `scaleX(${ratio})`;
@@ -140,49 +125,9 @@
   window.addEventListener("scroll", requestScrollSync, { passive: true });
   window.addEventListener("resize", requestScrollSync, { passive: true });
   backToTop.addEventListener("click", () => {
+    document.querySelector("main")?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
   });
-
-  const revealCallbacks = new WeakMap();
-  const revealObserver =
-    "IntersectionObserver" in window && !reducedMotion.matches
-      ? new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              revealCallbacks.get(entry.target)?.(entry.target);
-              revealCallbacks.delete(entry.target);
-              revealObserver.unobserve(entry.target);
-            });
-          },
-          { threshold: 0.12, rootMargin: "0px 0px -5% 0px" },
-        )
-      : null;
-
-  const lineHosts = [
-    ".works-list",
-    ".home-timeline-preview",
-    ".legacy-notes",
-    ".media-preview-grid",
-    ".interactive-catalogue",
-    ".press-list",
-    ".archive-documents",
-    ".media-gallery",
-    ".poem-list",
-    ".contact-grid",
-    ".grid-3",
-  ];
-
-  const ensureDividers = (scope) => {
-    scope.querySelectorAll(lineHosts.join(",")).forEach((host) => {
-      if (host.querySelector(":scope > .motion-line")) return;
-      host.classList.add("motion-line-host");
-      const line = document.createElement("span");
-      line.className = "motion-line";
-      line.setAttribute("aria-hidden", "true");
-      host.prepend(line);
-    });
-  };
 
   const enhanceDetails = (scope) => {
     scope.querySelectorAll("details.record-details:not([data-motion-ready])").forEach((details) => {
@@ -225,16 +170,13 @@
     });
   };
 
-  const enhanceRecords = (scope = document) => {
-    ensureDividers(scope);
-    enhanceDetails(scope);
-  };
-
   const contentAnimations = new WeakMap();
+  const supportsPageTransitionState = CSS.supports("selector(:active-view-transition)");
+  const pageTransitionActive = () => supportsPageTransitionState && root.matches(":active-view-transition");
   const fadeContent = (element, duration) => {
     if (!element) return;
     contentAnimations.get(element)?.cancel();
-    if (reducedMotion.matches || !element.animate) return;
+    if (reducedMotion.matches || !element.animate || pageTransitionActive()) return;
     const animation = element.animate([{ opacity: 0.72 }, { opacity: 1 }], {
       duration: motionDuration(duration),
       easing: getComputedStyle(root).getPropertyValue("--ease-premium").trim(),
@@ -256,7 +198,7 @@
   const transitionContent = (container, update) => {
     if (!container || typeof update !== "function") return;
     update();
-    enhanceRecords(container);
+    enhanceDetails(container);
     if (contentAnimations.get(container)?.playState !== "running") {
       fadeContent(container, "--duration-filter");
     }
@@ -293,33 +235,21 @@
     dialogTimers.set(dialog, timer);
   };
 
-  const observeOnce = (elements, callback) => {
-    [...elements].forEach((element) => {
-      if (revealObserver) {
-        revealCallbacks.set(element, callback);
-        revealObserver.observe(element);
-      } else {
-        callback(element);
-      }
-    });
-  };
-
   window.MotionSystem = {
     animateContent,
     closeDialog,
     openDialog,
-    observeOnce,
-    reducedMotion: reducedMotion.matches,
+    pageTransitionActive,
     transitionContent,
   };
 
-  enhanceRecords();
-
-  const readingModeButton = document.createElement("button");
-  readingModeButton.className = "reading-mode-toggle";
-  readingModeButton.type = "button";
-  readingModeButton.setAttribute("aria-label", "კითხვის ფერის რეჟიმის შეცვლა");
-  menuButton?.before(readingModeButton);
+  // Deferred page scripts populate the initial rows before this event.
+  document.addEventListener("DOMContentLoaded", () => {
+    enhanceDetails(document);
+    document.querySelectorAll("[data-pending-records]").forEach((element) => {
+      element.removeAttribute("data-pending-records");
+    });
+  }, { once: true });
 
   if (siteHeader) {
     const syncHeaderBlockSize = () => {
@@ -335,8 +265,7 @@
 
   const applyReadingMode = (dark) => {
     root.dataset.readingMode = dark ? "dark" : "light";
-    readingModeButton.setAttribute("aria-pressed", String(dark));
-    readingModeButton.textContent = dark ? "დღის კითხვა" : "ღამის კითხვა";
+    readingModeButton.setAttribute("aria-label", dark ? "დღის კითხვა — რეჟიმი" : "ღამის კითხვა — რეჟიმი");
   };
 
   applyReadingMode(root.dataset.readingMode === "dark");
@@ -361,14 +290,4 @@
 
   const year = document.querySelector("[data-current-year]");
   if (year) year.textContent = new Date().getFullYear();
-
-  const form = document.querySelector("#contact-form");
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      document.querySelector("#form-status").textContent =
-        "გმადლობთ. ეს სადემონსტრაციო ფორმაა და შეტყობინება არ იგზავნება. რეალური გაგზავნისთვის საჭიროა სერვისის დაკავშირება.";
-      form.reset();
-    });
-  }
 })();

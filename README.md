@@ -30,7 +30,7 @@ This was chosen because you requested a beginner-friendly HTML/CSS/JavaScript st
 - `pages/archive.html` — PDF archive
 - `pages/media.html` — gallery and lightbox
 - `pages/press.html` — interviews, criticism, and press
-- `pages/contact.html` — professional contact form demo
+- `pages/contact.html` — professional contact information and an offline message draft
 
 ## Folder structure
 
@@ -53,6 +53,7 @@ avtandil-kurashvili-website/
     ├── js/
     │   ├── main.js
     │   ├── home.js
+    │   ├── book-cover.js
     │   ├── biography.js
     │   ├── catalogue.js
     │   ├── poems.js
@@ -62,7 +63,6 @@ avtandil-kurashvili-website/
     │   └── archive.js
     ├── images/
     │   ├── portrait-placeholder.svg
-    │   ├── book-placeholder.svg
     │   └── favicon.svg
     └── documents/
 ```
@@ -121,7 +121,7 @@ Each content entry includes `title`, `date`, `category`, `description`, `source`
 
 Preserve quotation marks, commas, and braces. A JavaScript syntax error can stop
 the corresponding collection from rendering. Placeholder and review-required
-records are visibly labelled by the interface.
+records may be labelled or kept out of the public view, depending on the collection.
 
 ## Replace the portrait and book covers
 
@@ -129,8 +129,11 @@ records are visibly labelled by the interface.
 2. Prefer lowercase, hyphenated filenames, for example:
    - `avtandil-kurashvili-portrait.webp`
    - `sinatlis-napiri-cover.webp`
-3. Replace the relevant `src` path in HTML or `data/content.js`.
-4. Always update the Georgian `alt` text.
+3. For a book, set its `cover` field in `data/content.js` to a path such as
+   `assets/images/sinatlis-napiri-cover.webp`. The homepage, catalogue and cover
+   preview use this image automatically. Leave the field empty to use the
+   labelled typographic cover. Keep the book's `coverStyle` to retain its assigned color.
+4. For a portrait, update the relevant image paths and Georgian `alt` text.
 
 Recommended dimensions:
 
@@ -144,19 +147,20 @@ Do not publish an image unless copyright and attribution are clear.
 
 ## Add PDF documents
 
-1. Place authorized PDF files inside `assets/documents/`.
+1. Create `assets/documents/` if it does not exist. Add only PDF files you have permission to distribute publicly.
 2. Use filenames such as:
    - `biography-ka.pdf`
    - `selected-poems-preview.pdf`
    - `interview-2024.pdf`
-3. In `data/content.js`, replace `file: "#"` with a relative path such as:
+3. In the `archiveDocuments` collection in `data/content.js`, set `file` to the real relative path:
 
 ```js
 file: "../assets/documents/biography-ka.pdf"
 ```
 
-4. Add the actual file size and date.
-5. Confirm that download rights permit public distribution.
+4. Add the actual file size, date, and source. Test the view and download links from the Archive page.
+5. For a document hosted elsewhere, leave `file: ""` and put the publisher or archive URL in `sourceUrl`. The public page links to the source without offering a local download.
+6. Keep both fields empty when material is unavailable.
 
 Suggested PDF organization for future growth:
 
@@ -173,16 +177,15 @@ assets/documents/
 
 When using subfolders, update the paths in `data/content.js`.
 
-## Contact form
+## Publish poems, awards, and photographs
 
-The included contact form is a front-end demonstration. It does not send email. For production, connect it to one of these options:
+- Keep unpublished or uncleared poem text outside the site assets. Browser-side data can be read even when an entry is hidden in the interface. To display an authorized poem, set `verification: "verified"`, set `publicationPermission: "granted"`, and add the approved text in `text` with its original line breaks. Keep the source and publication details with the entry.
+- The Awards page displays supported entries with a `sourceUrl` or a `citation` containing `label` and `url`. The demonstration remains in the working data with `verification: "placeholder"`.
+- Keep external photographs as source links by marking their rights as `external-copyright`. Use a local image for the gallery only when you can document its use and attribution.
 
-- Formspree
-- Netlify Forms
-- Cloudflare Pages Functions
-- A custom server-side endpoint
+## Contact page
 
-Add spam protection and a privacy notice before enabling submissions.
+The contact page provides an editable draft area. It has no submission or storage. Before enabling submissions, add approved public contact details, connect a delivery service, and verify that messages are delivered. Add spam protection and a privacy notice before taking public submissions.
 
 ## Publish online
 

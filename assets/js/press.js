@@ -2,14 +2,11 @@ const pressRoot = document.querySelector("#press-list");
 const pressStatus = document.querySelector("#press-status");
 const pressFilters = [...document.querySelectorAll("[data-press-filter]")];
 const pressContent = window.SITE_CONTENT;
-const pressVerificationLabels = {
-  verified: "დადასტურებული",
-  "needs-review": "გადასამოწმებელია",
-};
+const publicPress = pressContent.press.filter((entry) => entry.public !== false && entry.verification !== "placeholder");
 
 const renderPress = (category = "all") => {
-  const entries = pressContent.press.filter((entry) => category === "all" || entry.category === category);
-  pressStatus.textContent = `ნაჩვენებია ${entries.length} ჩანაწერი`;
+  const entries = publicPress.filter((entry) => category === "all" || entry.category === category);
+  pressStatus.textContent = `ნაპოვნია ${entries.length} ჩანაწერი`;
   if (!entries.length) {
     pressRoot.innerHTML =
       '<div class="empty-state"><h2>ჩანაწერი ვერ მოიძებნა</h2><p>აირჩიეთ სხვა კატეგორია.</p></div>';
@@ -22,23 +19,25 @@ const renderPress = (category = "all") => {
           <p class="editorial-index press-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
           <div>
             <div class="meta press-record-meta">
-              <span>${entry.categoryLabel}</span><span>${entry.date}</span><span>${entry.publication}</span>
+              <span>${entry.categoryLabel}</span>
+              ${entry.dateKind !== "listing" ? `<span>${entry.date}</span>` : ""}
+              <span>${entry.publication}</span>
             </div>
             <h2>${entry.title}</h2>
             <p>${entry.description}</p>
             <div class="record-source">
-              <span class="verification-badge verification-${entry.verification}">${pressVerificationLabels[entry.verification] || pressContent.verificationLabels[entry.verification]}</span>
-              <span>მესამე მხარის წყარო: ${entry.source}</span>
+              <span class="verification-badge verification-${entry.verification}">${pressContent.verificationLabels[entry.verification]}</span>
+              <span>წყარო: ${entry.source}</span>
             </div>
             ${entry.rightsNote ? `<p class="notice">${entry.rightsNote}</p>` : ""}
           </div>
           <div>
             ${
               entry.sourceUrl
-                ? `<a class="text-action" href="${entry.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს გახსნა ↗</a>`
-                : entry.sourceNote
-                  ? `<span class="notice">${entry.sourceNote}</span>`
-                  : ""
+                ? `<a class="text-action control-button control-source" href="${entry.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს ნახვა ↗</a>`
+                : entry.citationUrl
+                  ? `<a class="text-action control-button control-source" href="${entry.citationUrl}" target="_blank" rel="noopener noreferrer">ბიბლიოგრაფიული ჩანაწერი ↗</a>`
+                  : entry.sourceNote ? `<span class="notice">${entry.sourceNote}</span>` : ""
             }
           </div>
         </article>
@@ -54,6 +53,8 @@ const schedulePressRender = (category) => {
 };
 
 pressFilters.forEach((button) => {
+  const category = button.dataset.pressFilter;
+  button.hidden = category !== "all" && !publicPress.some((entry) => entry.category === category);
   button.setAttribute("aria-pressed", String(button.classList.contains("active")));
   button.addEventListener("click", () => {
     pressFilters.forEach((filter) => {

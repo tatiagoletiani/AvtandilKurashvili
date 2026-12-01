@@ -6,11 +6,31 @@ const archiveControls = document.querySelector("#archive-controls");
 const archiveStatus = document.querySelector("#archive-status");
 const archiveEmpty = document.querySelector("#archive-empty");
 
+const archiveAvailability = document.querySelector("#archive-availability");
+const publicDocuments = archiveContent.archiveDocuments.filter((record) => record.verification !== "placeholder");
+
+[...archiveCategory.options].forEach((option) => {
+  if (option.value !== "all" && !publicDocuments.some((record) => record.category === option.value)) option.remove();
+});
+const localPdf = (record) => /^\.\.\/assets\/documents\/(?:[\w-]+\/)*[\w-]+\.pdf$/i.test(record.file || "");
+const externalSource = (record) => /^https?:\/\//i.test(record.sourceUrl || "");
+
+const renderArchiveAction = (record) => {
+  if (localPdf(record)) return `
+    <a class="button secondary" href="${record.file}" target="_blank" rel="noopener noreferrer">PDF-ის ნახვა ↗</a>
+    <a class="button" href="${record.file}" download>ჩამოტვირთვა</a>`;
+  if (externalSource(record)) return `
+    <a class="text-action control-button control-source" href="${record.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს ნახვა ↗</a>`;
+  return "";
+};
+
+archiveAvailability.hidden = publicDocuments.some(localPdf);
+
 const renderDocuments = () => {
   if (!documentsRoot) return;
   const query = archiveSearch?.value.trim().toLocaleLowerCase("ka") || "";
   const category = archiveCategory?.value || "all";
-  const documents = archiveContent.archiveDocuments.filter((documentRecord) => {
+  const documents = publicDocuments.filter((documentRecord) => {
     const searchable = `${documentRecord.title} ${documentRecord.description}`.toLocaleLowerCase("ka");
     return (!query || searchable.includes(query)) &&
       (category === "all" || documentRecord.category === category);
@@ -31,14 +51,12 @@ const renderDocuments = () => {
               <span>წყარო: ${documentRecord.source}</span>
             </div>
           </div>
-          <div class="meta">PDF · ${documentRecord.size}</div>
-          <div class="actions">
-            ${
-              documentRecord.file
-                ? `<a class="button secondary" href="${documentRecord.file}" target="_blank" rel="noopener noreferrer">ნახვა</a><a class="button" href="${documentRecord.file}" download>ჩამოტვირთვა</a>`
-                : `<span class="button is-disabled" aria-disabled="true">ფაილი დასამატებელია</span>`
-            }
-          </div>
+          <div class="meta">${localPdf(documentRecord)
+            ? `PDF ხელმისაწვდომია${documentRecord.size ? ` · ${documentRecord.size}` : ""}`
+            : externalSource(documentRecord) ? "გარე საარქივო წყარო" : "მასალა მიუწვდომელია"}</div>
+          ${localPdf(documentRecord) || externalSource(documentRecord)
+            ? `<div class="actions">${renderArchiveAction(documentRecord)}</div>`
+            : ""}
         </article>
       `,
     )

@@ -9,18 +9,26 @@
   <meta property="og:description" content="ავთანდილ ყურაშვილის წიგნებისა და პუბლიკაციების კატალოგი.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ka_GE">
-  <meta property="og:image" content="../assets/images/avtandil-kurashvili-portrait.jpg">
+  <meta property="og:image" content="https://tatiagoletiani.github.io/AvtandilKurashvili/assets/images/avtandil-kurashvili-portrait.jpg">
+  <meta property="og:image:width" content="1440"><meta property="og:image:height" content="1438">
+  <meta property="og:image:alt" content="ავთანდილ ყურაშვილის პორტრეტი">
+  <meta property="og:url" content="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html">
+  <link rel="canonical" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&amp;family=Noto+Serif+Georgian:wght@400;500;600;700&amp;display=swap">
   <link rel="icon" href="../assets/images/favicon.svg">
-  <script src="../assets/js/motion.js?v=20261130-page-sequence"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261130-page-sequence">
-  <link rel="expect" href="#site-content-ready" blocking="render">
+  <script src="../assets/js/motion.js?v=20261130-prepublication"></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261201-exact-controls">
+  <link rel="expect" href="#site-shell-ready" blocking="render">
+  <script defer src="../assets/js/main.js?v=20261201-controls"></script>
 </head>
 <body class="page-shell page-books">
-  <a class="skip-link" href="#main">ძირითად შინაარსზე გადასვლა</a>
+  <a class="skip-link" href="#main">მთავარ შინაარსზე გადასვლა</a>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="../index.html">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button>
+      <button class="reading-mode-toggle control-button" type="button" aria-label="ღამის კითხვა — რეჟიმი"><span class="day-mode-label">ღამის კითხვა</span><span class="night-mode-label">დღის კითხვა</span></button><button class="menu-button control-button" type="button" aria-expanded="false" aria-controls="primary-nav">მენიუ</button>
       <nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია">
         <a href="../index.html">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html" aria-current="page">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a>
       </nav>
@@ -34,21 +42,21 @@
           <p class="eyebrow">გამოცემათა კატალოგი</p>
           <h1>წიგნები და პუბლიკაციები</h1>
         </div>
-        <p class="page-intro">მოძებნეთ სათაურით, გაფილტრეთ ჟანრითა და ათწლეულით, შემდეგ გახსენით სრული ბიბლიოგრაფიული აღწერა.</p>
+        <p class="page-intro">მოძებნეთ წიგნი სათაურით ან შეარჩიეთ ჟანრი, ათწლეული და გამოცემის ტიპი.</p>
       </div>
     </header>
 
     <section class="page-content catalogue-section">
       <div class="container">
-        <div class="notice">დროებითი მონაცემები თვალსაჩინოდ არის მონიშნული. საჯაროდ გამოყენებამდე ჩანაწერი უნდა შედარდეს გამოცემის სატიტულო გვერდსა და სანდო კატალოგთან.</div>
+        <div class="notice">ათწლეულის მიხედვით იძებნება მხოლოდ ის გამოცემები, რომელთა წელიც წყაროთი დასტურდება.</div>
         <form id="catalogue-controls" class="filter-fields" role="search">
           <label>
             <span>ძიება სათაურით</span>
-            <input id="book-search" type="search" autocomplete="off" placeholder="შეიყვანეთ წიგნის სათაური">
+            <input class="control-field" id="book-search" type="search" autocomplete="off" placeholder="წიგნის სათაური">
           </label>
           <label>
             <span>ჟანრი</span>
-            <select id="book-genre">
+            <select class="control-field control-select" id="book-genre">
               <option value="all">ყველა ჟანრი</option>
               <option value="პოეზია">პოეზია</option>
               <option value="პროზა">პროზა</option>
@@ -56,26 +64,22 @@
           </label>
           <label>
             <span>ათწლეული</span>
-            <select id="book-decade">
+            <select class="control-field control-select" id="book-decade">
               <option value="all">ყველა ათწლეული</option>
-              <option value="1970">1970-იანი</option>
-              <option value="1980">1980-იანი</option>
-              <option value="1990">1990-იანი</option>
-              <option value="2020">2020-იანი</option>
             </select>
           </label>
           <label>
             <span>გამოცემის ტიპი</span>
-            <select id="book-type">
+            <select class="control-field control-select" id="book-type">
               <option value="all">ყველა ტიპი</option>
               <option value="კრებული">კრებული</option>
               <option value="რომანი">რომანი</option>
             </select>
           </label>
-          <button id="reset-catalogue" type="reset">გასუფთავება</button>
+          <button class="control-button" id="reset-catalogue" type="reset">გასუფთავება</button>
         </form>
         <p id="catalogue-status" class="results-status" role="status" aria-live="polite"></p>
-        <div id="catalogue" class="interactive-catalogue"></div>
+        <div id="catalogue" data-pending-records class="interactive-catalogue"></div>
         <div id="catalogue-empty" class="empty-state" hidden>
           <h2>ჩანაწერი ვერ მოიძებნა</h2>
           <p>შეცვალეთ საძიებო სიტყვა ან ფილტრები.</p>
@@ -83,17 +87,36 @@
       </div>
     </section>
   </main>
+  <span id="site-shell-ready" hidden></span>
 
   <dialog id="cover-dialog" class="cover-dialog" aria-labelledby="cover-dialog-title">
-    <button class="dialog-close" type="button" aria-label="ყდის გადიდებული ნახვის დახურვა">დახურვა ×</button>
-    <img id="cover-dialog-image" alt="">
+    <button class="dialog-close control-button" type="button" aria-label="ყდის დახურვა">დახურვა ×</button>
+    <div id="cover-dialog-art"></div>
     <p id="cover-dialog-title"></p>
   </dialog>
 
-  <footer class="site-footer"><div class="container footer-grid"><div>© <span data-current-year></span> ავთანდილ ყურაშვილის ლიტერატურული არქივი</div><div class="notice">საიტის მასალები საჭიროებს უფლებებისა და წყაროების საბოლოო გადამოწმებას.</div></div></footer>
-  <script src="../data/content.js"></script>
-  <script src="../assets/js/catalogue.js?v=20261128-design-system"></script>
-  <script src="../assets/js/main.js?v=20261130-crossfade"></script>
-  <span id="site-content-ready" hidden></span>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>ავთანდილ ყურაშვილი</strong>
+        <span>ლიტერატურული არქივი · © <span data-current-year></span></span>
+      </div>
+      <div class="notice footer-notice">მასალების წყაროები და გამოქვეყნების უფლებები ეტაპობრივად მოწმდება.</div>
+      <nav class="footer-navigation" aria-label="ქვედა ნავიგაცია">
+        <a href="../index.html">მთავარი</a>
+        <a href="biography.html">ბიოგრაფია</a>
+        <a href="books.html" aria-current="page">წიგნები</a>
+        <a href="poems.html">ლექსები</a>
+        <a href="awards.html">ჯილდოები</a>
+        <a href="archive.html">არქივი</a>
+        <a href="media.html">მედია</a>
+        <a href="press.html">პრესა</a>
+        <a href="contact.html">კონტაქტი</a>
+      </nav>
+    </div>
+  </footer>
+  <script defer src="../data/content.js?v=20261130-book-covers"></script>
+  <script defer src="../assets/js/book-cover.js?v=20261201-controls"></script>
+  <script defer src="../assets/js/catalogue.js?v=20261201-controls"></script>
 </body>
 </html>

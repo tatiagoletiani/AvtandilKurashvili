@@ -5,10 +5,17 @@ const readerText = document.querySelector("#poetry-reader-text");
 const readerSource = document.querySelector("#poetry-reader-source");
 const readerPosition = document.querySelector("#reader-position");
 const poetryContent = window.SITE_CONTENT;
+const publishedPoems = poetryContent.poems.filter((poem) =>
+  poem.verification === "verified" && poem.publicationPermission === "granted" && poem.text?.trim(),
+);
+poemList.hidden = publishedPoems.length === 0;
+document.querySelector("#poems-availability").hidden = publishedPoems.length > 0;
+document.querySelector("#reader-previous").disabled = publishedPoems.length < 2;
+document.querySelector("#reader-next").disabled = publishedPoems.length < 2;
 let readerIndex = 0;
 let readerTrigger = null;
 
-poemList.innerHTML = poetryContent.poems
+poemList.innerHTML = publishedPoems
   .map(
     (poem, index) => `
       <article class="editorial-record poem-record reveal">
@@ -16,25 +23,26 @@ poemList.innerHTML = poetryContent.poems
         <div>
           <p class="meta">${poem.date} · ${poem.publication}</p>
           <h2>${poem.title}</h2>
-          <p>${poem.description}</p>
+          ${poem.description ? `<p>${poem.description}</p>` : ""}
           <span class="verification-badge verification-${poem.verification}">${poetryContent.verificationLabels[poem.verification]}</span>
         </div>
-        <button class="text-action poem-open" type="button" data-poem-index="${index}">კითხვის პანელში გახსნა →</button>
+        <button class="text-action poem-open control-button" type="button" data-poem-index="${index}">წაკითხვა →</button>
       </article>
     `,
   )
   .join("");
 
 const renderReader = () => {
-  const poem = poetryContent.poems[readerIndex];
+  const poem = publishedPoems[readerIndex];
   readerTitle.textContent = poem.title;
-  readerText.textContent = poem.description;
-  readerSource.innerHTML = `<span class="verification-badge verification-${poem.verification}">${poetryContent.verificationLabels[poem.verification]}</span> ${poem.publication} · ${poem.source}`;
-  readerPosition.textContent = `${readerIndex + 1} / ${poetryContent.poems.length}`;
+  readerText.textContent = poem.text;
+  readerSource.innerHTML = `<span class="verification-badge verification-${poem.verification}">${poetryContent.verificationLabels[poem.verification]}</span> ${poem.publication} · წყარო: ${poem.source}`;
+  readerPosition.textContent = `${readerIndex + 1} / ${publishedPoems.length}`;
 };
 
 const moveReader = (direction) => {
-  readerIndex = (readerIndex + direction + poetryContent.poems.length) % poetryContent.poems.length;
+  if (publishedPoems.length < 2) return;
+  readerIndex = (readerIndex + direction + publishedPoems.length) % publishedPoems.length;
   renderReader();
   window.MotionSystem?.animateContent(readerTitle, readerText, readerSource);
 };

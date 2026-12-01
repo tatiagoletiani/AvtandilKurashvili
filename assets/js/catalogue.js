@@ -7,12 +7,36 @@ const controls = document.querySelector("#catalogue-controls");
 const status = document.querySelector("#catalogue-status");
 const emptyState = document.querySelector("#catalogue-empty");
 const coverDialog = document.querySelector("#cover-dialog");
-const coverDialogImage = document.querySelector("#cover-dialog-image");
+const coverDialogArt = document.querySelector("#cover-dialog-art");
 const coverDialogTitle = document.querySelector("#cover-dialog-title");
 const catalogueContent = window.SITE_CONTENT;
+const catalogueBooks = catalogueContent.books.filter((book) => book.verification !== "placeholder");
+const { create: createBookCover, documentedYear } = window.BookCovers;
+const documentedDecade = (book) => {
+  const year = documentedYear(book);
+  return year ? String(Math.floor(year / 10) * 10) : "unknown";
+};
+
+const decades = [...new Set(catalogueBooks.map(documentedDecade))].sort();
+decades.forEach((decade) => {
+  decadeSelect.add(new Option(decade === "unknown" ? "დაუდგენელი წელი" : `${decade}-იანი`, decade));
+});
 
 const bookBadge = (verification) =>
   `<span class="verification-badge verification-${verification}">${catalogueContent.verificationLabels[verification]}</span>`;
+
+const openCoverPreview = (book) => {
+  coverDialogArt.replaceChildren(createBookCover(book, { eager: true }));
+  coverDialogTitle.textContent = book.title;
+  if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog);
+  else coverDialog.showModal();
+};
+
+const renderBookYear = (book) => {
+  const year = documentedYear(book);
+  if (!year) return "გამოცემის წელი დასაზუსტებელია";
+  return book.documentedEdition?.label ? `${book.documentedEdition.label} · ${year}` : `გამოცემის წელი: ${year}`;
+};
 
 const renderCatalogue = () => {
   if (!catalogueRoot) return;
@@ -20,10 +44,10 @@ const renderCatalogue = () => {
   const genre = genreSelect.value;
   const decade = decadeSelect.value;
   const type = typeSelect.value;
-  const books = catalogueContent.books.filter((book) => {
+  const books = catalogueBooks.filter((book) => {
     const matchesSearch = !query || book.title.toLocaleLowerCase("ka").includes(query);
     const matchesGenre = genre === "all" || book.genre === genre;
-    const matchesDecade = decade === "all" || book.decade === decade;
+    const matchesDecade = decade === "all" || documentedDecade(book) === decade;
     const matchesType = type === "all" || book.type === type;
     return matchesSearch && matchesGenre && matchesDecade && matchesType;
   });
@@ -34,31 +58,29 @@ const renderCatalogue = () => {
     .map(
       (book) => `
         <article class="editorial-record catalogue-record reveal visible">
-          <button class="cover-preview" type="button" data-cover-title="${book.title}" data-cover-src="${book.cover}" aria-label="${book.title} — ყდის გადიდება">
-            <img src="${book.cover}" alt="${book.title} — წიგნის ყდის დროებითი ნიმუში" width="360" height="540" loading="lazy">
-          </button>
           <div class="catalogue-record-main">
-            <div class="catalogue-record-head">
-              <div>
-                <p class="meta">${book.year} · ${book.genre} · ${book.type}</p>
-                <h2>${book.title}</h2>
-              </div>
+            <p class="meta">${book.genre} · ${book.type}</p>
+            <h2>${book.title}</h2>
+            <div class="record-source book-record-status">
               ${bookBadge(book.verification)}
+              <span>${renderBookYear(book)}</span>
             </div>
             <p>${book.description}</p>
             <details class="record-details">
-              <summary>სრული ბიბლიოგრაფიული აღწერა</summary>
+              <summary class="control-button">ბიბლიოგრაფიული ცნობები</summary>
               <dl>
-                <div><dt>გამომცემლობა</dt><dd>${book.publisher}</dd></div>
+                <div><dt>გამომცემლობა</dt><dd>${book.documentedEdition?.publisher ?? book.publisher}</dd></div>
                 <div><dt>თარგმანები</dt><dd>${book.translations}</dd></div>
                 <div><dt>აღიარება</dt><dd>${book.recognition}</dd></div>
-                <div><dt>წყარო</dt><dd>${book.source}</dd></div>
+                <div><dt>წყარო</dt><dd>${book.sourceUrl
+                  ? `<a href="${book.sourceUrl}" target="_blank" rel="noopener noreferrer">${book.source} ↗</a>`
+                  : book.source}</dd></div>
               </dl>
               <div class="record-actions">
                 ${
                   book.pdf
                     ? `<a class="button" href="${book.pdf}" target="_blank" rel="noopener noreferrer">PDF-ის ნახვა</a>`
-                    : `<span class="button is-disabled" aria-disabled="true">PDF მიუწვდომელია</span>`
+                    : '<p class="notice">PDF ჯერ არ არის ხელმისაწვდომი.</p>'
                 }
               </div>
             </details>
@@ -68,14 +90,8 @@ const renderCatalogue = () => {
     )
     .join("");
 
-  catalogueRoot.querySelectorAll(".cover-preview").forEach((button) => {
-    button.addEventListener("click", () => {
-      coverDialogImage.src = button.dataset.coverSrc;
-      coverDialogImage.alt = `${button.dataset.coverTitle} — წიგნის ყდა`;
-      coverDialogTitle.textContent = button.dataset.coverTitle;
-      if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog);
-      else coverDialog.showModal();
-    });
+  books.forEach((book, index) => {
+    catalogueRoot.children[index].prepend(createBookCover(book, { onPreview: openCoverPreview }));
   });
 };
 

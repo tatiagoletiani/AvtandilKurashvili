@@ -8,35 +8,39 @@ const lightboxTitle = document.querySelector("#media-lightbox-title");
 const lightboxDescription = document.querySelector("#media-lightbox-description");
 const lightboxSource = document.querySelector("#media-lightbox-source");
 const mediaPosition = document.querySelector("#media-position");
-let visibleMedia = [];
+const previousMedia = document.querySelector("#media-previous");
+const nextMedia = document.querySelector("#media-next");
+const hasLocalPhoto = (item) =>
+  item.type === "image" && item.image && item.rights !== "external-copyright" &&
+  !/placeholder\.svg(?:[?#]|$)/.test(item.image);
+let visiblePhotos = [];
 let mediaIndex = 0;
 let mediaTrigger = null;
 
-const renderMediaSource = (item) => {
-  const rightsNote = item.rights === "external-copyright"
-    ? "გამოსახულება დაცულია საავტორო უფლებებით — იხილეთ პირველწყარო."
-    : "პორტრეტის გამოყენების უფლების ჩანაწერი დასაზუსტებელია.";
-  const sourceLink = item.sourceUrl
-    ? `<a class="text-action" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">პირველწყაროს ნახვა ↗</a>`
-    : "";
-  return `
+const renderMediaSource = (item) => `
     <div class="record-source">
       <span class="verification-badge verification-${item.verification}">${mediaContent.verificationLabels[item.verification]}</span>
       <span><strong>წყარო:</strong> ${item.source}</span>
     </div>
-    <p class="notice">${rightsNote}</p>
-    ${sourceLink}
+    ${hasLocalPhoto(item) && item.rights === "needs-review"
+      ? '<p class="notice">ფოტოს გამოქვეყნების ნებართვა დასადასტურებელია.</p>'
+      : ""}
   `;
-};
+
+const renderMediaAction = (item) => item.sourceUrl
+  ? `<a class="text-action control-button control-source" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს ნახვა ↗</a>`
+  : "";
 
 const renderLightbox = () => {
-  const item = visibleMedia[mediaIndex];
+  const item = visiblePhotos[mediaIndex];
   lightboxImage.src = item.image;
   lightboxImage.alt = item.alt;
   lightboxTitle.textContent = item.title;
   lightboxDescription.textContent = item.description;
-  lightboxSource.innerHTML = renderMediaSource(item);
-  mediaPosition.textContent = `${mediaIndex + 1} / ${visibleMedia.length}`;
+  lightboxSource.innerHTML = renderMediaSource(item) + renderMediaAction(item);
+  mediaPosition.textContent = `${mediaIndex + 1} / ${visiblePhotos.length}`;
+  previousMedia.disabled = visiblePhotos.length < 2;
+  nextMedia.disabled = visiblePhotos.length < 2;
 };
 
 const openLightbox = (index, trigger) => {
@@ -48,7 +52,8 @@ const openLightbox = (index, trigger) => {
 };
 
 const moveMedia = (direction) => {
-  mediaIndex = (mediaIndex + direction + visibleMedia.length) % visibleMedia.length;
+  if (visiblePhotos.length < 2) return;
+  mediaIndex = (mediaIndex + direction + visiblePhotos.length) % visiblePhotos.length;
   renderLightbox();
   window.MotionSystem?.animateContent(lightboxImage, lightbox.querySelector(".media-lightbox-caption"));
 };
@@ -60,26 +65,37 @@ const closeLightbox = () => {
 
 const renderMedia = (category = "all") => {
   const items = mediaContent.media.filter((item) => category === "all" || item.category === category);
-  visibleMedia = items;
-  mediaStatus.textContent = `ნაჩვენებია ${items.length} ჩანაწერი`;
+  visiblePhotos = items.filter(hasLocalPhoto);
+  mediaStatus.textContent = `ნაპოვნია ${items.length} ჩანაწერი`;
   if (!items.length) {
     mediaRoot.innerHTML =
       '<div class="empty-state"><h2>მასალა ვერ მოიძებნა</h2><p>აირჩიეთ სხვა კატეგორია.</p></div>';
     return;
   }
   mediaRoot.innerHTML = items
-    .map((item, imageIndex) => `
+    .map((item, index) => hasLocalPhoto(item) ? `
         <figure class="editorial-record media-card media-card-${item.category}">
-          <button class="media-open" type="button" data-media-index="${imageIndex}" aria-label="${item.title} — გადიდება">
-            <img src="${item.image}" alt="${item.alt}" width="720" height="540" loading="lazy">
+          <button class="media-open control-preview" type="button" data-media-index="${visiblePhotos.indexOf(item)}" aria-label="${item.title} — გადიდება">
+            <img src="${item.thumbnail || item.image}" alt="${item.alt}" width="720" height="540" loading="lazy">
           </button>
           <figcaption class="catalogue-record-main">
-            <p class="meta">${item.categoryLabel} · ${item.date}</p>
+            <p class="meta">ადგილობრივი ფოტო · ${item.categoryLabel} · ${item.date}</p>
             <h2>${item.title}</h2>
             <p class="record-description">${item.description}</p>
             ${renderMediaSource(item)}
           </figcaption>
         </figure>
+      ` : `
+        <article class="editorial-record media-record">
+          <p class="editorial-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
+          <div>
+            <p class="meta">გარე ფოტოარქივი · ${item.categoryLabel} · ${item.date}</p>
+            <h2>${item.title}</h2>
+            <p class="record-description">${item.description}</p>
+            ${renderMediaSource(item)}
+          </div>
+          <div>${renderMediaAction(item)}</div>
+        </article>
       `)
     .join("");
 
@@ -107,8 +123,8 @@ mediaFilters.forEach((button) => {
 });
 
 lightbox?.querySelector(".dialog-close")?.addEventListener("click", closeLightbox);
-document.querySelector("#media-previous")?.addEventListener("click", () => moveMedia(-1));
-document.querySelector("#media-next")?.addEventListener("click", () => moveMedia(1));
+previousMedia?.addEventListener("click", () => moveMedia(-1));
+nextMedia?.addEventListener("click", () => moveMedia(1));
 lightbox?.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") moveMedia(-1);
   if (event.key === "ArrowRight") moveMedia(1);
