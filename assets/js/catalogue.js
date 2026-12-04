@@ -1,4 +1,4 @@
-const { escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
 const catalogueRoot = document.querySelector("#catalogue");
 const searchInput = document.querySelector("#book-search");
 const genreSelect = document.querySelector("#book-genre");
@@ -11,7 +11,7 @@ const coverDialog = document.querySelector("#cover-dialog");
 const coverDialogArt = document.querySelector("#cover-dialog-art");
 const coverDialogTitle = document.querySelector("#cover-dialog-title");
 const catalogueContent = window.SITE_CONTENT;
-const catalogueBooks = catalogueContent.books.filter((book) => book.verification !== "placeholder");
+const catalogueBooks = catalogueContent.books.filter(isPublicRecord);
 const { create: createBookCover, documentedYear } = window.BookCovers;
 const documentedDecade = (book) => {
   const year = documentedYear(book);
@@ -23,14 +23,19 @@ decades.forEach((decade) => {
   decadeSelect.add(new Option(decade === "unknown" ? "წელი დასაზუსტებელია" : `${decade}-იანი წლები`, decade));
 });
 
-const createCatalogueCover = (book, options) => {
-  const cover = createBookCover(book, options);
-  cover.dataset.catalogueBook = book.id;
-  return cover;
+const addCatalogueOptions = (select, field) => {
+  const existing = new Set([...select.options].map((option) => option.value));
+  const values = new Set(catalogueBooks.map((book) => book[field]).filter(Boolean));
+  values.forEach((value) => {
+    if (!existing.has(value)) select.add(new Option(value, value));
+  });
 };
 
+addCatalogueOptions(genreSelect, "genre");
+addCatalogueOptions(typeSelect, "type");
+
 const openCoverPreview = (book, trigger) => {
-  coverDialogArt.replaceChildren(createCatalogueCover(book, { eager: true }));
+  coverDialogArt.replaceChildren(createBookCover(book, { eager: true }));
   coverDialogTitle.textContent = book.title;
   if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog, trigger);
   else coverDialog.showModal();
@@ -65,22 +70,22 @@ const renderCatalogue = () => {
       return `
         <article class="editorial-record catalogue-record reveal visible">
           <div class="catalogue-record-main">
-            <p class="meta">${escapeHtml(book.genre)} · ${escapeHtml(book.type)}</p>
+            ${book.genre || book.type ? `<p class="meta">${[book.genre, book.type].filter(Boolean).map(escapeHtml).join(" · ")}</p>` : ""}
             <h2>${escapeHtml(book.title)}</h2>
             <div class="record-source book-record-status">
               ${verificationBadge(book.verification)}
               <span>${escapeHtml(renderBookYear(book))}</span>
             </div>
-            <p>${escapeHtml(book.description)}</p>
+            ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ""}
             <details class="record-details">
               <summary class="control-button">ბიბლიოგრაფიული ცნობები</summary>
               <dl>
-                <div><dt>გამომცემლობა</dt><dd>${escapeHtml(book.documentedEdition?.publisher ?? book.publisher)}</dd></div>
-                <div><dt>თარგმანები</dt><dd>${escapeHtml(book.translations)}</dd></div>
-                <div><dt>აღიარება</dt><dd>${escapeHtml(book.recognition)}</dd></div>
+                <div><dt>გამომცემლობა</dt><dd>${escapeHtml(book.documentedEdition?.publisher || book.publisher || "გამომცემლობა დასაზუსტებელია")}</dd></div>
+                <div><dt>თარგმანები</dt><dd>${escapeHtml(book.translations || "ცნობები დასაზუსტებელია")}</dd></div>
+                <div><dt>აღიარება</dt><dd>${escapeHtml(book.recognition || "ცნობები დასაზუსტებელია")}</dd></div>
                 <div><dt>წყარო</dt><dd>${source
-                  ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.source)} ↗</a>`
-                  : escapeHtml(book.source)}</dd></div>
+                  ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.source || "წყაროს ნახვა")} ↗</a>`
+                  : escapeHtml(book.source || "წყარო დასაზუსტებელია")}</dd></div>
               </dl>
               <div class="record-actions">
                 ${
@@ -97,7 +102,7 @@ const renderCatalogue = () => {
     .join("");
 
   books.forEach((book, index) => {
-    catalogueRoot.children[index].prepend(createCatalogueCover(book, { onPreview: openCoverPreview }));
+    catalogueRoot.children[index].prepend(createBookCover(book, { onPreview: openCoverPreview }));
   });
 };
 

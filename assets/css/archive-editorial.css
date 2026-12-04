@@ -33,12 +33,7 @@
 }
 
 .page-archive #archive-controls .control-field {
-  --control-boundary: #8a8b83;
   background-color: var(--surface-content);
-}
-
-html[data-reading-mode="dark"] .page-archive #archive-controls .control-field {
-  --control-boundary: #788379;
 }
 
 .page-archive #archive-controls select:has(option:checked:not([value="all"])) {

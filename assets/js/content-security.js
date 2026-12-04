@@ -45,5 +45,8 @@
     return `<span class="verification-badge verification-${status}">${escapeHtml(window.SITE_CONTENT.verificationLabels[status])}</span>`;
   };
 
-  window.ContentSecurity = Object.freeze({ escapeHtml, sourceUrl, imageUrl, imageSrcset, pdfUrl, verificationBadge });
+  const isPublicRecord = (record) => typeof record?.title === "string" && Boolean(record.title.trim()) &&
+    record.public !== false && ["verified", "needs-review"].includes(record.verification);
+
+  window.ContentSecurity = Object.freeze({ escapeHtml, sourceUrl, imageUrl, imageSrcset, pdfUrl, verificationBadge, isPublicRecord });
 })();

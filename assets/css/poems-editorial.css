@@ -105,6 +105,7 @@
 
 .page-poems #poetry-reader {
   width: min(840px, calc(100% - var(--space-xl)));
+  scroll-padding-block-start: calc(var(--control-height) + var(--space-sm));
 }
 
 .page-poems .reading-dialog-inner {
@@ -114,6 +115,9 @@
 }
 
 .page-poems .reading-dialog .dialog-close {
+  position: sticky;
+  inset-block-start: var(--space-sm);
+  z-index: 1;
   margin-bottom: var(--space-xl);
 }
 

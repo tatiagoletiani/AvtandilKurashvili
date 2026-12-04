@@ -117,12 +117,11 @@
   --ease-premium: cubic-bezier(.22, 1, .36, 1);
   --ease-standard: cubic-bezier(.4, 0, .2, 1);
   --duration-fast: 200ms;
-  --duration-filter: 300ms;
   --duration-menu: 320ms;
-  --duration-medium: 360ms;
   --duration-nav-active: 300ms;
+  --duration-disclosure: 300ms;
+  --duration-dialog: 220ms;
   --fast: var(--duration-fast) var(--ease-standard);
-  --medium: var(--duration-medium) var(--ease-premium);
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
@@ -152,11 +151,12 @@
   --control-radius: 5px;
   --control-height: 44px;
   --control-padding: 12px var(--space-md);
-  --duration-control: 230ms;
-  --control-motion: var(--duration-control) ease;
+  --duration-control: 200ms;
+  --control-motion: var(--duration-control) var(--ease-standard);
   --control-neutral-face: var(--surface-content);
   --control-neutral-ink: var(--heading-ink);
   --control-boundary: #85867d;
+  --field-boundary: #8c8d85;
   --control-primary-edge: var(--forest-900);
   --control-secondary-edge: var(--burgundy-800);
   --control-field-surface: var(--surface-content);
@@ -249,6 +249,12 @@ textarea {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  :is(a[href], button, summary, select):not(:disabled) {
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--editorial-accent) 15%, transparent);
+  }
 }
 
 a {
@@ -502,8 +508,10 @@ h3 {
 }
 
 .control-filter {
+  --button-edge: var(--field-boundary);
   min-height: var(--control-height);
   padding: var(--space-sm) var(--space-md);
+  transition-property: border-color;
 }
 
 .control-source {
@@ -551,6 +559,19 @@ a.control-button.control-source-compact:is(:hover, :focus-visible) {
 :is(.button, .control-button):not(:disabled, .is-disabled):active,
 .timeline-toggle:active .control-indicator {
   background-color: color-mix(in srgb, var(--button-face) 86%, var(--button-ink));
+  transition-duration: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  main :is(.button, .control-button):not(.control-filter, .cover-preview, :disabled, .is-disabled) {
+    transition: background-color var(--control-motion), border-color var(--control-motion),
+      color var(--control-motion), transform var(--control-motion);
+  }
+
+  main :is(.button, .control-button):not(.control-filter, .cover-preview, :disabled, .is-disabled):active {
+    transition-duration: 0ms;
+    transform: translateY(1px);
+  }
 }
 
 :is(.button, .control-button):is(:disabled, .is-disabled) {
@@ -586,7 +607,7 @@ a.control-button.control-source-compact:is(:hover, :focus-visible) {
   content: "";
   transform: scaleX(0.28);
   transform-origin: left;
-  transition: transform 230ms var(--ease-standard);
+  transition: transform var(--fast);
 }
 
 .text-action:not(.control-button):is(:hover, :focus-visible)::after {
@@ -652,7 +673,6 @@ a.control-button.control-source-compact:is(:hover, :focus-visible) {
   z-index: 100;
   border-bottom: 1px solid var(--line);
   color: var(--heading-ink);
-  transition: background-color var(--medium), border-color var(--medium);
 }
 
 .nav {
@@ -730,6 +750,17 @@ a.control-button.control-source-compact:is(:hover, :focus-visible) {
 
 .nav-links a[aria-current="page"]::after {
   height: 1px;
+}
+
+@media (min-width: 1025px) {
+  .nav-links a::after {
+    transform-origin: center;
+  }
+}
+
+.nav-links a:active {
+  color: var(--editorial-accent);
+  transition-duration: 0ms;
 }
 
 @media (min-width: 1121px) {
@@ -814,10 +845,18 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
 }
 
 .back-to-top {
+  --button-face: var(--surface-content);
+  --button-edge: var(--field-boundary);
+  --button-ink: var(--heading-ink);
   position: fixed;
   inset-inline-end: 20px;
   inset-block-end: calc(20px + var(--back-to-top-clearance, 0px));
   z-index: 90;
+  inline-size: 46px;
+  block-size: 46px;
+  padding: 0;
+  font-size: 1.375rem;
+  line-height: 1;
   opacity: 0;
   pointer-events: none;
   translate: 0 10px;
@@ -1248,6 +1287,12 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
   font-size: var(--type-masthead-lead);
 }
 
+@media (min-width: 1025px) {
+  .page-hero {
+    padding-block: clamp(32px, 4.2vw, 62px) clamp(24px, 3.1vw, 44px);
+  }
+}
+
 @media (max-width: 900px) {
   .page-hero > .container > :first-child {
     grid-column: 1 / 8;
@@ -1346,7 +1391,7 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
   min-width: 0;
   min-height: var(--control-height);
   padding: var(--control-padding);
-  border: 1px solid var(--control-boundary);
+  border: 1px solid var(--field-boundary);
   border-radius: var(--control-radius);
   background: var(--control-field-surface);
   color: var(--control-neutral-ink);
@@ -1559,22 +1604,24 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
   padding: 0;
 }
 
-.timeline-detail {
+:is(.timeline-detail, .expansion-content) {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows var(--duration-medium) var(--ease-premium),
-    opacity var(--duration-medium) var(--ease-premium);
+    grid-template-rows var(--duration-disclosure) var(--ease-premium),
+    opacity var(--fast);
 }
 
-.timeline-detail.is-open {
+:is(.timeline-detail, .expansion-content).is-open {
   grid-template-rows: 1fr;
   opacity: 1;
 }
 
-.timeline-detail-inner {
+:is(.timeline-detail-inner, .expansion-content-inner) {
+  min-block-size: 0;
   overflow: hidden;
+  overflow-anchor: none;
 }
 
 .timeline-detail-inner > p {
@@ -1601,6 +1648,8 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
 .book-cover {
   --cover-paper: var(--forest-900);
   --cover-ink: var(--parchment);
+  --cover-mark-ink: #adbdad;
+  --cover-mark: polygon(0 100%, 37% 0, 51% 0, 14% 100%, 30% 100%, 67% 0, 81% 0, 44% 100%);
   width: 100%;
   margin: 0;
   container-type: inline-size;
@@ -1608,11 +1657,22 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
 
 .book-cover[data-cover-style="burgundy"] {
   --cover-paper: var(--burgundy-800);
+  --cover-mark-ink: #ead9cc;
+  --cover-mark: polygon(0 100%, 0 44%, 21% 44%, 21% 100%, 37% 100%, 37% 22%, 58% 22%, 58% 100%, 74% 100%, 74% 0, 95% 0, 95% 100%);
 }
 
 .book-cover[data-cover-style="cream"] {
-  --cover-paper: #e5dccb;
+  --cover-paper: var(--surface-alternate);
   --cover-ink: var(--forest-900);
+  --cover-mark-ink: var(--forest-900);
+  --cover-mark: polygon(0 100%, 0 0, 49% 49%, 83% 0, 100% 0, 100% 100%, 49% 54%);
+}
+
+.book-cover[data-book-id="sikvdili-sinatlea"] {
+  --cover-paper: #c4d2c8;
+  --cover-ink: var(--forest-900);
+  --cover-mark-ink: var(--forest-900);
+  --cover-mark: ellipse(49% 92% at 50% 100%);
 }
 
 :is(.book-cover-face, .book-cover-image) {
@@ -1623,13 +1683,15 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
 .book-cover-face {
   position: relative;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  block-size: 150cqi;
+  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1.35em);
+  padding: 10% 12%;
   align-items: center;
-  padding: 14% 9% 13% 11%;
   background: var(--cover-paper);
   color: var(--cover-ink);
-  text-align: center;
   font-family: var(--serif);
+  text-align: start;
+  isolation: isolate;
 }
 
 .book-cover-face::before,
@@ -1640,48 +1702,57 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
 }
 
 .book-cover-face::before {
-  inset: 5% 7% 5% 10%;
-  border: 1px solid currentColor;
-  opacity: 0.4;
+  inset: 24% 12% auto;
+  height: 28%;
+  border: 0;
+  background: var(--cover-mark-ink);
+  clip-path: var(--cover-mark);
+  opacity: 1;
 }
 
 .book-cover-face::after {
-  inset-block: 0;
-  inset-inline-start: 4%;
-  border-inline-start: 1px solid currentColor;
-  opacity: 0.24;
+  inset: 55% 12% auto;
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.62;
 }
 
 .book-cover-author,
 .book-cover-year {
-  font-size: clamp(8px, 7.7cqi, 16px);
+  font-family: var(--sans);
+  font-size: clamp(10px, 5cqi, 14px);
   line-height: 1.3;
-}
-
-.book-cover-author,
-.book-cover-title {
+  text-wrap: wrap;
   overflow-wrap: anywhere;
-  text-wrap: balance;
+}
+
+.book-cover-author {
+  grid-row: 1;
 }
 
 .book-cover-title {
-  position: relative;
-  font-size: clamp(9.5px, 10.1cqi, 28px);
+  display: -webkit-box;
+  grid-row: 3;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: clamp(14px, 9.2cqi, 28px);
+  line-height: 1.2;
   font-weight: 600;
-  line-height: 1.3;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
 }
 
-.book-cover-title::after {
-  position: absolute;
-  inset-block-start: calc(100% + 0.65em);
-  inset-inline: 37%;
-  border-block-start: 1px solid currentColor;
-  opacity: 0.55;
-  content: "";
+@container (max-width: 136px) {
+  .book-cover-title {
+    -webkit-line-clamp: 2;
+  }
 }
 
-.book-cover-face:not(:has(.book-cover-year)) {
-  grid-template-rows: auto minmax(0, 1fr) 1em;
+.book-cover-year {
+  grid-row: 4;
+  align-self: end;
+  font-variant-numeric: tabular-nums;
 }
 
 .book-cover-image {
@@ -1691,9 +1762,8 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
 }
 
 .book-cover-caption {
-  margin-block-start: 6px;
+  margin-block-start: var(--space-sm);
   color: var(--muted-on-cream);
-  text-align: center;
   font-size: var(--type-caption);
   line-height: var(--leading-caption);
 }
@@ -1738,25 +1808,6 @@ html[data-reading-mode="dark"] :is(.day-mode-label, .reading-moon) {
 
 .record-details summary[aria-expanded="true"]::after {
   transform: rotate(45deg);
-}
-
-.expansion-content {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows var(--duration-medium) var(--ease-premium),
-    opacity var(--duration-medium) var(--ease-premium);
-}
-
-.expansion-content.is-open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.expansion-content-inner {
-  min-height: 0;
-  overflow: hidden;
 }
 
 .record-details dl {
@@ -2044,39 +2095,25 @@ dialog {
   background: var(--surface-content);
   color: var(--text-ink);
   opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity var(--duration-medium) var(--ease-standard),
-    transform var(--duration-medium) var(--ease-premium);
+  transition: opacity var(--duration-dialog) var(--ease-standard);
 }
 
 dialog::backdrop {
   background: color-mix(in srgb, var(--surface-scrim) 76%, transparent);
   opacity: 0;
-  transition: opacity var(--duration-medium) var(--ease-standard);
+  transition: opacity var(--duration-dialog) var(--ease-standard);
 }
 
 dialog[open].is-open {
   opacity: 1;
-  transform: none;
 }
 
 html:not(.motion-enhanced) dialog[open] {
   opacity: 1;
-  transform: none;
 }
 
 dialog[open].is-open::backdrop {
   opacity: 1;
-}
-
-dialog.is-closing {
-  opacity: 0;
-  transform: translateY(5px);
-}
-
-dialog.is-closing::backdrop {
-  opacity: 0;
 }
 
 .dialog-close {
@@ -2239,6 +2276,7 @@ html[data-reading-mode="dark"] {
   --editorial-accent: var(--accent-on-dark);
   --verified-ink: #bdcfbf;
   --control-boundary: #7d8b7e;
+  --field-boundary: #748176;
   --control-primary-edge: #7d9d8e;
   --control-secondary-edge: #ad6d7f;
   --control-field-surface: var(--surface-panel);
@@ -2352,7 +2390,7 @@ html[data-reading-mode="dark"] {
     pointer-events: none;
     transition: opacity var(--duration-menu) var(--ease-premium),
       translate var(--duration-menu) var(--ease-premium),
-      visibility 0s linear var(--duration-menu), background-color var(--medium);
+      visibility 0s linear var(--duration-menu);
   }
 
   .nav-links::before {
@@ -2369,7 +2407,7 @@ html[data-reading-mode="dark"] {
 
   .nav-links.open {
     visibility: visible;
-    transition-property: opacity, translate, background-color;
+    transition-property: opacity, translate;
     transition-delay: 0s;
     opacity: 1;
     translate: none;
@@ -2761,13 +2799,9 @@ html[data-reading-mode="dark"] {
 
 /* 21 — Page navigation */
 @media (prefers-reduced-motion: no-preference) {
-  html.reading-mode-changing :is(body, main > section, .site-footer) {
-    transition: background-color var(--medium), color var(--medium), border-color var(--medium);
-  }
-
-  html.reading-mode-changing :is(h1, h2, h3, p, .brand, .brand small, .eyebrow,
-    .nav-links a, .timeline-toggle, .text-action:not(.control-button), .meta) {
-    transition: color var(--medium);
+  html.reading-mode-changing :is(.nav-links a, .reading-mode-toggle, .button, .control-button,
+    .control-indicator, .control-preview, .control-field, .archive-explorer a, .poetry-reference) {
+    transition-property: none;
   }
 
   @view-transition {

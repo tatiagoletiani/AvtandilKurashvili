@@ -5,8 +5,10 @@
   const placeholderLabel = "პირობითი გარეკანი";
   const styles = new Set(["forest", "burgundy", "cream"]);
 
-  const documentedYear = (book) => book.documentedEdition?.year ??
-    (book.verification === "verified" ? book.year : null);
+  const documentedYear = (book) => {
+    const year = book.documentedEdition?.year ?? (book.verification === "verified" ? book.year : null);
+    return Number.isInteger(year) && year > 0 && year <= 9999 ? year : null;
+  };
 
   const makeElement = (tag, className, text) => {
     const element = document.createElement(tag);
@@ -17,6 +19,7 @@
 
   const create = (book, { onPreview, eager = false } = {}) => {
     const cover = makeElement("figure", "book-cover");
+    cover.dataset.bookId = book.id;
     cover.dataset.coverStyle = styles.has(book.coverStyle) ? book.coverStyle : "forest";
     const frame = onPreview ? makeElement("button", "cover-preview control-preview") : cover;
 
@@ -39,6 +42,7 @@
       frame.replaceChildren(face);
       cover.append(makeElement("figcaption", "book-cover-caption", placeholderLabel));
       if (onPreview) {
+        frame.removeAttribute("aria-label");
         frame.append(makeElement("span", "sr-only", " — პირობითი ყდის გადიდება"));
       }
     };

@@ -1,4 +1,4 @@
-const { escapeHtml, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const poemList = document.querySelector("#poem-list");
 const reader = document.querySelector("#poetry-reader");
 const readerTitle = document.querySelector("#poetry-reader-title");
@@ -7,7 +7,8 @@ const readerSource = document.querySelector("#poetry-reader-source");
 const readerPosition = document.querySelector("#reader-position");
 const poetryContent = window.SITE_CONTENT;
 const publishedPoems = poetryContent.poems.filter((poem) =>
-  poem.verification === "verified" && poem.publicationPermission === "granted" && poem.text?.trim(),
+  isPublicRecord(poem) && poem.verification === "verified" && poem.publicationPermission === "granted" &&
+    typeof poem.text === "string" && poem.text.trim(),
 );
 poemList.hidden = publishedPoems.length === 0;
 document.querySelector("#poems-availability").hidden = publishedPoems.length > 0;
@@ -21,7 +22,7 @@ poemList.innerHTML = publishedPoems
       <article class="editorial-record poem-record reveal">
         <p class="editorial-index section-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
         <div>
-          <p class="meta">${escapeHtml(poem.date)} · ${escapeHtml(poem.publication)}</p>
+          ${poem.date || poem.publication ? `<p class="meta">${[poem.date, poem.publication].filter(Boolean).map(escapeHtml).join(" · ")}</p>` : ""}
           <h2>${escapeHtml(poem.title)}</h2>
           ${poem.description ? `<p>${escapeHtml(poem.description)}</p>` : ""}
           ${verificationBadge(poem.verification)}
@@ -34,9 +35,13 @@ poemList.innerHTML = publishedPoems
 
 const renderReader = () => {
   const poem = publishedPoems[readerIndex];
+  const url = sourceUrl(poem.sourceUrl);
+  const source = url
+    ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(poem.source || "წყაროს ნახვა")} ↗</a>`
+    : escapeHtml(poem.source || "დასაზუსტებელია");
   readerTitle.textContent = poem.title;
   readerText.textContent = poem.text;
-  readerSource.innerHTML = `${verificationBadge(poem.verification)} ${escapeHtml(poem.publication)} · წყარო: ${escapeHtml(poem.source)}`;
+  readerSource.innerHTML = `${verificationBadge(poem.verification)} <span>${poem.publication ? `${escapeHtml(poem.publication)} · ` : ""}წყარო: ${source}</span>`;
   readerPosition.textContent = `${readerIndex + 1} / ${publishedPoems.length}`;
 };
 

@@ -1,4 +1,4 @@
-const { escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
 const documentsRoot = document.querySelector("#documents");
 const archiveContent = window.SITE_CONTENT;
 const archiveSearch = document.querySelector("#archive-search");
@@ -8,16 +8,19 @@ const archiveStatus = document.querySelector("#archive-status");
 const archiveEmpty = document.querySelector("#archive-empty");
 
 const archiveAvailability = document.querySelector("#archive-availability");
-const publicDocuments = archiveContent.archiveDocuments.filter((record) => record.verification !== "placeholder");
+const publicDocuments = archiveContent.archiveDocuments.filter(isPublicRecord);
 archiveControls.hidden = publicDocuments.length === 0;
 archiveStatus.hidden = archiveControls.hidden;
 if (archiveControls.hidden) {
   archiveAvailability.textContent = "საარქივო ჩანაწერები ჯერ არ გამოქვეყნებულა.";
 }
 
+const archiveCategories = new Set(publicDocuments.map((record) => record.category).filter(Boolean));
 [...archiveCategory.options].forEach((option) => {
-  if (option.value !== "all" && !publicDocuments.some((record) => record.category === option.value)) option.remove();
+  if (option.value === "all") return;
+  if (!archiveCategories.delete(option.value)) option.remove();
 });
+archiveCategories.forEach((category) => archiveCategory.add(new Option(category, category)));
 const availablePdfs = new Set();
 const localPdf = (record) => availablePdfs.has(pdfUrl(record.file));
 const externalSource = (record) => sourceUrl(record.sourceUrl);
@@ -37,7 +40,7 @@ const renderDocuments = () => {
   const query = archiveSearch?.value.trim().toLocaleLowerCase("ka") || "";
   const category = archiveCategory?.value || "all";
   const documents = publicDocuments.filter((documentRecord) => {
-    const searchable = `${documentRecord.title} ${documentRecord.description}`.toLocaleLowerCase("ka");
+    const searchable = `${documentRecord.title ?? ""} ${documentRecord.description ?? ""}`.toLocaleLowerCase("ka");
     return (!query || searchable.includes(query)) &&
       (category === "all" || documentRecord.category === category);
   });
@@ -49,12 +52,12 @@ const renderDocuments = () => {
         <article class="editorial-record document-row">
           <span class="editorial-index document-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
           <div class="document-body">
-            <p class="meta">${escapeHtml(documentRecord.category)} · <span class="document-date">${escapeHtml(documentRecord.date)}</span></p>
+            <p class="meta">${documentRecord.category ? `${escapeHtml(documentRecord.category)} · ` : ""}<span class="document-date">${escapeHtml(documentRecord.date || "თარიღი დასაზუსტებელია")}</span></p>
             <h2>${escapeHtml(documentRecord.title)}</h2>
-            <p>${escapeHtml(documentRecord.description)}</p>
+            ${documentRecord.description ? `<p>${escapeHtml(documentRecord.description)}</p>` : ""}
             <div class="record-source">
               ${verificationBadge(documentRecord.verification)}
-              <span>წყარო: ${escapeHtml(documentRecord.source)}</span>
+              <span>წყარო: ${escapeHtml(documentRecord.source || "წყარო დასაზუსტებელია")}</span>
             </div>
           </div>
           <div class="document-access">

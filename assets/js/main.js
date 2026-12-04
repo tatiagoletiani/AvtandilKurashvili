@@ -12,7 +12,6 @@
   const readingModeButton = document.querySelector(".reading-mode-toggle");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileMenuQuery = window.matchMedia("(max-width: 1024px)");
-  const motionDuration = (token) => Number.parseFloat(getComputedStyle(root).getPropertyValue(token));
   let scrollFrame = 0;
   let scrollRatio = 0;
   let menuDestination = null;
@@ -27,7 +26,7 @@
   backToTop.className = "button back-to-top";
   backToTop.type = "button";
   backToTop.setAttribute("aria-label", "ზემოთ დაბრუნება");
-  backToTop.textContent = "ზემოთ ↑";
+  backToTop.textContent = "↑";
   body.append(backToTop);
 
   const setMenuState = (open, options = {}) => {
@@ -210,6 +209,24 @@
     });
   });
 
+  const closingTransitions = new WeakMap();
+  const finishAfterTransition = (element, property, finish) => {
+    const transition = !reducedMotion.matches &&
+      element.getAnimations?.().find((animation) => animation.transitionProperty === property);
+    if (!transition) {
+      finish();
+      return;
+    }
+
+    closingTransitions.set(element, transition);
+    const settle = () => {
+      if (closingTransitions.get(element) !== transition) return;
+      closingTransitions.delete(element);
+      finish();
+    };
+    transition.finished.then(settle, settle);
+  };
+
   const enhanceDetails = (scope) => {
     scope.querySelectorAll("details.record-details:not([data-motion-ready])").forEach((details) => {
       const summary = details.querySelector(":scope > summary");
@@ -225,27 +242,23 @@
       summary.setAttribute("aria-expanded", String(details.open));
       expansion.inert = !details.open;
       if (details.open) expansion.classList.add("is-open");
-      let closeTimer = 0;
-
       summary.addEventListener("click", (event) => {
         event.preventDefault();
         const opening = summary.getAttribute("aria-expanded") !== "true";
         summary.setAttribute("aria-expanded", String(opening));
         expansion.inert = !opening;
         if (opening) {
-          window.clearTimeout(closeTimer);
-          details.open = true;
-          expansion.getBoundingClientRect();
+          closingTransitions.delete(expansion);
+          if (!details.open) {
+            details.open = true;
+            if (!reducedMotion.matches) expansion.getBoundingClientRect();
+          }
           expansion.classList.add("is-open");
         } else {
           expansion.classList.remove("is-open");
-          if (reducedMotion.matches) {
+          finishAfterTransition(expansion, "grid-template-rows", () => {
             details.open = false;
-          } else {
-            closeTimer = window.setTimeout(() => {
-              details.open = false;
-            }, motionDuration("--duration-medium"));
-          }
+          });
         }
       });
     });
@@ -254,13 +267,13 @@
   const contentAnimations = new WeakMap();
   const supportsPageTransitionState = CSS.supports("selector(:active-view-transition)");
   const pageTransitionActive = () => supportsPageTransitionState && root.matches(":active-view-transition");
-  const fadeContent = (element, duration) => {
+  const fadeContent = (element) => {
     if (!element) return;
     contentAnimations.get(element)?.cancel();
     if (reducedMotion.matches || !element.animate || pageTransitionActive()) return;
     const styles = getComputedStyle(root);
-    const animation = element.animate([{ opacity: 0.72 }, { opacity: 1 }], {
-      duration: Number.parseFloat(styles.getPropertyValue(duration)),
+    const animation = element.animate([{ opacity: 0.9 }, { opacity: 1 }], {
+      duration: Number.parseFloat(styles.getPropertyValue("--duration-control")),
       easing: styles.getPropertyValue("--ease-premium").trim(),
     });
     animation.id = "site-content-motion";
@@ -268,7 +281,7 @@
   };
 
   const animateContent = (...elements) => {
-    elements.forEach((element) => fadeContent(element, "--duration-medium"));
+    elements.forEach(fadeContent);
   };
 
   reducedMotion.addEventListener?.("change", () => {
@@ -277,34 +290,27 @@
       .forEach((animation) => animation.cancel());
   });
 
-  const transitionContent = (container, update) => {
+  const updateContent = (container, update) => {
     if (!container || typeof update !== "function") return;
     update();
     enhanceDetails(container);
-    if (contentAnimations.get(container)?.playState !== "running") {
-      fadeContent(container, "--duration-filter");
-    }
   };
 
-  const dialogTimers = new WeakMap();
   const dialogTriggers = new WeakMap();
   const openDialog = (dialog, trigger = document.activeElement) => {
     if (!dialog) return;
-    const timer = dialogTimers.get(dialog);
-    if (timer) {
-      window.clearTimeout(timer);
-      dialogTimers.delete(dialog);
-    }
+    closingTransitions.delete(dialog);
     dialog.classList.remove("is-closing");
     if (!dialog.open) {
       dialogTriggers.set(dialog, trigger);
       dialog.showModal();
+      if (!reducedMotion.matches) dialog.getBoundingClientRect();
     }
-    dialog.getBoundingClientRect();
     dialog.classList.add("is-open");
   };
 
   document.addEventListener("close", ({ target }) => {
+    if (target.open) return;
     const trigger = dialogTriggers.get(target);
     if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     dialogTriggers.delete(target);
@@ -312,19 +318,12 @@
 
   const closeDialog = (dialog) => {
     if (!dialog?.open || dialog.classList.contains("is-closing")) return;
-    const finish = () => {
-      if (dialog.open) dialog.close();
-      dialog.classList.remove("is-open", "is-closing");
-      dialogTimers.delete(dialog);
-    };
-    if (reducedMotion.matches) {
-      finish();
-      return;
-    }
     dialog.classList.remove("is-open");
     dialog.classList.add("is-closing");
-    const timer = window.setTimeout(finish, motionDuration("--duration-medium"));
-    dialogTimers.set(dialog, timer);
+    finishAfterTransition(dialog, "opacity", () => {
+      if (dialog.open) dialog.close();
+      dialog.classList.remove("is-open", "is-closing");
+    });
   };
 
   window.MotionSystem = {
@@ -332,7 +331,7 @@
     closeDialog,
     openDialog,
     pageTransitionActive,
-    transitionContent,
+    transitionContent: updateContent,
   };
 
   // Deferred page scripts populate the initial rows before this event.
@@ -369,15 +368,16 @@
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) applyReadingMode(root.dataset.readingMode === "dark");
   });
-  let themeTimer = 0;
+  let themeFrame = 0;
 
   readingModeButton.addEventListener("click", () => {
     const dark = root.dataset.readingMode !== "dark";
     root.classList.add("reading-mode-changing");
     applyReadingMode(dark);
-    clearTimeout(themeTimer);
-    themeTimer = setTimeout(() => root.classList.remove("reading-mode-changing"),
-      motionDuration("--duration-medium"));
+    cancelAnimationFrame(themeFrame);
+    themeFrame = requestAnimationFrame(() => {
+      themeFrame = requestAnimationFrame(() => root.classList.remove("reading-mode-changing"));
+    });
     try {
       localStorage.setItem("reading-mode", dark ? "dark" : "light");
     } catch {

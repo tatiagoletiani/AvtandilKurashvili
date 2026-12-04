@@ -169,6 +169,10 @@
   padding: clamp(16px, 3vw, 40px);
 }
 
+.page-media .media-lightbox-inner:has(#media-lightbox-image[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .page-media .media-lightbox-inner > :is(.dialog-close, .dialog-navigation) {
   grid-column: 1 / -1;
   margin: 0;
@@ -186,6 +190,10 @@
   background: var(--surface-panel);
 }
 
+.page-media :is(#media-lightbox-image, .media-open img)[hidden] {
+  display: none;
+}
+
 .page-media .media-lightbox-caption h2 {
   margin: 0 0 var(--space-md);
   font-size: var(--type-section);
@@ -199,13 +207,13 @@
   gap: var(--space-sm);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .page-media .media-open img {
     transition: transform var(--control-motion);
   }
 
   .page-media .media-open:hover img {
-    transform: scale(1.018);
+    transform: scale(1.012);
   }
 }
 

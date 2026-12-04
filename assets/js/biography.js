@@ -1,9 +1,9 @@
-const { escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const timelineRoot = document.querySelector("#biography-timeline");
 const timelineStatus = document.querySelector("#timeline-status");
 const timelineFilters = [...document.querySelectorAll("[data-timeline-filter]")];
 const biographyContent = window.SITE_CONTENT;
-const publicTimeline = biographyContent.biography.filter((entry) => entry.verification !== "placeholder");
+const publicTimeline = biographyContent.biography.filter(isPublicRecord);
 
 const renderTimeline = (category = "all") => {
   if (!timelineRoot) return;
@@ -21,8 +21,8 @@ const renderTimeline = (category = "all") => {
       return `
         <article class="editorial-record interactive-timeline-item reveal visible">
           ${entry.year
-            ? `<time datetime="${escapeHtml(entry.year)}">${escapeHtml(entry.date)}</time>`
-            : `<span class="editorial-index timeline-date-unknown">${escapeHtml(entry.date)}</span>`}
+            ? `<time datetime="${escapeHtml(entry.year)}">${escapeHtml(entry.date || entry.year)}</time>`
+            : `<span class="editorial-index timeline-date-unknown">${escapeHtml(entry.date || "წელი დასაზუსტებელია")}</span>`}
           <div>
             <p class="meta">${escapeHtml(entry.categoryLabel)}</p>
             <h3>${description ? `
@@ -35,7 +35,7 @@ const renderTimeline = (category = "all") => {
                 <span>${escapeHtml(entry.title)}</span>
                 <span class="timeline-indicator control-indicator" aria-hidden="true">+</span>
               </button>
-            ` : entry.title}</h3>
+            ` : escapeHtml(entry.title)}</h3>
             ${description ? `
               <div id="${detailId}" class="timeline-detail" inert>
                 <div class="timeline-detail-inner"><p>${escapeHtml(entry.description)}</p></div>
@@ -44,7 +44,7 @@ const renderTimeline = (category = "all") => {
             <div class="record-source timeline-record-meta">
               ${verificationBadge(entry.verification)}
               <div class="source-reference">
-                <span id="${sourceId}">წყარო: ${escapeHtml(entry.source)}</span>
+                <span id="${sourceId}">წყარო: ${escapeHtml(entry.source || "წყარო დასაზუსტებელია")}</span>
                 ${url
                   ? `<a class="control-button control-source-compact" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-describedby="${sourceId}">წყაროს ნახვა ↗ <span class="sr-only">— ${escapeHtml(entry.title)}</span></a>`
                   : ""}

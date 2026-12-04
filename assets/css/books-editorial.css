@@ -1,6 +1,12 @@
-/* Books composition and catalogue-only cover artwork. */
+/* Books composition and catalogue controls. */
 .page-books .catalogue-section {
   padding-block: var(--collection-start) var(--section-space);
+}
+
+@media (min-width: 1025px) {
+  .page-books .catalogue-section {
+    padding-block-start: clamp(32px, 4vw, 56px);
+  }
 }
 
 .page-books #catalogue-controls {
@@ -53,90 +59,6 @@
 
 .page-books .cover-preview:focus-visible {
   outline-width: 2px;
-}
-
-.page-books .book-cover {
-  --catalogue-mark-ink: #adbdad;
-  --catalogue-mark: polygon(0 100%, 37% 0, 51% 0, 14% 100%, 30% 100%, 67% 0, 81% 0, 44% 100%);
-}
-
-.page-books .book-cover[data-cover-style="burgundy"] {
-  --catalogue-mark-ink: #ead9cc;
-  --catalogue-mark: polygon(0 100%, 0 44%, 21% 44%, 21% 100%, 37% 100%, 37% 22%, 58% 22%, 58% 100%, 74% 100%, 74% 0, 95% 0, 95% 100%);
-}
-
-.page-books .book-cover[data-cover-style="cream"] {
-  --cover-paper: var(--surface-alternate);
-  --catalogue-mark-ink: var(--forest-900);
-  --catalogue-mark: polygon(0 100%, 0 0, 49% 49%, 83% 0, 100% 0, 100% 100%, 49% 54%);
-}
-
-.page-books .book-cover[data-catalogue-book="sikvdili-sinatlea"] {
-  --cover-paper: #c4d2c8;
-  --cover-ink: var(--forest-900);
-  --catalogue-mark-ink: var(--forest-900);
-  --catalogue-mark: ellipse(49% 92% at 50% 100%);
-}
-
-.page-books .book-cover-face,
-.page-books .book-cover-face:not(:has(.book-cover-year)) {
-  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1.35em);
-  padding: 10% 12%;
-  text-align: start;
-  isolation: isolate;
-}
-
-.page-books .book-cover-face::before {
-  inset: 24% 12% auto;
-  height: 28%;
-  border: 0;
-  background: var(--catalogue-mark-ink);
-  clip-path: var(--catalogue-mark);
-  opacity: 1;
-}
-
-.page-books .book-cover-face::after {
-  inset: 55% 12% auto;
-  border: 0;
-  border-top: 1px solid currentColor;
-  opacity: 0.62;
-}
-
-.page-books .book-cover-author,
-.page-books .book-cover-year {
-  font-family: var(--sans);
-  font-size: clamp(10px, 5cqi, 14px);
-  text-wrap: wrap;
-}
-
-.page-books .book-cover-author {
-  grid-row: 1;
-}
-
-.page-books .book-cover-title {
-  grid-row: 3;
-  font-size: clamp(14px, 9.2cqi, 28px);
-  line-height: 1.2;
-  text-wrap: wrap;
-}
-
-.page-books .book-cover-title::after {
-  content: none;
-}
-
-.page-books .book-cover-year {
-  grid-row: 4;
-  align-self: end;
-  font-variant-numeric: tabular-nums;
-}
-
-.page-books .book-cover-image {
-  object-fit: contain;
-}
-
-.page-books .book-cover-caption {
-  margin-top: var(--space-sm);
-  text-align: start;
 }
 
 .page-books .catalogue-record-main h2 {
@@ -225,13 +147,13 @@
   overflow-wrap: anywhere;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .page-books .cover-preview {
     transition: transform var(--control-motion), outline-color var(--control-motion);
   }
 
   .page-books .cover-preview:hover {
-    transform: translateY(-3px) scale(1.012);
+    transform: translateY(-2px);
   }
 }
 

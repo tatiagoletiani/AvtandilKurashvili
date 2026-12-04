@@ -1,0 +1,371 @@
+/* Only loaded within the shared mobile navigation breakpoint. */
+:root {
+  --nav-height: 56px;
+  --page-padding: clamp(16px, 5vw, 36px);
+  --mobile-field-height: var(--control-height);
+  --mobile-field-edge: color-mix(in srgb, var(--field-boundary) 98%, var(--surface-content));
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, var(--control-height));
+  column-gap: var(--space-sm);
+  padding-block: 4px;
+}
+
+.nav .brand {
+  justify-self: start;
+  min-inline-size: 0;
+  font-size: clamp(0.875rem, 0.81rem + 0.31vw, 1rem);
+  overflow-wrap: break-word;
+}
+
+.nav .brand small {
+  font-size: clamp(0.6875rem, 0.65rem + 0.13vw, 0.75rem);
+}
+
+.nav :is(.reading-mode-toggle, .menu-button) {
+  inline-size: var(--control-height);
+  min-block-size: var(--control-height);
+  margin: 0;
+  padding: 0;
+}
+
+.nav .reading-mode-toggle span {
+  display: none;
+}
+
+.nav .reading-mode-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.nav .menu-button {
+  --button-face: transparent;
+  --button-edge: transparent;
+}
+
+.menu-button .menu-button-labels {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.menu-button .menu-button-icon {
+  flex-basis: 18px;
+}
+
+.menu-button[aria-expanded="false"] .menu-button-icon::before {
+  transform: translateY(-3px);
+}
+
+.menu-button[aria-expanded="false"] .menu-button-icon::after {
+  transform: translateY(3px);
+}
+
+.nav-links {
+  column-gap: var(--space-xl);
+  row-gap: 0;
+  padding-block-start: var(--space-md);
+  scroll-padding-block: var(--space-sm);
+}
+
+.nav-links a {
+  min-block-size: 48px;
+  padding-block: 8px;
+  padding-inline: var(--space-md);
+  border-radius: 0;
+  font-size: var(--type-subsection);
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+html[data-reading-mode] .nav-links:not(:has(.menu-destination)) a[aria-current="page"],
+html[data-reading-mode] .nav-links a.menu-destination {
+  background: transparent;
+  font-weight: 600;
+}
+
+.nav-links a::after {
+  width: 1px;
+}
+
+main .control-field {
+  min-block-size: var(--mobile-field-height);
+  border-color: var(--mobile-field-edge);
+}
+
+main .control-field:focus {
+  border-color: var(--control-accent);
+}
+
+.back-to-top {
+  --button-edge: var(--mobile-field-edge);
+  inset-inline-end: max(var(--space-sm), env(safe-area-inset-right));
+  inset-block-end: calc(max(var(--space-sm), env(safe-area-inset-bottom)) + var(--back-to-top-clearance, 0px));
+  inline-size: var(--control-height);
+  block-size: var(--control-height);
+}
+
+.site-footer {
+  padding-block-end: calc(var(--control-height) + var(--space-md) + env(safe-area-inset-bottom));
+}
+
+@media (max-height: 540px) {
+  .nav-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-md);
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --layout-gap: clamp(12px, 3.5vw, 24px);
+    --collection-start: clamp(28px, 5vw, 40px);
+    --section-space: clamp(40px, 7vw, 56px);
+  }
+
+  .page-hero {
+    padding-block: clamp(32px, 5vw, 42px) var(--space-xl);
+  }
+
+  .page-home .hero {
+    padding-block: clamp(32px, 5vw, 48px);
+  }
+
+  .page-home .hero-stage {
+    row-gap: var(--space-lg);
+  }
+
+  .page-home .hero-image-wrap {
+    aspect-ratio: 5 / 4;
+  }
+
+  .page-home .hero-image-wrap img {
+    object-position: var(--mobile-portrait-position, center 64%);
+  }
+
+  .page-home .curated-works {
+    gap: var(--space-lg) var(--layout-gap);
+  }
+
+  .page-biography .biography-overview-band {
+    padding-block: var(--collection-start);
+  }
+
+  .page-biography .timeline-section {
+    padding-block: var(--section-space);
+  }
+
+  .page-biography .interactive-timeline-item {
+    padding-block: var(--space-lg);
+  }
+
+  .page-biography .timeline-toggle .timeline-indicator {
+    flex-basis: 34px;
+    min-block-size: 34px;
+    color: var(--editorial-accent);
+  }
+
+  .page-poems .poetry-reference {
+    min-block-size: 52px;
+  }
+
+  .page-contact .contact-fields {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-md);
+  }
+
+  .page-contact .contact-fields .control-field {
+    min-block-size: 48px;
+  }
+
+  .page-contact #contact-draft > #contact-availability {
+    margin-bottom: var(--space-lg);
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --type-masthead: clamp(1.625rem, 7vw, 2.25rem);
+    --type-record-heading: clamp(1.1875rem, 5.2vw, 1.5rem);
+    --type-record-index: clamp(1.25rem, 5.4vw, 1.5rem);
+  }
+
+  .page-hero .page-intro {
+    max-inline-size: 42ch;
+  }
+
+  .page-home .hero {
+    padding-block: clamp(24px, 6vw, 36px);
+  }
+
+  .page-home .hero-stage {
+    row-gap: var(--space-md);
+  }
+
+  .page-home .hero h1 {
+    margin-block-end: 12px;
+    font-size: clamp(2rem, 8.25vw, 3.25rem);
+    text-wrap: balance;
+  }
+
+  .page-home .hero .eyebrow {
+    margin-block-end: 12px;
+  }
+
+  .page-home .hero-copy .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-block-start: var(--space-md);
+  }
+
+  .page-home .hero-copy .actions > .button {
+    gap: 6px;
+    padding: 8px;
+    text-wrap: balance;
+  }
+
+  .page-home .hero-portrait {
+    max-inline-size: 480px;
+  }
+
+  .page-home .book-entry {
+    grid-template-columns: minmax(88px, 33%) minmax(0, 1fr);
+  }
+
+  .page-home .archive-explorer a {
+    min-block-size: 56px;
+  }
+
+  .page-biography .editorial-reading > p {
+    max-inline-size: 55ch;
+  }
+
+  .page-biography .interactive-timeline-item {
+    grid-template-columns: clamp(3.75rem, 16vw, 5rem) minmax(0, 1fr);
+    column-gap: var(--space-sm);
+  }
+
+  .page-biography .interactive-timeline-item > div {
+    grid-column: 2;
+  }
+
+  .page-biography .interactive-timeline-item time {
+    font-size: clamp(1.625rem, 7vw, 2.25rem);
+  }
+
+  .page-biography .timeline-record-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-biography .timeline-record-meta .source-reference {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-books #catalogue-controls {
+    row-gap: 12px;
+  }
+
+  .page-books #catalogue-controls .control-select {
+    padding-inline: 8px 26px;
+  }
+
+  .page-books #reset-catalogue {
+    align-self: end;
+    min-block-size: var(--mobile-field-height);
+    width: 100%;
+  }
+
+  .page-books .interactive-catalogue {
+    column-gap: var(--space-md);
+  }
+
+  .page-books .record-details summary {
+    padding-inline: 4px;
+  }
+
+  .page-poems .poetry-reference {
+    line-height: 1.4;
+  }
+
+  .page-poems #poetry-reader-text {
+    font-size: clamp(1.125rem, 4.8vw, 1.25rem);
+    line-height: 1.8;
+  }
+
+  .page-awards .award-record h2 {
+    font-size: var(--type-section);
+  }
+
+  .page-awards .recognition-art {
+    max-inline-size: 210px;
+  }
+
+  .page-archive #archive-controls button[type="reset"] {
+    min-block-size: var(--mobile-field-height);
+    align-self: end;
+  }
+
+  :is(.page-media .media-controls, .page-press .press-tools, .page-biography .timeline-toolbar) .filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px var(--space-sm);
+  }
+
+  :is(.page-media .media-controls, .page-press .press-tools, .page-biography .timeline-toolbar) .control-filter {
+    min-block-size: var(--control-height);
+    padding: 6px 8px;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    justify-content: center;
+  }
+
+  .control-filter:not(.active, [aria-pressed="true"]) {
+    --button-edge: var(--mobile-field-edge);
+  }
+
+  :is(.page-archive .document-row, .page-media .media-record, .page-press .press-record) {
+    grid-template-columns: 2.125rem minmax(0, 1fr);
+    column-gap: var(--space-sm);
+    padding-block: var(--space-lg);
+  }
+
+  .page-media .media-gallery > .media-card {
+    gap: var(--space-md);
+  }
+
+  .page-press .press-record-lead h2 {
+    font-size: clamp(1.4375rem, 6vw, 1.75rem);
+  }
+
+  .page-contact .contact-audiences li {
+    padding-block: 12px;
+  }
+
+  .page-contact .contact-grid > :is(.contact-context, #contact-draft) {
+    padding-block-start: var(--space-md);
+  }
+}
+
+@media (max-width: 359px) {
+  .page-home .hero-copy .actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-biography .interactive-timeline-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-biography .interactive-timeline-item > div {
+    grid-column: 1;
+  }
+}

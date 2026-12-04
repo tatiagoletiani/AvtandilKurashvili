@@ -1,9 +1,9 @@
-const { escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const pressRoot = document.querySelector("#press-list");
 const pressStatus = document.querySelector("#press-status");
 const pressFilters = [...document.querySelectorAll("[data-press-filter]")];
 const pressContent = window.SITE_CONTENT;
-const publicPress = pressContent.press.filter((entry) => entry.public !== false && entry.verification !== "placeholder");
+const publicPress = pressContent.press.filter(isPublicRecord);
 
 const renderPress = (category = "all") => {
   const entries = publicPress.filter((entry) => category === "all" || entry.category === category);
@@ -26,14 +26,14 @@ const renderPress = (category = "all") => {
           <div class="press-record-body">
             <div class="meta press-record-meta">
               <span>${escapeHtml(entry.categoryLabel)}</span>
-              ${entry.dateKind !== "listing" ? `<span>${escapeHtml(entry.date)}</span>` : ""}
-              <span class="press-publication">${escapeHtml(entry.publication)}</span>
+              ${entry.dateKind !== "listing" ? `<span>${escapeHtml(entry.date || "თარიღი დასაზუსტებელია")}</span>` : ""}
+              ${entry.publication ? `<span class="press-publication">${escapeHtml(entry.publication)}</span>` : ""}
             </div>
             <h2>${escapeHtml(entry.title)}</h2>
-            <p class="press-description">${escapeHtml(entry.description)}</p>
+            ${entry.description ? `<p class="press-description">${escapeHtml(entry.description)}</p>` : ""}
             <div class="record-source">
               ${verificationBadge(entry.verification)}
-              <span>წყარო: ${escapeHtml(entry.source)}</span>
+              <span>წყარო: ${escapeHtml(entry.source || "დასაზუსტებელია")}</span>
             </div>
             ${entry.rightsNote ? `<p class="notice">${escapeHtml(entry.rightsNote)}</p>` : ""}
           </div>

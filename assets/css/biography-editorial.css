@@ -162,6 +162,28 @@
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 1025px) {
+  .page-biography .biography-overview-band {
+    padding-block: clamp(32px, 4.2vw, 60px);
+  }
+
+  .page-biography .biography-portrait {
+    grid-column: 8 / -1;
+    width: min(100%, 440px);
+  }
+
+  .page-biography .interactive-timeline-item {
+    padding-block: clamp(22px, 2.2vw, 32px);
+  }
+
+  .page-biography .timeline-indicator {
+    flex-basis: 36px;
+    min-height: 36px;
+    border-color: var(--field-boundary);
+    color: var(--editorial-accent);
+  }
+}
+
 @media (max-width: 900px) {
   .page-biography .editorial-reading {
     grid-column: 1 / 8;
