@@ -1,0 +1,176 @@
+/* Archive masthead, search rail and text-first document index. */
+.page-archive .archive-collection {
+  padding-block: var(--collection-start) var(--section-space);
+}
+
+.page-archive .archive-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--space-xl) clamp(40px, 5vw, 72px);
+}
+
+.page-archive .archive-tools {
+  align-self: start;
+}
+
+.page-archive #archive-availability {
+  max-width: 42ch;
+  margin: 0 0 var(--space-lg);
+  padding-inline-start: var(--space-md);
+  font-size: var(--type-meta);
+  line-height: var(--leading-body);
+}
+
+.page-archive #archive-availability[hidden] {
+  display: none;
+}
+
+.page-archive #archive-controls {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md) var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+}
+
+.page-archive #archive-controls .control-field {
+  --control-boundary: #8a8b83;
+  background-color: var(--surface-content);
+}
+
+html[data-reading-mode="dark"] .page-archive #archive-controls .control-field {
+  --control-boundary: #788379;
+}
+
+.page-archive #archive-controls select:has(option:checked:not([value="all"])) {
+  border-color: var(--control-accent);
+  background-color: var(--surface-panel);
+}
+
+.page-archive .archive-index {
+  min-width: 0;
+}
+
+.page-archive #archive-status {
+  min-height: calc(var(--type-meta) * var(--leading-meta));
+  margin: 0 0 var(--space-sm);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.page-archive #documents:empty:not([data-pending-records]) {
+  border-top: 0;
+}
+
+.page-archive .document-row {
+  grid-template-columns: clamp(2.5rem, 4.25vw, 3.75rem) minmax(0, 1fr) minmax(8.5rem, 0.3fr);
+  align-items: start;
+  gap: var(--space-md) var(--layout-gap);
+  padding-block: clamp(24px, 3vw, 40px);
+}
+
+.page-archive .document-index {
+  color: var(--editorial-accent);
+  font-size: var(--type-record-index);
+  line-height: 1.15;
+}
+
+.page-archive .document-date {
+  color: var(--muted);
+}
+
+.page-archive .document-body h2 {
+  margin-block: 8px 12px;
+  font-size: var(--type-record-heading);
+  line-height: var(--leading-heading);
+  text-wrap: pretty;
+}
+
+.page-archive .document-body > h2 + p {
+  max-width: 62ch;
+  color: var(--text-ink);
+}
+
+.page-archive .document-body .record-source {
+  gap: 6px var(--space-sm);
+  margin-top: var(--space-md);
+  overflow-wrap: anywhere;
+}
+
+.page-archive .document-access {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: 4px;
+}
+
+.page-archive .document-access .document-availability {
+  color: var(--muted);
+  font-size: var(--type-caption);
+  overflow-wrap: anywhere;
+}
+
+.page-archive .document-access .actions {
+  grid-column: auto;
+  gap: var(--space-sm);
+}
+
+.page-archive #archive-empty {
+  padding: clamp(24px, 4vw, 56px) 0;
+  border-block: 1px solid var(--line);
+  background: transparent;
+  text-align: start;
+}
+
+.page-archive #archive-empty h2 {
+  margin-bottom: var(--space-sm);
+  font-size: var(--type-section);
+}
+
+.page-archive #archive-empty p {
+  max-width: var(--reading-measure);
+  margin: 0;
+}
+
+@media (max-width: 940px) {
+  .page-archive .archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-archive #archive-controls {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-archive .archive-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .page-archive #archive-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .page-archive .document-row {
+    grid-template-columns: var(--space-xl) minmax(0, 1fr);
+    gap: var(--space-sm) 12px;
+  }
+
+  .page-archive .document-access {
+    grid-column: 2;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    justify-content: start;
+    column-gap: var(--space-sm);
+  }
+}
+
+@media (max-width: 360px) {
+  .page-archive #archive-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-archive .document-access {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

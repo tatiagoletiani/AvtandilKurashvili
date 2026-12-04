@@ -1,0 +1,261 @@
+/* Media masthead, featured photographs and external source index. */
+.page-media :is(.media-tools, .media-gallery) {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--layout-gap);
+}
+
+.page-media .media-collection {
+  padding-block: var(--collection-start) var(--section-space);
+}
+
+.page-media .media-tools {
+  align-items: start;
+  row-gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.page-media .media-tools > .notice {
+  grid-column: 1 / 4;
+  max-width: 42ch;
+  margin: 0;
+  padding-inline-start: var(--space-md);
+  line-height: var(--leading-body);
+}
+
+.page-media .media-controls {
+  grid-column: 5 / -1;
+  min-width: 0;
+}
+
+.page-media .media-controls .control-filter {
+  min-height: var(--control-height);
+  padding-inline: 12px;
+}
+
+.page-media #media-status {
+  min-height: calc(var(--type-meta) * var(--leading-meta));
+  margin: var(--space-sm) 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-media .media-gallery > :is(.media-card, .media-record, .empty-state) {
+  grid-column: 1 / -1;
+}
+
+.page-media .media-gallery > .media-card {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-lg) var(--layout-gap);
+  padding-block: clamp(24px, 3.4vw, 48px);
+}
+
+.page-media .media-open {
+  position: relative;
+  grid-column: 1 / 6;
+  width: min(100%, 520px);
+  aspect-ratio: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--detail-radius);
+  background: var(--surface-panel);
+}
+
+.page-media .media-open img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.page-media .media-zoom-mark {
+  position: absolute;
+  inset-inline-end: var(--space-sm);
+  inset-block-end: var(--space-sm);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--detail-radius);
+  background: var(--surface-content);
+  color: var(--heading-ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.page-media .media-card > figcaption {
+  grid-column: 7 / -1;
+  max-width: var(--cover-measure);
+}
+
+.page-media .media-date {
+  color: var(--muted);
+}
+
+.page-media .media-card h2 {
+  margin-block: 8px 12px;
+  font-size: var(--type-feature);
+  text-wrap: pretty;
+}
+
+.page-media :is(.media-card, .media-record) .record-description {
+  max-width: 62ch;
+  color: var(--text-ink);
+}
+
+.page-media :is(.media-card, .media-record) .record-source {
+  gap: 6px var(--space-sm);
+  margin-top: var(--space-md);
+  overflow-wrap: anywhere;
+}
+
+.page-media .media-card .notice {
+  margin-top: var(--space-md);
+}
+
+.page-media .media-gallery:has(> .media-card ~ .media-card) > .media-card {
+  grid-column: span 6;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.page-media .media-gallery:has(> .media-card ~ .media-card) > .media-card > * {
+  grid-column: 1;
+}
+
+.page-media .media-gallery:has(> .media-card ~ .media-card) .media-card h2 {
+  font-size: var(--type-section);
+}
+
+.page-media .media-record {
+  grid-template-columns: clamp(2.5rem, 4.25vw, 3.75rem) minmax(0, 1fr) minmax(8.5rem, 0.22fr);
+  gap: var(--space-sm) var(--layout-gap);
+  padding-block: clamp(24px, 3vw, 40px);
+}
+
+.page-media .media-record > .editorial-index {
+  font-size: var(--type-record-index);
+  line-height: 1.15;
+}
+
+.page-media .media-record h2 {
+  margin-block: 8px 12px;
+  font-size: var(--type-record-heading);
+  text-wrap: pretty;
+}
+
+.page-media .media-record > .record-action {
+  grid-column: 3;
+}
+
+.page-media .media-gallery > .empty-state {
+  padding-inline: 0;
+  border-top: 0;
+  background: transparent;
+  text-align: start;
+}
+
+.page-media #media-lightbox {
+  width: min(1040px, calc(100% - var(--space-xl)));
+  max-block-size: calc(100dvh - var(--space-xl));
+}
+
+.page-media .media-lightbox-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-md) var(--layout-gap);
+  padding: clamp(16px, 3vw, 40px);
+}
+
+.page-media .media-lightbox-inner > :is(.dialog-close, .dialog-navigation) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.page-media .media-lightbox-inner > .dialog-close {
+  justify-self: end;
+}
+
+.page-media #media-lightbox-image {
+  justify-self: center;
+  width: auto;
+  max-block-size: 57dvh;
+  border-radius: var(--detail-radius);
+  background: var(--surface-panel);
+}
+
+.page-media .media-lightbox-caption h2 {
+  margin: 0 0 var(--space-md);
+  font-size: var(--type-section);
+}
+
+.page-media .media-lightbox-caption .record-source {
+  overflow-wrap: anywhere;
+}
+
+.page-media .media-lightbox .dialog-navigation {
+  gap: var(--space-sm);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .page-media .media-open img {
+    transition: transform var(--control-motion);
+  }
+
+  .page-media .media-open:hover img {
+    transform: scale(1.018);
+  }
+}
+
+@media (max-width: 900px) {
+  .page-media :is(.media-tools > .notice, .media-controls) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 780px) {
+  .page-media .media-lightbox-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-media #media-lightbox-image {
+    max-block-size: 43dvh;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-media :is(.media-tools, .media-gallery, .media-gallery > .media-card) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-media :is(.media-open, .media-card > figcaption) {
+    grid-column: 1;
+  }
+
+  .page-media .media-open {
+    width: min(100%, 480px);
+  }
+
+  .page-media .media-card h2 {
+    font-size: var(--type-section);
+  }
+
+  .page-media .media-gallery:has(> .media-card ~ .media-card) > .media-card {
+    grid-column: 1;
+  }
+
+  .page-media .media-record {
+    grid-template-columns: var(--space-xl) minmax(0, 1fr);
+    gap: var(--space-sm) 12px;
+  }
+
+  .page-media .media-record > .record-action {
+    grid-column: 2;
+  }
+
+  .page-media .media-lightbox .dialog-navigation .control-button {
+    padding-inline: var(--space-sm);
+  }
+}

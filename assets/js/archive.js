@@ -1,3 +1,4 @@
+const { escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
 const documentsRoot = document.querySelector("#documents");
 const archiveContent = window.SITE_CONTENT;
 const archiveSearch = document.querySelector("#archive-search");
@@ -8,23 +9,28 @@ const archiveEmpty = document.querySelector("#archive-empty");
 
 const archiveAvailability = document.querySelector("#archive-availability");
 const publicDocuments = archiveContent.archiveDocuments.filter((record) => record.verification !== "placeholder");
+archiveControls.hidden = publicDocuments.length === 0;
+archiveStatus.hidden = archiveControls.hidden;
+if (archiveControls.hidden) {
+  archiveAvailability.textContent = "საარქივო ჩანაწერები ჯერ არ გამოქვეყნებულა.";
+}
 
 [...archiveCategory.options].forEach((option) => {
   if (option.value !== "all" && !publicDocuments.some((record) => record.category === option.value)) option.remove();
 });
-const localPdf = (record) => /^\.\.\/assets\/documents\/(?:[\w-]+\/)*[\w-]+\.pdf$/i.test(record.file || "");
-const externalSource = (record) => /^https?:\/\//i.test(record.sourceUrl || "");
+const availablePdfs = new Set();
+const localPdf = (record) => availablePdfs.has(pdfUrl(record.file));
+const externalSource = (record) => sourceUrl(record.sourceUrl);
 
 const renderArchiveAction = (record) => {
   if (localPdf(record)) return `
-    <a class="button secondary" href="${record.file}" target="_blank" rel="noopener noreferrer">PDF-ის ნახვა ↗</a>
-    <a class="button" href="${record.file}" download>ჩამოტვირთვა</a>`;
-  if (externalSource(record)) return `
-    <a class="text-action control-button control-source" href="${record.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს ნახვა ↗</a>`;
+    <a class="button secondary" href="${escapeHtml(pdfUrl(record.file))}" target="_blank" rel="noopener noreferrer">PDF-ის ნახვა ↗</a>
+    <a class="button" href="${escapeHtml(pdfUrl(record.file))}" download>ჩამოტვირთვა</a>`;
+  const url = externalSource(record);
+  if (url) return `
+    <a class="archive-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><span>წყაროს ნახვა</span> <span aria-hidden="true">↗</span> <span class="sr-only">— ${escapeHtml(record.title)}</span></a>`;
   return "";
 };
-
-archiveAvailability.hidden = publicDocuments.some(localPdf);
 
 const renderDocuments = () => {
   if (!documentsRoot) return;
@@ -36,27 +42,29 @@ const renderDocuments = () => {
       (category === "all" || documentRecord.category === category);
   });
   archiveStatus.textContent = `ნაპოვნია ${documents.length} დოკუმენტი`;
-  archiveEmpty.hidden = documents.length > 0;
+  archiveEmpty.hidden = publicDocuments.length === 0 || documents.length > 0;
   documentsRoot.innerHTML = documents
     .map(
       (documentRecord, index) => `
         <article class="editorial-record document-row">
           <span class="editorial-index document-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <p class="meta">${documentRecord.category} · ${documentRecord.date}</p>
-            <h2>${documentRecord.title}</h2>
-            <p>${documentRecord.description}</p>
+          <div class="document-body">
+            <p class="meta">${escapeHtml(documentRecord.category)} · <span class="document-date">${escapeHtml(documentRecord.date)}</span></p>
+            <h2>${escapeHtml(documentRecord.title)}</h2>
+            <p>${escapeHtml(documentRecord.description)}</p>
             <div class="record-source">
-              <span class="verification-badge verification-${documentRecord.verification}">${archiveContent.verificationLabels[documentRecord.verification]}</span>
-              <span>წყარო: ${documentRecord.source}</span>
+              ${verificationBadge(documentRecord.verification)}
+              <span>წყარო: ${escapeHtml(documentRecord.source)}</span>
             </div>
           </div>
-          <div class="meta">${localPdf(documentRecord)
-            ? `PDF ხელმისაწვდომია${documentRecord.size ? ` · ${documentRecord.size}` : ""}`
-            : externalSource(documentRecord) ? "გარე საარქივო წყარო" : "მასალა მიუწვდომელია"}</div>
-          ${localPdf(documentRecord) || externalSource(documentRecord)
-            ? `<div class="actions">${renderArchiveAction(documentRecord)}</div>`
-            : ""}
+          <div class="document-access">
+            <p class="meta document-availability">${localPdf(documentRecord)
+              ? `PDF ხელმისაწვდომია${documentRecord.size ? ` · ${escapeHtml(documentRecord.size)}` : ""}`
+              : externalSource(documentRecord) ? "გარე საარქივო წყარო" : "მასალა ჯერ ხელმისაწვდომი არ არის"}</p>
+            ${localPdf(documentRecord) || externalSource(documentRecord)
+              ? `<div class="actions">${renderArchiveAction(documentRecord)}</div>`
+              : ""}
+          </div>
         </article>
       `,
     )
@@ -70,5 +78,21 @@ const scheduleDocumentRender = () => {
 
 archiveSearch?.addEventListener("input", scheduleDocumentRender);
 archiveCategory?.addEventListener("change", scheduleDocumentRender);
+archiveControls?.addEventListener("submit", (event) => event.preventDefault());
 archiveControls?.addEventListener("reset", () => requestAnimationFrame(scheduleDocumentRender));
 renderDocuments();
+
+// Keep source links usable while checking any configured PDF files.
+const configuredPdfs = new Set(publicDocuments.map(({ file }) => pdfUrl(file)).filter(Boolean));
+if (configuredPdfs.size) {
+  Promise.all([...configuredPdfs].map(async (file) => {
+    const response = await fetch(file, { method: "HEAD", credentials: "omit", redirect: "error" }).catch(() => null);
+    if (response?.ok && /^application\/pdf(?:\s*;|$)/i.test(response.headers.get("content-type") || "")) {
+      availablePdfs.add(file);
+    }
+  })).then(() => {
+    if (!availablePdfs.size) return;
+    archiveAvailability.hidden = true;
+    renderDocuments();
+  });
+}

@@ -1,0 +1,192 @@
+/* Poems masthead, publication index and reading space. */
+.page-poems .poetry-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.page-poems .poetry-content {
+  padding-block: var(--collection-start) var(--section-space);
+}
+
+.page-poems #poems-availability {
+  grid-column: 1 / 4;
+  max-width: 30ch;
+  align-self: start;
+  margin: 0;
+  padding-inline-start: var(--space-md);
+  font-size: var(--type-meta);
+  line-height: var(--leading-body);
+}
+
+.page-poems #poems-availability[hidden] {
+  display: none;
+}
+
+.page-poems .poetry-references {
+  grid-column: 5 / -1;
+  max-width: none;
+  margin: 0;
+}
+
+.page-poems #poetry-sources-heading {
+  margin-bottom: var(--space-lg);
+  font-size: var(--type-section);
+}
+
+.page-poems .reading-sources {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.page-poems .reading-sources > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.page-poems .poetry-reference {
+  display: grid;
+  grid-template-columns: var(--record-index) minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--control-height);
+  padding-block: var(--space-lg);
+  color: var(--heading-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.1875rem, 1.05rem + 0.9vw, 2rem);
+  font-weight: 600;
+  line-height: var(--leading-heading);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--fast);
+}
+
+.page-poems .poetry-reference:is(:hover, :focus-visible) {
+  color: var(--editorial-accent);
+}
+
+.page-poems .poetry-reference:focus-visible {
+  outline-offset: -2px;
+}
+
+.page-poems .poetry-reference-arrow {
+  padding-inline-end: 4px;
+  color: var(--editorial-accent);
+  font-family: var(--sans);
+  font-size: var(--type-item);
+  font-weight: 400;
+}
+
+/* The local index is only rendered by the existing publication gate. */
+.page-poems #poem-list {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-bottom: var(--space-lg);
+}
+
+.page-poems .poem-record {
+  padding-block: var(--space-lg);
+}
+
+.page-poems .poem-record h2 {
+  font-size: var(--type-subsection);
+}
+
+.page-poems .poem-record > div > p:not(.meta) {
+  max-width: 56ch;
+}
+
+.page-poems .poem-open {
+  --button-face: var(--surface-content);
+  --button-ink: var(--editorial-accent);
+}
+
+.page-poems #poetry-reader {
+  width: min(840px, calc(100% - var(--space-xl)));
+}
+
+.page-poems .reading-dialog-inner {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 56px);
+}
+
+.page-poems .reading-dialog .dialog-close {
+  margin-bottom: var(--space-xl);
+}
+
+.page-poems #poetry-reader-title {
+  margin-block: 0 var(--space-xl);
+  font-size: var(--type-feature);
+  overflow-wrap: anywhere;
+}
+
+.page-poems #poetry-reader-text {
+  max-width: 48ch;
+  color: var(--text-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1.05rem + 0.25vw, 1.375rem);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.page-poems #poetry-reader-source {
+  align-items: center;
+  margin-block: var(--space-xl) 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  font-size: var(--type-meta);
+  overflow-wrap: anywhere;
+}
+
+.page-poems .reading-dialog .dialog-navigation {
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .page-poems #poems-availability {
+    grid-column: 1 / 5;
+  }
+
+  .page-poems .poetry-references {
+    grid-column: 6 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-poems .poetry-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .page-poems :is(#poems-availability, .poetry-references) {
+    grid-column: 1;
+  }
+
+  .page-poems #poems-availability {
+    max-width: 40ch;
+  }
+
+  .page-poems .poetry-reference {
+    grid-template-columns: var(--space-lg) minmax(0, 1fr) max-content;
+    gap: 12px;
+    padding-block: var(--space-md);
+  }
+
+  .page-poems .reading-dialog .dialog-close {
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-poems #poetry-reader-title {
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-poems .reading-dialog .dialog-navigation .control-button {
+    padding-inline: var(--space-sm);
+  }
+}

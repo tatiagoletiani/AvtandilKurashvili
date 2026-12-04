@@ -1,3 +1,4 @@
+const { escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const pressRoot = document.querySelector("#press-list");
 const pressStatus = document.querySelector("#press-status");
 const pressFilters = [...document.querySelectorAll("[data-press-filter]")];
@@ -13,36 +14,39 @@ const renderPress = (category = "all") => {
     return;
   }
   pressRoot.innerHTML = entries
-    .map(
-      (entry, index) => `
-        <article class="editorial-record press-record reveal visible">
+    .map((entry, index) => {
+      const source = sourceUrl(entry.sourceUrl);
+      const citation = sourceUrl(entry.citationUrl);
+      const link = source || citation;
+      const linkLabel = source ? "წყაროს ნახვა" : "ბიბლიოგრაფიული ჩანაწერი";
+      const isLead = category === "all" && index === 0 && entry.category === "article" && entry.verification === "verified" && Boolean(source);
+      return `
+        <article class="editorial-record press-record reveal visible${isLead ? " press-record-lead" : ""}">
           <p class="editorial-index press-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</p>
-          <div>
+          <div class="press-record-body">
             <div class="meta press-record-meta">
-              <span>${entry.categoryLabel}</span>
-              ${entry.dateKind !== "listing" ? `<span>${entry.date}</span>` : ""}
-              <span>${entry.publication}</span>
+              <span>${escapeHtml(entry.categoryLabel)}</span>
+              ${entry.dateKind !== "listing" ? `<span>${escapeHtml(entry.date)}</span>` : ""}
+              <span class="press-publication">${escapeHtml(entry.publication)}</span>
             </div>
-            <h2>${entry.title}</h2>
-            <p>${entry.description}</p>
+            <h2>${escapeHtml(entry.title)}</h2>
+            <p class="press-description">${escapeHtml(entry.description)}</p>
             <div class="record-source">
-              <span class="verification-badge verification-${entry.verification}">${pressContent.verificationLabels[entry.verification]}</span>
-              <span>წყარო: ${entry.source}</span>
+              ${verificationBadge(entry.verification)}
+              <span>წყარო: ${escapeHtml(entry.source)}</span>
             </div>
-            ${entry.rightsNote ? `<p class="notice">${entry.rightsNote}</p>` : ""}
+            ${entry.rightsNote ? `<p class="notice">${escapeHtml(entry.rightsNote)}</p>` : ""}
           </div>
-          <div>
+          <div class="record-action">
             ${
-              entry.sourceUrl
-                ? `<a class="text-action control-button control-source" href="${entry.sourceUrl}" target="_blank" rel="noopener noreferrer">წყაროს ნახვა ↗</a>`
-                : entry.citationUrl
-                  ? `<a class="text-action control-button control-source" href="${entry.citationUrl}" target="_blank" rel="noopener noreferrer">ბიბლიოგრაფიული ჩანაწერი ↗</a>`
-                  : entry.sourceNote ? `<span class="notice">${entry.sourceNote}</span>` : ""
+              link
+                ? `<a class="press-source-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"><span>${linkLabel}</span> <span aria-hidden="true">↗</span> <span class="sr-only">— ${escapeHtml(entry.title)}</span></a>`
+                : entry.sourceNote ? `<span class="notice">${escapeHtml(entry.sourceNote)}</span>` : ""
             }
           </div>
         </article>
-      `,
-    )
+      `;
+    })
     .join("");
 };
 

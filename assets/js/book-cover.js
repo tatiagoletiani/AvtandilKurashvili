@@ -3,7 +3,6 @@
 
   const author = "ავთანდილ ყურაშვილი";
   const placeholderLabel = "პირობითი გარეკანი";
-  const siteRoot = new URL("../../", document.currentScript.src);
   const styles = new Set(["forest", "burgundy", "cream"]);
 
   const documentedYear = (book) => book.documentedEdition?.year ??
@@ -23,7 +22,8 @@
 
     if (onPreview) {
       frame.type = "button";
-      frame.addEventListener("click", () => onPreview(book));
+      frame.setAttribute("aria-haspopup", "dialog");
+      frame.addEventListener("click", () => onPreview(book, frame));
       cover.append(frame);
     }
 
@@ -32,18 +32,18 @@
       const face = makeElement("span", "book-cover-face");
       face.append(
         makeElement("span", "book-cover-author", author),
+        " ",
         makeElement("span", "book-cover-title", book.title),
       );
-      if (year) face.append(makeElement("span", "book-cover-year", year));
+      if (year) face.append(" ", makeElement("span", "book-cover-year", year));
       frame.replaceChildren(face);
       cover.append(makeElement("figcaption", "book-cover-caption", placeholderLabel));
       if (onPreview) {
-        face.setAttribute("aria-hidden", "true");
-        frame.setAttribute("aria-label", `${book.title} — ${placeholderLabel}, გადიდება`);
+        frame.append(makeElement("span", "sr-only", " — პირობითი ყდის გადიდება"));
       }
     };
 
-    const source = book.cover?.trim();
+    const source = window.ContentSecurity.imageUrl(book.cover);
     if (!source || /(?:^|\/)book-placeholder\.svg(?:[?#]|$)/i.test(source)) {
       showPlaceholder();
       return cover;
@@ -56,9 +56,7 @@
     image.addEventListener("error", showPlaceholder, { once: true });
     frame.append(image);
     if (onPreview) frame.setAttribute("aria-label", `${book.title} — ყდის გადიდება`);
-    // Older cover paths are relative to pages/. New ones can start at the site root.
-    const base = source.startsWith("../") ? new URL("pages/", siteRoot) : siteRoot;
-    image.src = new URL(source, base).href;
+    image.src = source;
     return cover;
   };
 

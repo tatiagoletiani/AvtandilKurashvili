@@ -1,0 +1,212 @@
+/* Biography composition uses the shared Contemporary Editorial tokens. */
+.page-biography :is(.biography-overview-band, .timeline-section) .biography-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.page-biography .biography-overview-band {
+  padding-block: var(--collection-start);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-biography .biography-overview-band .biography-grid {
+  align-items: center;
+}
+
+.page-biography .editorial-reading {
+  grid-column: 1 / 7;
+  max-width: var(--cover-measure);
+  margin: 0;
+}
+
+.page-biography :is(.editorial-reading h2, #timeline-heading) {
+  margin-bottom: var(--space-md);
+  font-size: var(--type-section);
+  line-height: var(--leading-heading);
+}
+
+.page-biography .editorial-reading > p {
+  margin-bottom: var(--space-md);
+}
+
+.page-biography .editorial-reading > p:first-of-type {
+  font-family: var(--serif);
+  font-size: var(--type-lead);
+}
+
+.page-biography .editorial-reading .source-reference {
+  gap: var(--space-sm) var(--space-md);
+  margin-block-start: var(--space-lg);
+  padding-block-start: var(--space-md);
+  border-top: 1px solid var(--line);
+}
+
+.page-biography .biography-portrait {
+  grid-column: 9 / -1;
+  min-width: 0;
+  margin: 0;
+}
+
+.page-biography .biography-portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 1438;
+  object-fit: contain;
+  background: var(--surface-panel);
+}
+
+.page-biography .biography-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px var(--space-sm);
+  margin-top: 12px;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--type-caption);
+  line-height: var(--leading-caption);
+}
+
+.page-biography .biography-caption span {
+  color: var(--editorial-accent);
+}
+
+.page-biography .timeline-section {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.page-biography .biography-timeline-header {
+  align-items: end;
+  margin-bottom: var(--space-xl);
+}
+
+.page-biography .biography-timeline-intro {
+  grid-column: 1 / 6;
+}
+
+.page-biography .biography-timeline-intro .notice {
+  margin-block: 0;
+}
+
+.page-biography .timeline-toolbar {
+  grid-column: 7 / -1;
+  margin: 0;
+}
+
+.page-biography .interactive-timeline {
+  border-top: 1px solid var(--line);
+}
+
+.page-biography .interactive-timeline::before,
+.page-biography .interactive-timeline-item > div::before {
+  content: none;
+}
+
+.page-biography .interactive-timeline-item {
+  grid-template-columns: minmax(7rem, 0.22fr) minmax(0, 1fr);
+  gap: var(--space-sm) var(--layout-gap);
+  padding-block: clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-biography .interactive-timeline-item time {
+  color: var(--editorial-accent);
+  font-size: clamp(2.375rem, 3.8vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+}
+
+.page-biography .interactive-timeline-item .timeline-date-unknown {
+  grid-column: 1;
+  max-width: 12ch;
+}
+
+.page-biography .interactive-timeline-item > div {
+  padding: 0;
+  border: 0;
+}
+
+.page-biography .interactive-timeline-item h3 {
+  margin-block: 4px var(--space-sm);
+  font-size: var(--type-subsection);
+  text-wrap: wrap;
+}
+
+.page-biography .timeline-toggle {
+  gap: var(--space-md);
+}
+
+.page-biography .timeline-toggle > span:first-child {
+  max-width: 54ch;
+}
+
+.page-biography .timeline-detail-inner > p {
+  margin-bottom: var(--space-md);
+  color: var(--text-ink);
+}
+
+.page-biography .timeline-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.page-biography .timeline-record-meta .source-reference {
+  gap: 4px var(--space-sm);
+}
+
+.page-biography .timeline-record-meta .source-reference > span {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .page-biography .editorial-reading {
+    grid-column: 1 / 8;
+  }
+
+  .page-biography .biography-portrait {
+    grid-column: 8 / -1;
+  }
+
+  .page-biography :is(.biography-timeline-intro, .timeline-toolbar) {
+    grid-column: 1 / -1;
+  }
+
+  .page-biography .biography-timeline-header {
+    row-gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 700px) {
+  .page-biography :is(.biography-overview-band, .timeline-section) .biography-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+  }
+
+  .page-biography :is(.editorial-reading, .biography-portrait) {
+    grid-column: 1;
+  }
+
+  .page-biography .biography-portrait {
+    width: min(100%, 480px);
+  }
+
+}
+
+@media (max-width: 560px) {
+  .page-biography .interactive-timeline-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-biography .interactive-timeline-item > div {
+    grid-column: 1;
+  }
+
+  .page-biography .timeline-record-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

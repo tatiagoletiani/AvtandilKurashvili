@@ -11,10 +11,7 @@
     }
   };
 
-  root.classList.add("js-enabled");
-
-  // Keep the saved background on the first paint and on history restoration.
-  restoreReadingMode();
+  // The head initializes the first paint. Refresh it when restoring history.
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) restoreReadingMode();
   });

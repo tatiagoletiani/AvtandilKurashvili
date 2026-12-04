@@ -1,3 +1,4 @@
+const { escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
 const catalogueRoot = document.querySelector("#catalogue");
 const searchInput = document.querySelector("#book-search");
 const genreSelect = document.querySelector("#book-genre");
@@ -19,16 +20,19 @@ const documentedDecade = (book) => {
 
 const decades = [...new Set(catalogueBooks.map(documentedDecade))].sort();
 decades.forEach((decade) => {
-  decadeSelect.add(new Option(decade === "unknown" ? "დაუდგენელი წელი" : `${decade}-იანი`, decade));
+  decadeSelect.add(new Option(decade === "unknown" ? "წელი დასაზუსტებელია" : `${decade}-იანი წლები`, decade));
 });
 
-const bookBadge = (verification) =>
-  `<span class="verification-badge verification-${verification}">${catalogueContent.verificationLabels[verification]}</span>`;
+const createCatalogueCover = (book, options) => {
+  const cover = createBookCover(book, options);
+  cover.dataset.catalogueBook = book.id;
+  return cover;
+};
 
-const openCoverPreview = (book) => {
-  coverDialogArt.replaceChildren(createBookCover(book, { eager: true }));
+const openCoverPreview = (book, trigger) => {
+  coverDialogArt.replaceChildren(createCatalogueCover(book, { eager: true }));
   coverDialogTitle.textContent = book.title;
-  if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog);
+  if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog, trigger);
   else coverDialog.showModal();
 };
 
@@ -52,46 +56,48 @@ const renderCatalogue = () => {
     return matchesSearch && matchesGenre && matchesDecade && matchesType;
   });
 
-  status.textContent = `ნაპოვნია ${books.length} ჩანაწერი`;
+  status.textContent = `ნაპოვნია ${books.length} წიგნი`;
   emptyState.hidden = books.length > 0;
   catalogueRoot.innerHTML = books
-    .map(
-      (book) => `
+    .map((book) => {
+      const source = sourceUrl(book.sourceUrl);
+      const pdf = pdfUrl(book.pdf) || sourceUrl(book.pdf);
+      return `
         <article class="editorial-record catalogue-record reveal visible">
           <div class="catalogue-record-main">
-            <p class="meta">${book.genre} · ${book.type}</p>
-            <h2>${book.title}</h2>
+            <p class="meta">${escapeHtml(book.genre)} · ${escapeHtml(book.type)}</p>
+            <h2>${escapeHtml(book.title)}</h2>
             <div class="record-source book-record-status">
-              ${bookBadge(book.verification)}
-              <span>${renderBookYear(book)}</span>
+              ${verificationBadge(book.verification)}
+              <span>${escapeHtml(renderBookYear(book))}</span>
             </div>
-            <p>${book.description}</p>
+            <p>${escapeHtml(book.description)}</p>
             <details class="record-details">
               <summary class="control-button">ბიბლიოგრაფიული ცნობები</summary>
               <dl>
-                <div><dt>გამომცემლობა</dt><dd>${book.documentedEdition?.publisher ?? book.publisher}</dd></div>
-                <div><dt>თარგმანები</dt><dd>${book.translations}</dd></div>
-                <div><dt>აღიარება</dt><dd>${book.recognition}</dd></div>
-                <div><dt>წყარო</dt><dd>${book.sourceUrl
-                  ? `<a href="${book.sourceUrl}" target="_blank" rel="noopener noreferrer">${book.source} ↗</a>`
-                  : book.source}</dd></div>
+                <div><dt>გამომცემლობა</dt><dd>${escapeHtml(book.documentedEdition?.publisher ?? book.publisher)}</dd></div>
+                <div><dt>თარგმანები</dt><dd>${escapeHtml(book.translations)}</dd></div>
+                <div><dt>აღიარება</dt><dd>${escapeHtml(book.recognition)}</dd></div>
+                <div><dt>წყარო</dt><dd>${source
+                  ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.source)} ↗</a>`
+                  : escapeHtml(book.source)}</dd></div>
               </dl>
               <div class="record-actions">
                 ${
-                  book.pdf
-                    ? `<a class="button" href="${book.pdf}" target="_blank" rel="noopener noreferrer">PDF-ის ნახვა</a>`
+                  pdf
+                    ? `<a class="button" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">PDF-ის ნახვა ↗</a>`
                     : '<p class="notice">PDF ჯერ არ არის ხელმისაწვდომი.</p>'
                 }
               </div>
             </details>
           </div>
         </article>
-      `,
-    )
+      `;
+    })
     .join("");
 
   books.forEach((book, index) => {
-    catalogueRoot.children[index].prepend(createBookCover(book, { onPreview: openCoverPreview }));
+    catalogueRoot.children[index].prepend(createCatalogueCover(book, { onPreview: openCoverPreview }));
   });
 };
 
@@ -104,6 +110,7 @@ const scheduleCatalogueRender = () => {
   control?.addEventListener(control === searchInput ? "input" : "change", scheduleCatalogueRender);
 });
 
+controls?.addEventListener("submit", (event) => event.preventDefault());
 controls?.addEventListener("reset", () => requestAnimationFrame(scheduleCatalogueRender));
 coverDialog?.querySelector(".dialog-close")?.addEventListener("click", () => {
   if (window.MotionSystem) window.MotionSystem.closeDialog(coverDialog);

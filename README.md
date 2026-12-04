@@ -189,10 +189,12 @@ The contact page provides an editable draft area. It has no submission or storag
 
 ## Publish online
 
+Prepare a publish directory using the file inventory in `SECURITY-PRIVACY-AUDIT.md`. Keep local reports, original photo files and unpublished material outside the deployed directory and any public repository.
+
 ### GitHub Pages
 
 1. Create a GitHub repository.
-2. Upload all project files while preserving the folder structure.
+2. Upload only the reviewed publish files, preserving their folder structure.
 3. Open repository **Settings → Pages**.
 4. Select deployment from the main branch and root folder.
 5. Save and wait for the public URL.
@@ -202,16 +204,16 @@ Because the project is static, it works well on GitHub Pages.
 ### Netlify
 
 1. Sign in to Netlify.
-2. Drag the whole project folder into the deployment area, or connect the GitHub repository.
+2. Upload the reviewed publish directory or connect a repository with that directory configured for publishing.
 3. No build command is needed.
-4. Set the publish directory to the project root.
+4. Set the publish directory to the reviewed publish directory.
 
 ### Cloudflare Pages
 
 1. Connect the GitHub repository.
 2. Select no framework.
 3. Leave the build command empty.
-4. Set the output directory to `/` or the repository root as supported by the interface.
+4. Set the output directory to the reviewed publish directory.
 
 ## SEO and accessibility checklist before launch
 
@@ -228,7 +230,7 @@ Because the project is static, it works well on GitHub Pages.
 
 ## Font note
 
-The CSS loads Noto Serif Georgian and Noto Sans Georgian from Google Fonts. If the site must work without third-party requests, download properly licensed webfont files yourself and host them locally. Do not copy unlicensed font files.
+The site serves Noto Serif Georgian and Noto Sans Georgian from `assets/fonts/`. The WOFF2 files retain the original Google Fonts families and Unicode subsets. The matching SIL Open Font License is in `assets/fonts/OFL-Noto-Georgian.txt`.
 
 ## Verified-information policy
 

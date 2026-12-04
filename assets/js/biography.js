@@ -1,63 +1,73 @@
+const { escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const timelineRoot = document.querySelector("#biography-timeline");
+const timelineStatus = document.querySelector("#timeline-status");
 const timelineFilters = [...document.querySelectorAll("[data-timeline-filter]")];
 const biographyContent = window.SITE_CONTENT;
 const publicTimeline = biographyContent.biography.filter((entry) => entry.verification !== "placeholder");
-
-const timelineBadge = (status) =>
-  `<span class="verification-badge verification-${status}">${biographyContent.verificationLabels[status]}</span>`;
 
 const renderTimeline = (category = "all") => {
   if (!timelineRoot) return;
   const entries = publicTimeline.filter(
     (entry) => category === "all" || entry.category === category,
   );
+  timelineStatus.textContent = `ნაპოვნია ${entries.length} ქრონოლოგიური ჩანაწერი.`;
 
   timelineRoot.innerHTML = entries
-    .map(
-      (entry, index) => `
+    .map((entry, index) => {
+      const description = entry.description?.trim();
+      const url = sourceUrl(entry.sourceUrl);
+      const detailId = `timeline-detail-${index}`;
+      const sourceId = `timeline-source-${index}`;
+      return `
         <article class="editorial-record interactive-timeline-item reveal visible">
           ${entry.year
-            ? `<time datetime="${entry.year}">${entry.date}</time>`
-            : `<span class="editorial-index timeline-date-unknown">${entry.date}</span>`}
+            ? `<time datetime="${escapeHtml(entry.year)}">${escapeHtml(entry.date)}</time>`
+            : `<span class="editorial-index timeline-date-unknown">${escapeHtml(entry.date)}</span>`}
           <div>
-            <p class="meta">${entry.categoryLabel}</p>
-            <h3>
+            <p class="meta">${escapeHtml(entry.categoryLabel)}</p>
+            <h3>${description ? `
               <button
                 class="timeline-toggle"
                 type="button"
                 aria-expanded="false"
-                aria-controls="timeline-detail-${index}"
+                aria-controls="${detailId}"
               >
-                <span>${entry.title}</span>
+                <span>${escapeHtml(entry.title)}</span>
                 <span class="timeline-indicator control-indicator" aria-hidden="true">+</span>
               </button>
-            </h3>
-            <div class="record-source">
-              ${timelineBadge(entry.verification)}
-              ${entry.sourceUrl
-                ? `<a class="button secondary control-source" href="${entry.sourceUrl}" target="_blank" rel="noopener noreferrer">წყარო: ${entry.source} ↗</a>`
-                : `<span>წყარო: ${entry.source}</span>`}
-            </div>
-            <div id="timeline-detail-${index}" class="timeline-detail" aria-hidden="true">
-              <div class="timeline-detail-inner"><p>${entry.description}</p></div>
+            ` : entry.title}</h3>
+            ${description ? `
+              <div id="${detailId}" class="timeline-detail" inert>
+                <div class="timeline-detail-inner"><p>${escapeHtml(entry.description)}</p></div>
+              </div>
+            ` : ""}
+            <div class="record-source timeline-record-meta">
+              ${verificationBadge(entry.verification)}
+              <div class="source-reference">
+                <span id="${sourceId}">წყარო: ${escapeHtml(entry.source)}</span>
+                ${url
+                  ? `<a class="control-button control-source-compact" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-describedby="${sourceId}">წყაროს ნახვა ↗ <span class="sr-only">— ${escapeHtml(entry.title)}</span></a>`
+                  : ""}
+              </div>
             </div>
           </div>
         </article>
-      `,
-    )
+      `;
+    })
     .join("");
 
-  timelineRoot.querySelectorAll(".timeline-toggle").forEach((button) => {
-    button.addEventListener("click", () => {
-      const panel = document.querySelector(`#${button.getAttribute("aria-controls")}`);
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", String(!expanded));
-      button.lastElementChild.textContent = expanded ? "+" : "−";
-      panel.classList.toggle("is-open", !expanded);
-      panel.setAttribute("aria-hidden", String(expanded));
-    });
-  });
 };
+
+timelineRoot?.addEventListener("click", (event) => {
+  const button = event.target instanceof Element && event.target.closest(".timeline-toggle");
+  if (!button) return;
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  const expanded = button.getAttribute("aria-expanded") === "true";
+  button.setAttribute("aria-expanded", String(!expanded));
+  button.lastElementChild.textContent = expanded ? "+" : "−";
+  panel.classList.toggle("is-open", !expanded);
+  panel.inert = expanded;
+});
 
 const activateFilter = (button) => {
   timelineFilters.forEach((filter) => {
