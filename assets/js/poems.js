@@ -1,3 +1,4 @@
+const { t, record } = window.SiteLocale;
 const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const poemList = document.querySelector("#poem-list");
 const reader = document.querySelector("#poetry-reader");
@@ -6,7 +7,7 @@ const readerText = document.querySelector("#poetry-reader-text");
 const readerSource = document.querySelector("#poetry-reader-source");
 const readerPosition = document.querySelector("#reader-position");
 const poetryContent = window.SITE_CONTENT;
-const publishedPoems = poetryContent.poems.filter((poem) =>
+const publishedPoems = poetryContent.poems.map(record).filter((poem) =>
   isPublicRecord(poem) && poem.verification === "verified" && poem.publicationPermission === "granted" &&
     typeof poem.text === "string" && poem.text.trim(),
 );
@@ -27,7 +28,7 @@ poemList.innerHTML = publishedPoems
           ${poem.description ? `<p>${escapeHtml(poem.description)}</p>` : ""}
           ${verificationBadge(poem.verification)}
         </div>
-        <button class="record-action poem-open control-button" type="button" aria-haspopup="dialog" data-poem-index="${index}">წაკითხვა →</button>
+        <button class="record-action poem-open control-button" type="button" aria-haspopup="dialog" data-poem-index="${index}">${t("წაკითხვა →")}</button>
       </article>
     `,
   )
@@ -37,11 +38,12 @@ const renderReader = () => {
   const poem = publishedPoems[readerIndex];
   const url = sourceUrl(poem.sourceUrl);
   const source = url
-    ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(poem.source || "წყაროს ნახვა")} ↗</a>`
-    : escapeHtml(poem.source || "დასაზუსტებელია");
+    ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(poem.source || t("წყაროს ნახვა"))} ↗</a>`
+    : escapeHtml(poem.source || t("დასაზუსტებელია"));
   readerTitle.textContent = poem.title;
+  readerText.lang = poem.textLanguage || "ka";
   readerText.textContent = poem.text;
-  readerSource.innerHTML = `${verificationBadge(poem.verification)} <span>${poem.publication ? `${escapeHtml(poem.publication)} · ` : ""}წყარო: ${source}</span>`;
+  readerSource.innerHTML = `${verificationBadge(poem.verification)} <span>${poem.publication ? `${escapeHtml(poem.publication)} · ` : ""}${t("წყარო:")} ${source}</span>`;
   readerPosition.textContent = `${readerIndex + 1} / ${publishedPoems.length}`;
 };
 

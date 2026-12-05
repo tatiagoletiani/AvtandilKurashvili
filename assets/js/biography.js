@@ -1,16 +1,17 @@
+const { t, count, record } = window.SiteLocale;
 const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const timelineRoot = document.querySelector("#biography-timeline");
 const timelineStatus = document.querySelector("#timeline-status");
 const timelineFilters = [...document.querySelectorAll("[data-timeline-filter]")];
 const biographyContent = window.SITE_CONTENT;
-const publicTimeline = biographyContent.biography.filter(isPublicRecord);
+const publicTimeline = biographyContent.biography.filter(isPublicRecord).map(record);
 
 const renderTimeline = (category = "all") => {
   if (!timelineRoot) return;
   const entries = publicTimeline.filter(
     (entry) => category === "all" || entry.category === category,
   );
-  timelineStatus.textContent = `ნაპოვნია ${entries.length} ქრონოლოგიური ჩანაწერი.`;
+  timelineStatus.textContent = count(entries.length, "ნაპოვნია {count} ქრონოლოგიური ჩანაწერი.", "timeline entry", "timeline entries");
 
   timelineRoot.innerHTML = entries
     .map((entry, index) => {
@@ -22,7 +23,7 @@ const renderTimeline = (category = "all") => {
         <article class="editorial-record interactive-timeline-item reveal visible">
           ${entry.year
             ? `<time datetime="${escapeHtml(entry.year)}">${escapeHtml(entry.date || entry.year)}</time>`
-            : `<span class="editorial-index timeline-date-unknown">${escapeHtml(entry.date || "წელი დასაზუსტებელია")}</span>`}
+            : `<span class="editorial-index timeline-date-unknown">${escapeHtml(entry.date || t("წელი დასაზუსტებელია"))}</span>`}
           <div>
             <p class="meta">${escapeHtml(entry.categoryLabel)}</p>
             <h3>${description ? `
@@ -44,9 +45,9 @@ const renderTimeline = (category = "all") => {
             <div class="record-source timeline-record-meta">
               ${verificationBadge(entry.verification)}
               <div class="source-reference">
-                <span id="${sourceId}">წყარო: ${escapeHtml(entry.source || "წყარო დასაზუსტებელია")}</span>
+                <span id="${sourceId}">${t("წყარო:")} ${escapeHtml(entry.source || t("წყარო დასაზუსტებელია"))}</span>
                 ${url
-                  ? `<a class="control-button control-source-compact" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-describedby="${sourceId}">წყაროს ნახვა ↗ <span class="sr-only">— ${escapeHtml(entry.title)}</span></a>`
+                  ? `<a class="control-button control-source-compact" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-describedby="${sourceId}">${t("წყაროს ნახვა ↗")} <span class="sr-only">— ${escapeHtml(entry.title)}</span></a>`
                   : ""}
               </div>
             </div>

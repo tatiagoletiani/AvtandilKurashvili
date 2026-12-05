@@ -24,6 +24,10 @@
   <meta name="twitter:image" content="https://tatiagoletiani.github.io/AvtandilKurashvili/assets/images/social-preview.png">
   <meta name="twitter:image:alt" content="ავთანდილ ყურაშვილი — ლიტერატურული არქივი">
   <link rel="canonical" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html">
+  <link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html">
+  <link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/books.html">
+  <link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html">
+  <meta property="og:locale:alternate" content="en_GB">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -146,14 +150,17 @@
   <link rel="stylesheet" href="../assets/css/styles.css?v=20261204-content-scale">
   <link rel="stylesheet" href="../assets/css/books-editorial.css?v=20261204-motion-final">
   <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261204-mobile-refined">
+  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-editorial">
   <link rel="expect" href="#site-shell-ready" blocking="render">
-  <script defer src="../assets/js/main.js?v=20261204-motion-final"></script>
+  <script defer src="../assets/js/localization.js?v=20261205-final-copy"></script>
+  <script defer src="../assets/js/main.js?v=20261204-bilingual"></script>
 </head>
 <body class="page-shell page-books">
   <a class="skip-link" href="#main">მთავარ შინაარსზე გადასვლა</a>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="../">ავთანდილ ყურაშვილი<small>მწერალი · პოეტი · მთარგმნელი</small></a>
+      <nav class="language-switch" aria-label="ენის არჩევა"><a href="books.html" hreflang="ka" lang="ka" aria-label="KA — ქართული" aria-current="page"><span>KA</span></a><a href="../en/books.html" hreflang="en" lang="en" aria-label="EN — English"><span>EN</span></a></nav>
       <button class="reading-mode-toggle" type="button" aria-label="რეჟიმი — ღამის კითხვა"><svg class="reading-mode-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="reading-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="reading-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg><span class="reading-compact-label">რეჟიმი</span><span class="day-mode-label">ღამის კითხვა</span><span class="night-mode-label">დღის კითხვა</span></button><button class="menu-button control-button" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-button-icon" aria-hidden="true"></span><span class="menu-button-labels"><span class="menu-open-label">მენიუ</span><span class="menu-close-label">დახურვა</span></span></button>
       <nav id="primary-nav" class="nav-links" aria-label="მთავარი ნავიგაცია">
         <a href="../">მთავარი</a><a href="biography.html">ბიოგრაფია</a><a href="books.html" aria-current="page">წიგნები</a><a href="poems.html">ლექსები</a><a href="awards.html">ჯილდოები</a><a href="archive.html">არქივი</a><a href="media.html">მედია</a><a href="press.html">პრესა</a><a href="contact.html">კონტაქტი</a>
@@ -165,7 +172,7 @@
     <header class="page-hero catalogue-masthead">
       <div class="container page-hero-grid">
         <div class="catalogue-title">
-          <p class="eyebrow">გამოცემათა კატალოგი</p>
+          <p class="eyebrow">წიგნების კატალოგი</p>
           <h1>წიგნები და პუბლიკაციები</h1>
         </div>
         <p class="page-intro">მოძებნეთ წიგნი სათაურით ან გაფილტრეთ ჟანრის, ათწლეულისა და გამოცემის ტიპის მიხედვით.</p>
@@ -174,7 +181,7 @@
 
     <section class="page-content catalogue-section">
       <div class="container">
-        <div class="notice">ათწლეულის მიხედვით მხოლოდ ის გამოცემები იძებნება, რომელთა გამოცემის წელიც წყაროშია მითითებული.</div>
+        <div class="notice">ათწლეულის ფილტრი გამოცემის დოკუმენტირებულ წელს ეყრდნობა. დაუდგენელი წლის მქონე წიგნები ცალკეა გამოყოფილი.</div>
         <form id="catalogue-controls" class="filter-fields" role="search">
           <label>
             <span>ძიება სათაურით</span>
@@ -208,7 +215,7 @@
         <div id="catalogue" data-pending-records class="interactive-catalogue"></div>
         <noscript>
           <ul>
-            <li><a href="https://www.nplg.gov.ge/bios/ka/00019410/">1976 — სინათლის ნაპირი</a></li>
+            <li><a href="https://www.nplg.gov.ge/bios/ka/00019410/">სინათლის ნაპირი</a> — გამოცემის წელი დაუდგენელია</li>
             <li><a href="https://www.nplg.gov.ge/bios/ka/00019410/">რკინის ყვავილები</a></li>
             <li><a href="https://www.nplg.gov.ge/bios/ka/00019410/">ცდომილთა დღესასწაული</a></li>
             <li><a href="https://opacqutaisi.gela.org.ge/cgi-bin/koha/opac-detail.pl?biblionumber=12714">2003 — სიკვდილი სინათლეა</a></li>
@@ -249,9 +256,10 @@
       </nav>
     </div>
   </footer>
-  <script defer src="../assets/js/content-security.js?v=20261204-content-scale"></script>
-  <script defer src="../data/content.js?v=20261203-security"></script>
-  <script defer src="../assets/js/book-cover.js?v=20261204-content-scale"></script>
-  <script defer src="../assets/js/catalogue.js?v=20261204-content-scale"></script>
+  <script defer src="../assets/js/content-security.js?v=20261204-bilingual"></script>
+  <script defer src="../data/content.js?v=20261205-final-copy"></script>
+  <script defer src="../assets/js/book-cover.js?v=20261205-editorial"></script>
+  <script defer src="../assets/js/catalogue.js?v=20261205-final-copy"></script>
+  <script defer src="../assets/js/language-navigation.js?v=20261204-bilingual"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+const { language, t, count, record, lower, fieldLabel, titleNote } = window.SiteLocale;
 const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
 const catalogueRoot = document.querySelector("#catalogue");
 const searchInput = document.querySelector("#book-search");
@@ -11,8 +12,10 @@ const coverDialog = document.querySelector("#cover-dialog");
 const coverDialogArt = document.querySelector("#cover-dialog-art");
 const coverDialogTitle = document.querySelector("#cover-dialog-title");
 const catalogueContent = window.SITE_CONTENT;
-const catalogueBooks = catalogueContent.books.filter(isPublicRecord);
+const catalogueBooks = catalogueContent.books.filter(isPublicRecord).map(record);
 const { create: createBookCover, documentedYear } = window.BookCovers;
+const hasBibliographicDetail = (value) => typeof value === "string" && Boolean(value.trim()) &&
+  value !== t("ცნობები დასაზუსტებელია");
 const documentedDecade = (book) => {
   const year = documentedYear(book);
   return year ? String(Math.floor(year / 10) * 10) : "unknown";
@@ -20,15 +23,17 @@ const documentedDecade = (book) => {
 
 const decades = [...new Set(catalogueBooks.map(documentedDecade))].sort();
 decades.forEach((decade) => {
-  decadeSelect.add(new Option(decade === "unknown" ? "წელი დასაზუსტებელია" : `${decade}-იანი წლები`, decade));
+  decadeSelect.add(new Option(decade === "unknown" ? t("წელი დასაზუსტებელია") : language === "en" ? `${decade}s` : `${decade}-იანი წლები`, decade));
 });
 
 const addCatalogueOptions = (select, field) => {
   const existing = new Set([...select.options].map((option) => option.value));
-  const values = new Set(catalogueBooks.map((book) => book[field]).filter(Boolean));
-  values.forEach((value) => {
-    if (!existing.has(value)) select.add(new Option(value, value));
-  });
+  for (const book of catalogueBooks) {
+    const value = book[field];
+    if (!value || existing.has(value)) continue;
+    select.add(new Option(fieldLabel(book, field), value));
+    existing.add(value);
+  }
 };
 
 addCatalogueOptions(genreSelect, "genre");
@@ -36,66 +41,74 @@ addCatalogueOptions(typeSelect, "type");
 
 const openCoverPreview = (book, trigger) => {
   coverDialogArt.replaceChildren(createBookCover(book, { eager: true }));
-  coverDialogTitle.textContent = book.title;
+  coverDialogTitle.textContent = [book.title, titleNote(book)].filter(Boolean).join(" · ");
   if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog, trigger);
   else coverDialog.showModal();
 };
 
 const renderBookYear = (book) => {
+  if (book.publicationYearDisputed) return t("გამოცემის წელი დაუდგენელია");
   const year = documentedYear(book);
-  if (!year) return "გამოცემის წელი დასაზუსტებელია";
-  return book.documentedEdition?.label ? `${book.documentedEdition.label} · ${year}` : `გამოცემის წელი: ${year}`;
+  if (!year) return t("გამოცემის წელი დასაზუსტებელია");
+  return book.documentedEdition?.label ? `${book.documentedEdition.label} · ${year}` : `${t("გამოცემის წელი:")} ${year}`;
 };
 
 const renderCatalogue = () => {
   if (!catalogueRoot) return;
-  const query = searchInput.value.trim().toLocaleLowerCase("ka");
+  const query = lower(searchInput.value.trim());
   const genre = genreSelect.value;
   const decade = decadeSelect.value;
   const type = typeSelect.value;
   const books = catalogueBooks.filter((book) => {
-    const matchesSearch = !query || book.title.toLocaleLowerCase("ka").includes(query);
+    const matchesSearch = !query || [book.title, book.originalTitle].some((title) => lower(title).includes(query));
     const matchesGenre = genre === "all" || book.genre === genre;
     const matchesDecade = decade === "all" || documentedDecade(book) === decade;
     const matchesType = type === "all" || book.type === type;
     return matchesSearch && matchesGenre && matchesDecade && matchesType;
   });
 
-  status.textContent = `ნაპოვნია ${books.length} წიგნი`;
+  status.textContent = count(books.length, "ნაპოვნია {count} წიგნი", "book", "books");
   emptyState.hidden = books.length > 0;
   catalogueRoot.innerHTML = books
     .map((book) => {
       const source = sourceUrl(book.sourceUrl);
       const pdf = pdfUrl(book.pdf) || sourceUrl(book.pdf);
-      return `
-        <article class="editorial-record catalogue-record reveal visible">
-          <div class="catalogue-record-main">
-            ${book.genre || book.type ? `<p class="meta">${[book.genre, book.type].filter(Boolean).map(escapeHtml).join(" · ")}</p>` : ""}
-            <h2>${escapeHtml(book.title)}</h2>
-            <div class="record-source book-record-status">
-              ${verificationBadge(book.verification)}
-              <span>${escapeHtml(renderBookYear(book))}</span>
-            </div>
-            ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ""}
+      const details = `
             <details class="record-details">
-              <summary class="control-button">ბიბლიოგრაფიული ცნობები</summary>
+              <summary class="control-button">${t("ბიბლიოგრაფიული ცნობები")}</summary>
               <dl>
-                <div><dt>გამომცემლობა</dt><dd>${escapeHtml(book.documentedEdition?.publisher || book.publisher || "გამომცემლობა დასაზუსტებელია")}</dd></div>
-                <div><dt>თარგმანები</dt><dd>${escapeHtml(book.translations || "ცნობები დასაზუსტებელია")}</dd></div>
-                <div><dt>აღიარება</dt><dd>${escapeHtml(book.recognition || "ცნობები დასაზუსტებელია")}</dd></div>
-                <div><dt>წყარო</dt><dd>${source
-                  ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.source || "წყაროს ნახვა")} ↗</a>`
-                  : escapeHtml(book.source || "წყარო დასაზუსტებელია")}</dd></div>
+                ${language === "en" && book.originalTitle && book.originalTitle !== book.title
+                  ? `<div><dt>Original Georgian title</dt><dd lang="ka">${escapeHtml(book.originalTitle)}</dd></div>` : ""}
+                <div><dt>${t("გამომცემლობა")}</dt><dd>${escapeHtml(book.documentedEdition?.publisher || book.publisher || t("გამომცემლობა დასაზუსტებელია"))}</dd></div>
+                ${hasBibliographicDetail(book.translations) ? `<div><dt>${t("თარგმანები")}</dt><dd>${escapeHtml(book.translations)}</dd></div>` : ""}
+                ${hasBibliographicDetail(book.recognition) ? `<div><dt>${t("აღიარება")}</dt><dd>${escapeHtml(book.recognition)}</dd></div>` : ""}
+                <div><dt>${t("წყარო")}</dt><dd>${source
+                  ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.source || t("წყაროს ნახვა"))} ↗</a>`
+                  : escapeHtml(book.source || t("წყარო დასაზუსტებელია"))}</dd></div>
               </dl>
               <div class="record-actions">
                 ${
                   pdf
-                    ? `<a class="button" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">PDF-ის ნახვა ↗</a>`
-                    : '<p class="notice">PDF ჯერ არ არის ხელმისაწვდომი.</p>'
+                    ? `<a class="button" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">${t("PDF-ის ნახვა ↗")}</a>`
+                    : `<p class="notice">${t("PDF ჯერ არ არის ხელმისაწვდომი.")}</p>`
                 }
               </div>
             </details>
+      `;
+      return `
+        <article class="editorial-record catalogue-record reveal visible">
+          <div class="catalogue-record-main">
+            ${book.genre || book.type ? `<p class="meta">${["genre", "type"].filter((field) => book[field]).map((field) => escapeHtml(fieldLabel(book, field))).join(" · ")}</p>` : ""}
+            <h2>${escapeHtml(book.title)}</h2>
+            ${titleNote(book) ? `<p class="meta catalogue-title-note">${titleNote(book)}</p>` : ""}
+            <div class="record-source book-record-status">
+              ${verificationBadge(book.verification)}
+              <span class="book-publication-year">${escapeHtml(renderBookYear(book))}</span>
+            </div>
+            ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ""}
+            ${language === "ka" ? details : ""}
           </div>
+          ${language === "en" ? details : ""}
         </article>
       `;
     })

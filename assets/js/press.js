@@ -1,16 +1,17 @@
+const { t, count, record } = window.SiteLocale;
 const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
 const pressRoot = document.querySelector("#press-list");
 const pressStatus = document.querySelector("#press-status");
 const pressFilters = [...document.querySelectorAll("[data-press-filter]")];
 const pressContent = window.SITE_CONTENT;
-const publicPress = pressContent.press.filter(isPublicRecord);
+const publicPress = pressContent.press.filter(isPublicRecord).map(record);
 
 const renderPress = (category = "all") => {
   const entries = publicPress.filter((entry) => category === "all" || entry.category === category);
-  pressStatus.textContent = `ნაპოვნია ${entries.length} ჩანაწერი`;
+  pressStatus.textContent = count(entries.length, "ნაპოვნია {count} ჩანაწერი", "record", "records");
   if (!entries.length) {
     pressRoot.innerHTML =
-      '<div class="empty-state"><h2>ჩანაწერი ვერ მოიძებნა</h2><p>აირჩიეთ სხვა კატეგორია.</p></div>';
+      `<div class="empty-state"><h2>${t("ჩანაწერი ვერ მოიძებნა")}</h2><p>${t("აირჩიეთ სხვა კატეგორია.")}</p></div>`;
     return;
   }
   pressRoot.innerHTML = entries
@@ -18,7 +19,7 @@ const renderPress = (category = "all") => {
       const source = sourceUrl(entry.sourceUrl);
       const citation = sourceUrl(entry.citationUrl);
       const link = source || citation;
-      const linkLabel = source ? "წყაროს ნახვა" : "ბიბლიოგრაფიული ჩანაწერი";
+      const linkLabel = source ? t("წყაროს ნახვა") : t("ბიბლიოგრაფიული ჩანაწერი");
       const isLead = category === "all" && index === 0 && entry.category === "article" && entry.verification === "verified" && Boolean(source);
       return `
         <article class="editorial-record press-record reveal visible${isLead ? " press-record-lead" : ""}">
@@ -26,14 +27,14 @@ const renderPress = (category = "all") => {
           <div class="press-record-body">
             <div class="meta press-record-meta">
               <span>${escapeHtml(entry.categoryLabel)}</span>
-              ${entry.dateKind !== "listing" ? `<span>${escapeHtml(entry.date || "თარიღი დასაზუსტებელია")}</span>` : ""}
+              ${entry.dateKind !== "listing" ? `<span>${escapeHtml(entry.date || t("თარიღი დასაზუსტებელია"))}</span>` : ""}
               ${entry.publication ? `<span class="press-publication">${escapeHtml(entry.publication)}</span>` : ""}
             </div>
             <h2>${escapeHtml(entry.title)}</h2>
             ${entry.description ? `<p class="press-description">${escapeHtml(entry.description)}</p>` : ""}
             <div class="record-source">
               ${verificationBadge(entry.verification)}
-              <span>წყარო: ${escapeHtml(entry.source || "დასაზუსტებელია")}</span>
+              <span>${t("წყარო:")} ${escapeHtml(entry.source || t("დასაზუსტებელია"))}</span>
             </div>
             ${entry.rightsNote ? `<p class="notice">${escapeHtml(entry.rightsNote)}</p>` : ""}
           </div>

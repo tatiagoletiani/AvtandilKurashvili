@@ -1,9 +1,10 @@
+const { t, count, record } = window.SiteLocale;
 const { isPublicRecord, escapeHtml, imageSrcset, imageUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
 const mediaRoot = document.querySelector("#media-gallery");
 const mediaStatus = document.querySelector("#media-status");
 const mediaFilters = [...document.querySelectorAll("[data-media-filter]")];
 const mediaContent = window.SITE_CONTENT;
-const publicMedia = mediaContent.media.filter(isPublicRecord);
+const publicMedia = mediaContent.media.filter(isPublicRecord).map(record);
 const lightbox = document.querySelector("#media-lightbox");
 const lightboxImage = document.createElement("img");
 lightboxImage.id = "media-lightbox-image";
@@ -16,7 +17,7 @@ const previousMedia = document.querySelector("#media-previous");
 const nextMedia = document.querySelector("#media-next");
 const unavailablePhotos = new Set();
 const useFullImage = new Set();
-const unavailableNotice = '<p class="notice">ფოტო ჯერ ხელმისაწვდომი არ არის.</p>';
+const unavailableNotice = `<p class="notice">${t("ფოტო ჯერ ხელმისაწვდომი არ არის.")}</p>`;
 const hasLocalPhoto = (item) => {
   const image = imageUrl(item.image);
   return item.type === "image" && ["granted", "needs-review"].includes(item.rights) &&
@@ -30,17 +31,17 @@ let galleryNeedsRefresh = false;
 const renderMediaSource = (item) => `
     <div class="record-source">
       ${verificationBadge(item.verification)}
-      <span><strong>წყარო:</strong> ${escapeHtml(item.source || "დასაზუსტებელია")}</span>
+      <span><strong>${t("წყარო:")}</strong> ${escapeHtml(item.source || t("დასაზუსტებელია"))}</span>
     </div>
     ${hasLocalPhoto(item) && item.rights === "needs-review"
-      ? '<p class="notice">ფოტოს გამოქვეყნების ნებართვა დასადასტურებელია.</p>'
+      ? `<p class="notice">${t("ფოტოს გამოქვეყნების ნებართვა დასადასტურებელია.")}</p>`
       : ""}
   `;
 
 const renderMediaAction = (item) => {
   const url = sourceUrl(item.sourceUrl);
   return url
-    ? `<a class="media-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><span>წყაროს ნახვა</span> <span aria-hidden="true">↗</span> <span class="sr-only">— ${escapeHtml(item.title)}</span></a>`
+    ? `<a class="media-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><span>${t("წყაროს ნახვა")}</span> <span aria-hidden="true">↗</span> <span class="sr-only">— ${escapeHtml(item.title)}</span></a>`
     : "";
 };
 
@@ -116,10 +117,10 @@ const renderMedia = (category = "all") => {
   currentCategory = category;
   const items = publicMedia.filter((item) => category === "all" || item.category === category);
   visiblePhotos = items.filter(hasLocalPhoto);
-  mediaStatus.textContent = `ნაპოვნია ${items.length} ჩანაწერი`;
+  mediaStatus.textContent = count(items.length, "ნაპოვნია {count} ჩანაწერი", "record", "records");
   if (!items.length) {
     mediaRoot.innerHTML =
-      '<div class="empty-state"><h2>ჩანაწერი ვერ მოიძებნა</h2><p>აირჩიეთ სხვა კატეგორია.</p></div>';
+      `<div class="empty-state"><h2>${t("ჩანაწერი ვერ მოიძებნა")}</h2><p>${t("აირჩიეთ სხვა კატეგორია.")}</p></div>`;
     return;
   }
   let externalIndex = 0;
@@ -127,12 +128,12 @@ const renderMedia = (category = "all") => {
   mediaRoot.innerHTML = items
     .map((item) => hasLocalPhoto(item) ? `
         <figure class="editorial-record media-card media-card-${escapeHtml(item.category)}">
-          <button class="media-open control-preview" type="button" aria-haspopup="dialog" data-media-index="${photoIndex++}" aria-label="${escapeHtml(item.title)} — ფოტოს გადიდება">
+          <button class="media-open control-preview" type="button" aria-haspopup="dialog" data-media-index="${photoIndex++}" aria-label="${escapeHtml(item.title)} — ${t("ფოტოს გადიდება")}">
             ${renderThumbnail(item)}
             <span class="media-zoom-mark" aria-hidden="true">+</span>
           </button>
           <figcaption class="catalogue-record-main">
-            <p class="meta">გალერეის ფოტო · ${item.categoryLabel ? `${escapeHtml(item.categoryLabel)} · ` : ""}<span class="media-date">${escapeHtml(item.date || "თარიღი დასაზუსტებელია")}</span></p>
+            <p class="meta">${t("გალერეის ფოტო")} · ${item.categoryLabel ? `${escapeHtml(item.categoryLabel)} · ` : ""}<span class="media-date">${escapeHtml(item.date || t("თარიღი დასაზუსტებელია"))}</span></p>
             <h2>${escapeHtml(item.title)}</h2>
             ${item.description ? `<p class="record-description">${escapeHtml(item.description)}</p>` : ""}
             ${renderMediaSource(item)}
@@ -142,7 +143,7 @@ const renderMedia = (category = "all") => {
         <article class="editorial-record media-record">
           <p class="editorial-index" aria-hidden="true">${String(++externalIndex).padStart(2, "0")}</p>
           <div>
-            <p class="meta">${item.rights === "external-copyright" ? "გარე ფოტოარქივი" : "ფოტომატიანე"} · ${item.categoryLabel ? `${escapeHtml(item.categoryLabel)} · ` : ""}<span class="media-date">${escapeHtml(item.date || "თარიღი დასაზუსტებელია")}</span></p>
+            <p class="meta">${item.rights === "external-copyright" ? t("გარე ფოტოარქივი") : t("ფოტომატიანე")} · ${item.categoryLabel ? `${escapeHtml(item.categoryLabel)} · ` : ""}<span class="media-date">${escapeHtml(item.date || t("თარიღი დასაზუსტებელია"))}</span></p>
             <h2>${escapeHtml(item.title)}</h2>
             ${item.description ? `<p class="record-description">${escapeHtml(item.description)}</p>` : ""}
             ${renderMediaSource(item)}

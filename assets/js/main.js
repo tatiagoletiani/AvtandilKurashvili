@@ -4,6 +4,7 @@
   if (window.__siteInteractionsInitialized) return;
   window.__siteInteractionsInitialized = true;
 
+  const { t } = window.SiteLocale;
   const root = document.documentElement;
   const body = document.body;
   const menuButton = document.querySelector(".menu-button");
@@ -25,7 +26,7 @@
   const backToTop = document.createElement("button");
   backToTop.className = "button back-to-top";
   backToTop.type = "button";
-  backToTop.setAttribute("aria-label", "ზემოთ დაბრუნება");
+  backToTop.setAttribute("aria-label", t("ზემოთ დაბრუნება"));
   backToTop.textContent = "↑";
   body.append(backToTop);
 
@@ -65,8 +66,9 @@
       setMenuState(!navLinks.classList.contains("open"));
     });
 
-    navLinks.addEventListener("click", (event) => {
-      const link = event.target instanceof Element && event.target.closest("a[href]");
+    siteHeader.addEventListener("click", (event) => {
+      const link = event.target instanceof Element &&
+        event.target.closest(".nav-links a[href], .language-switch a[href]");
       if (!link || !mobileMenuQuery.matches || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute("download") ||
           (link.target && link.target.toLowerCase() !== "_self") || link.origin !== location.origin) return;
@@ -97,6 +99,7 @@
       if (event.key !== "Tab") return;
       const focusable = [
         siteHeader?.querySelector(".brand"),
+        ...siteHeader.querySelectorAll(".language-switch a"),
         readingModeButton,
         menuButton,
         ...navLinks.querySelectorAll("a[href]"),
@@ -361,7 +364,7 @@
 
   const applyReadingMode = (dark) => {
     root.dataset.readingMode = dark ? "dark" : "light";
-    readingModeButton.setAttribute("aria-label", dark ? "რეჟიმი — დღის კითხვა" : "რეჟიმი — ღამის კითხვა");
+    readingModeButton.setAttribute("aria-label", t(dark ? "რეჟიმი — დღის კითხვა" : "რეჟიმი — ღამის კითხვა"));
   };
 
   applyReadingMode(root.dataset.readingMode === "dark");

@@ -1,11 +1,13 @@
 (() => {
   "use strict";
 
-  const author = "ავთანდილ ყურაშვილი";
-  const placeholderLabel = "პირობითი გარეკანი";
+  const { t } = window.SiteLocale;
+  const author = t("ავთანდილ ყურაშვილი");
+  const placeholderLabel = t("პირობითი გარეკანი");
   const styles = new Set(["forest", "burgundy", "cream"]);
 
   const documentedYear = (book) => {
+    if (book.publicationYearDisputed) return null;
     const year = book.documentedEdition?.year ?? (book.verification === "verified" ? book.year : null);
     return Number.isInteger(year) && year > 0 && year <= 9999 ? year : null;
   };
@@ -43,7 +45,7 @@
       cover.append(makeElement("figcaption", "book-cover-caption", placeholderLabel));
       if (onPreview) {
         frame.removeAttribute("aria-label");
-        frame.append(makeElement("span", "sr-only", " — პირობითი ყდის გადიდება"));
+        frame.append(makeElement("span", "sr-only", ` — ${t("პირობითი ყდის გადიდება")}`));
       }
     };
 
@@ -54,12 +56,12 @@
     }
 
     const image = makeElement("img", "book-cover-image");
-    image.alt = `${book.title} — წიგნის ყდა`;
+    image.alt = `${book.title} — ${t("წიგნის ყდა")}`;
     image.loading = eager ? "eager" : "lazy";
     image.decoding = "async";
     image.addEventListener("error", showPlaceholder, { once: true });
     frame.append(image);
-    if (onPreview) frame.setAttribute("aria-label", `${book.title} — ყდის გადიდება`);
+    if (onPreview) frame.setAttribute("aria-label", `${book.title} — ${t("ყდის გადიდება")}`);
     image.src = source;
     return cover;
   };

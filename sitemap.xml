@@ -1,12 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/biography.html</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/poems.html</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/awards.html</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/archive.html</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/media.html</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/press.html</loc></url>
-  <url><loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/contact.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/biography.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/biography.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/biography.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/biography.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/books.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/books.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/books.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/books.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/poems.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/poems.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/poems.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/poems.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/poems.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/poems.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/poems.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/poems.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/awards.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/awards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/awards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/awards.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/awards.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/awards.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/awards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/awards.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/archive.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/archive.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/archive.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/archive.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/media.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/media.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/media.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/media.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/media.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/media.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/media.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/media.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/press.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/press.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/press.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/press.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/press.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/press.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/press.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/press.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/pages/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/contact.html"/>
+  </url>
+  <url>
+    <loc>https://tatiagoletiani.github.io/AvtandilKurashvili/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tatiagoletiani.github.io/AvtandilKurashvili/pages/contact.html"/>
+  </url>
 </urlset>

@@ -48,12 +48,19 @@
   margin: 0;
 }
 
+.page-biography .biography-portrait picture {
+  display: block;
+  overflow: hidden;
+}
+
 .page-biography .biography-portrait img {
   width: 100%;
   height: auto;
   aspect-ratio: 1440 / 1438;
   object-fit: contain;
   background: var(--surface-panel);
+  transform: scale(1.31);
+  transform-origin: center bottom;
 }
 
 .page-biography .biography-caption {

@@ -83,7 +83,8 @@
 .page-home .hero-image-wrap img {
   display: block;
   filter: none;
-  transform: none;
+  transform: scale(1.25);
+  transform-origin: center bottom;
   transition: none;
 }
 
@@ -260,7 +261,8 @@
   }
 
   .page-home .hero-image-wrap img {
-    object-position: center 74%;
+    object-position: center 79%;
+    transform: none;
   }
 
   .page-home .curated-works {
@@ -275,6 +277,11 @@
 }
 
 @media (max-width: 820px) {
+  .page-home .hero-image-wrap img {
+    --mobile-portrait-position: center bottom;
+    transform: none;
+  }
+
   .page-home .works-heading h2 {
     grid-column: 1 / -1;
   }

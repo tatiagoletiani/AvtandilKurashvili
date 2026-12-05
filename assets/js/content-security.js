@@ -42,7 +42,7 @@
 
   const verificationBadge = (value) => {
     const status = ["verified", "needs-review", "placeholder"].includes(value) ? value : "placeholder";
-    return `<span class="verification-badge verification-${status}">${escapeHtml(window.SITE_CONTENT.verificationLabels[status])}</span>`;
+    return `<span class="verification-badge verification-${status}">${escapeHtml(window.SiteLocale.t(window.SITE_CONTENT.verificationLabels[status]))}</span>`;
   };
 
   const isPublicRecord = (record) => typeof record?.title === "string" && Boolean(record.title.trim()) &&

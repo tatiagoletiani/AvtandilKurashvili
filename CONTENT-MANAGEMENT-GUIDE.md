@@ -145,3 +145,31 @@ Use `article` for newspaper articles, `interview` for interviews, `review` for g
 - Review manually maintained material when its facts change. This includes homepage featured descriptions, the Biography introduction, page summaries and the curated no-script lists. Avoid creating a second full catalogue in HTML.
 - The Contact page is a draft editor. It has no submission service or private contact-data store.
 - Check keyboard focus, a real search term, a filter, the empty results state and any new source or document link. Try both reading modes and a narrow viewport. A valid local preview is the intended outcome of these steps. Deployment and permission for public use are separate decisions.
+
+## Maintain the Georgian and English editions
+
+The existing Georgian home is `index.html`, with internal pages in `pages/`. The English home is `en/index.html`, with the other English pages directly inside `en/`. For a change to an introduction, heading, editorial note, navigation label or other static text, update the corresponding HTML in both editions. Keep the two pages’ structure, functional IDs, language-switcher destinations and link attributes in sync. The `lang`, canonical URL, title, description and sharing metadata refer to the current edition. Each page links to its Georgian and English counterparts through `hreflang`. Update `sitemap.xml` as well if a page moves.
+
+### Add a bilingual record
+
+Use one record in `data/content.js`. Write the Georgian copy in the existing fields. Add an `en` object for the English copy. Keep URLs, verified facts, dates, status and rights fields on the shared record. The English renderer reads the same record; there is no second catalogue to maintain.
+
+For example, the existing `rkinis-qvavilebi` record could carry an inline translation like this. Add only the `en` field to the existing record if you want to move this translation beside its source:
+
+```js
+en: {
+  title: "Iron Flowers",
+  description: "The collection is listed in the Georgian Biographical Dictionary. Publication details still need to be verified.",
+  genre: "Poetry",
+  type: "Collection",
+},
+```
+
+- Inline `en` fields take precedence over `data/content.en.js`. That file pairs existing Georgian phrases with English equivalents, including common interface and source labels. If you change a Georgian phrase in the shared data, update its matching key there or supply an inline `en` value.
+- You can localise `title`, `description`, `date`, `categoryLabel`, `source`, `publication`, `publisher`, `translations`, `recognition`, `institution`, `achievement`, `rightsNote`, `sourceNote`, `alt` and `size`. Shared filter values are stable. Books can have English `genre` and `type` labels and Archive records an English `category` label. Use consistent labels when several records share a filter value. Nested citation and edition labels can use `citationLabel`, `citationNote`, `editionLabel` and `editionPublisher`.
+- For missing English editorial copy in primary record fields, the renderer retains the Georgian and signals the missing translation. Add reviewed copy before public release. The common day–month–year pattern is formatted in English automatically.
+- The Books catalogue distinguishes translated titles from original Georgian titles. Keep authentic covers as uploaded. Concept covers use the edition’s display title and typography. Set `publicationYearDisputed: true` to show an unconfirmed year in the catalogue, group the record with undated editions, and leave the year off its concept cover. Keep the underlying source and edition metadata available for review. Home featured-book headings and summaries are still curated in each homepage HTML file.
+- Keep a poem’s authentic wording and line breaks in `text`. The English interface may link to or show the original Georgian when its existing publication gate allows it. `textLanguage` defaults to Georgian. An English title and description are separate from the poem itself. Record verification, source and permission before publishing any text.
+- The printed author name, rights, source links and original documents do not change when readers change language. Review English spellings of people, titles and institutions against the original sources.
+
+For a new dynamic interface label, keep the Georgian wording in the shared JavaScript’s `SiteLocale.t()` call and add its English equivalent in `data/content.en.js`. For the social-sharing cards, edit `assets/images/social-preview.png` for Georgian and `assets/images/social-preview-en.png` for English. The English card is text-only. Preview both editions from the local site and test the corresponding-page switch before staging. Update release file allowlists to include `en/`, the English translation file, bilingual stylesheet, helper scripts and English social card. Keep working records and review screenshots outside the public package.
