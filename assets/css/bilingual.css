@@ -1,39 +1,8 @@
-.language-switch {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  font: 600 0.75rem/1 var(--sans);
-}
-
-.language-switch > a {
-  display: grid;
-  min-block-size: 44px;
-  min-inline-size: 30px;
-  place-items: center;
-  color: var(--muted-on-cream);
-  text-decoration: none;
-  transition: color var(--control-motion);
-}
-
-.language-switch a:is(:hover, [aria-current]) {
-  color: var(--editorial-accent);
-}
-
-.language-switch a[aria-current] span {
-  text-decoration: underline;
-  text-underline-offset: 0.32em;
-}
-
-.nav:has(.language-switch) > .reading-mode-toggle {
-  margin-inline-start: 0;
-}
-
 html[lang="en"] {
   --type-display: clamp(2.4rem, 5.2vw, 5rem);
-  --type-masthead: clamp(2rem, 4vw, 3.75rem);
 }
 
-html[lang="en"] :is(.hero h1, .page-intro h1, .book-cover-title) {
+html[lang="en"] :is(.hero h1, .book-cover-title) {
   text-wrap: balance;
 }
 
@@ -48,38 +17,6 @@ html[lang="en"] .book-cover-title {
   font-size: var(--type-meta);
 }
 
-
-@media (min-width: 1025px) and (max-width: 1240px) {
-  .nav:has(.language-switch) {
-    gap: 8px;
-  }
-
-  .nav:has(.language-switch) .nav-links {
-    gap: 6px;
-    margin-inline-start: 0;
-  }
-}
-
-@media (max-width: 1024px) {
-  .nav:has(.language-switch) {
-    grid-template-columns: minmax(0, 1fr) max-content repeat(2, var(--control-height));
-    column-gap: 4px;
-  }
-
-  .language-switch a {
-    min-inline-size: 38px;
-  }
-}
-
-@media (max-width: 360px) {
-  .nav:has(.language-switch) .brand {
-    font-size: 0.825rem;
-  }
-
-  .nav:has(.language-switch) .brand small {
-    font-size: 0.65rem;
-  }
-}
 
 /* English concept covers share a title baseline beneath the geometric rule. */
 html[lang="en"] .book-cover-title {
@@ -122,33 +59,6 @@ html[lang="en"] .page-books .book-record-status .verification-badge {
 
 html[lang="en"] .page-books .book-record-status .verification-verified {
   background: transparent;
-}
-
-html[lang="en"] .page-books .catalogue-record > .record-details {
-  align-self: start;
-  margin: 0;
-}
-
-html[lang="en"] .page-books .catalogue-record > .record-details summary {
-  font-size: var(--type-meta);
-}
-
-html[lang="en"] .page-home .featured-cover .book-cover {
-  width: min(100%, clamp(112px, 20vw, 256px));
-}
-
-@media (min-width: 720px) {
-  html[lang="en"] .page-home .curated-works {
-    max-inline-size: 1120px;
-    column-gap: clamp(20px, 3.5vw, 54px);
-  }
-}
-
-@media (min-width: 920px) {
-  html[lang="en"] .page-books .catalogue-record {
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-  }
 }
 
 @media (min-width: 1025px) {

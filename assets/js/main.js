@@ -7,10 +7,10 @@
   const { t } = window.SiteLocale;
   const root = document.documentElement;
   const body = document.body;
-  const menuButton = document.querySelector(".menu-button");
-  const navLinks = document.querySelector(".nav-links");
   const siteHeader = document.querySelector(".site-header");
-  const readingModeButton = document.querySelector(".reading-mode-toggle");
+  const navLinks = siteHeader.querySelector("#primary-nav");
+  const menuButton = siteHeader.querySelector(".menu-button");
+  const readingModeButton = siteHeader.querySelector(".reading-mode-toggle");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileMenuQuery = window.matchMedia("(max-width: 1024px)");
   let scrollFrame = 0;
@@ -23,12 +23,7 @@
   progress.setAttribute("aria-hidden", "true");
   body.prepend(progress);
 
-  const backToTop = document.createElement("button");
-  backToTop.className = "button back-to-top";
-  backToTop.type = "button";
-  backToTop.setAttribute("aria-label", t("ზემოთ დაბრუნება"));
-  backToTop.textContent = "↑";
-  body.append(backToTop);
+  const backToTop = document.querySelector(".back-to-top");
 
   const setMenuState = (open, options = {}) => {
     if (!menuButton || !navLinks) return;
@@ -42,7 +37,7 @@
     navLinks.setAttribute("aria-hidden", String(!open && mobileMenuQuery.matches));
     menuButton.setAttribute("aria-expanded", String(open));
     body.classList.toggle("menu-open", open);
-    document.querySelectorAll("main, .site-footer, .skip-link, .back-to-top").forEach((element) => {
+    document.querySelectorAll("main, .site-footer, .skip-link").forEach((element) => {
       element.inert = open;
     });
 
@@ -57,7 +52,6 @@
   };
 
   if (menuButton && navLinks) {
-    menuButton.type = "button";
     navLinks.setAttribute("aria-hidden", String(mobileMenuQuery.matches));
     navLinks.inert = mobileMenuQuery.matches;
 
@@ -68,7 +62,7 @@
 
     siteHeader.addEventListener("click", (event) => {
       const link = event.target instanceof Element &&
-        event.target.closest(".nav-links a[href], .language-switch a[href]");
+        event.target.closest(".nav-links a[href], .language-switch a[href], .brand[href]");
       if (!link || !mobileMenuQuery.matches || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.hasAttribute("download") ||
           (link.target && link.target.toLowerCase() !== "_self") || link.origin !== location.origin) return;
@@ -97,13 +91,9 @@
         return;
       }
       if (event.key !== "Tab") return;
-      const focusable = [
-        siteHeader?.querySelector(".brand"),
-        ...siteHeader.querySelectorAll(".language-switch a"),
-        readingModeButton,
-        menuButton,
-        ...navLinks.querySelectorAll("a[href]"),
-      ].filter((element) => element && !element.hasAttribute("disabled"));
+      const focusable = [...siteHeader.querySelectorAll("a[href], button:not([disabled])")].filter(
+        (element) => element.getClientRects().length && !element.closest("[inert]"),
+      );
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) {
@@ -151,13 +141,52 @@
     }
   });
 
-  const pageName = (pathname) => pathname.split("/").pop() || "index.html";
-  const currentPage = pageName(window.location.pathname);
+  const dropdowns = [...navLinks.querySelectorAll(".nav-disclosure")].map((button) => ({
+    button,
+    group: button.closest(".nav-group"),
+    panel: document.getElementById(button.getAttribute("aria-controls")),
+  }));
+  let openDropdown = null;
+  const setDropdown = (next) => {
+    openDropdown = next;
+    for (const dropdown of dropdowns) {
+      dropdown.button.setAttribute("aria-expanded", String(dropdown === next));
+      dropdown.panel.inert = !mobileMenuQuery.matches && dropdown !== next;
+    }
+  };
+  setDropdown(null);
 
-  navLinks?.querySelectorAll("a").forEach((link) => {
-    const linkPage = pageName(new URL(link.href).pathname);
-    if (linkPage === currentPage) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+  for (const dropdown of dropdowns) {
+    dropdown.button.addEventListener("click", () => {
+      setDropdown(openDropdown === dropdown ? null : dropdown);
+    });
+    dropdown.button.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      setDropdown(dropdown);
+      const { key } = event;
+      requestAnimationFrame(() => {
+        if (openDropdown !== dropdown) return;
+        const links = dropdown.panel.querySelectorAll("a");
+        links[key === "ArrowDown" ? 0 : links.length - 1].focus();
+      });
+    });
+  }
+  const dismissOutsideDropdown = (event) => {
+    if (openDropdown && !openDropdown.group.contains(event.target)) setDropdown(null);
+  };
+  document.addEventListener("click", dismissOutsideDropdown);
+  document.addEventListener("focusin", dismissOutsideDropdown);
+  document.addEventListener("keydown", (event) => {
+    if (!openDropdown || event.key !== "Escape") return;
+    event.preventDefault();
+    const { button } = openDropdown;
+    setDropdown(null);
+    button.focus({ preventScroll: true });
+  });
+  mobileMenuQuery.addEventListener("change", () => setDropdown(null));
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) setDropdown(null);
   });
 
   const syncScrollState = () => {
@@ -165,10 +194,6 @@
     const scrollY = window.scrollY;
     const scrollable = scrollY > 0 ? root.scrollHeight - window.innerHeight : 0;
     const ratio = scrollable > 0 ? Math.min(scrollY / scrollable, 1) : 0;
-    const showBackToTop = scrollY > 560;
-    backToTop.classList.toggle("is-visible", showBackToTop);
-    const tabIndex = showBackToTop ? 0 : -1;
-    if (backToTop.tabIndex !== tabIndex) backToTop.tabIndex = tabIndex;
     if (ratio !== scrollRatio) {
       progress.style.transform = `scaleX(${ratio})`;
       scrollRatio = ratio;
@@ -182,13 +207,14 @@
   syncScrollState();
   window.addEventListener("scroll", requestScrollSync, { passive: true });
   window.addEventListener("resize", requestScrollSync, { passive: true });
-  backToTop.addEventListener("click", () => {
+  backToTop?.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     document.querySelector("main")?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
   });
 
   document.addEventListener("focusin", ({ target }) => {
-    backToTop.style.removeProperty("--back-to-top-clearance");
     if (!(target instanceof HTMLElement) || !target.matches(":focus-visible:not(main)") ||
         !target.closest("main, .site-footer")) return;
     requestAnimationFrame(() => {
@@ -197,17 +223,6 @@
       const headerBottom = siteHeader?.getBoundingClientRect().bottom ?? 0;
       if (bounds.top < headerBottom + 8) {
         window.scrollBy({ top: bounds.top - headerBottom - 8, behavior: "instant" });
-      } else if (backToTop.classList.contains("is-visible")) {
-        const floating = backToTop.getBoundingClientRect();
-        if (bounds.bottom > floating.top - 8 && bounds.top < floating.bottom &&
-            bounds.right > floating.left - 8 && bounds.left < floating.right) {
-          const clearance = bounds.bottom - floating.top + 8;
-          if (root.scrollHeight - window.innerHeight - window.scrollY >= clearance) {
-            window.scrollBy({ top: clearance, behavior: "instant" });
-          } else {
-            backToTop.style.setProperty("--back-to-top-clearance", `${floating.bottom - bounds.top + 8}px`);
-          }
-        }
       }
     });
   });
@@ -364,7 +379,9 @@
 
   const applyReadingMode = (dark) => {
     root.dataset.readingMode = dark ? "dark" : "light";
-    readingModeButton.setAttribute("aria-label", t(dark ? "რეჟიმი — დღის კითხვა" : "რეჟიმი — ღამის კითხვა"));
+    const label = t(dark ? "რეჟიმი — დღის კითხვა" : "რეჟიმი — ღამის კითხვა");
+    readingModeButton.setAttribute("aria-label", label);
+    readingModeButton.title = label;
   };
 
   applyReadingMode(root.dataset.readingMode === "dark");

@@ -7,45 +7,39 @@
 }
 
 .nav {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) repeat(2, var(--control-height));
-  column-gap: var(--space-sm);
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: var(--space-sm);
   padding-block: 4px;
 }
 
 .nav .brand {
-  justify-self: start;
   min-inline-size: 0;
-  font-size: clamp(0.875rem, 0.81rem + 0.31vw, 1rem);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.825rem, 0.79rem + 0.18vw, 1rem);
 }
 
 .nav .brand small {
-  font-size: clamp(0.6875rem, 0.65rem + 0.13vw, 0.75rem);
+  font-size: clamp(0.65rem, 0.61rem + 0.2vw, 0.75rem);
 }
 
-.nav :is(.reading-mode-toggle, .menu-button) {
-  inline-size: var(--control-height);
-  min-block-size: var(--control-height);
-  margin: 0;
-  padding: 0;
+.header-tools {
+  gap: 0;
 }
 
-.nav .reading-mode-toggle span {
-  display: none;
+.header-tools::before {
+  margin-inline: 3px;
 }
 
-.nav .reading-mode-icon {
-  width: 18px;
-  height: 18px;
+.language-switch > a {
+  min-inline-size: 32px;
 }
 
-.nav .menu-button {
-  --button-face: transparent;
-  --button-edge: transparent;
+.menu-button {
+  display: inline-flex;
+  order: 3;
 }
 
-.menu-button .menu-button-labels {
+.menu-button-labels {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -54,44 +48,147 @@
   white-space: nowrap;
 }
 
-.menu-button .menu-button-icon {
-  flex-basis: 18px;
+.menu-button[aria-expanded="false"] .menu-close-label,
+.menu-button[aria-expanded="true"] .menu-open-label {
+  visibility: hidden;
 }
 
-.menu-button[aria-expanded="false"] .menu-button-icon::before {
+.menu-button-icon {
+  position: relative;
+  inline-size: 18px;
+  block-size: 12px;
+}
+
+.menu-button-icon::before,
+.menu-button-icon::after {
+  position: absolute;
+  inset: 5px 0 auto;
+  block-size: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.menu-button-icon::before {
   transform: translateY(-3px);
 }
 
-.menu-button[aria-expanded="false"] .menu-button-icon::after {
+.menu-button-icon::after {
   transform: translateY(3px);
 }
 
+.menu-button[aria-expanded="true"] .menu-button-icon::before {
+  transform: rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] .menu-button-icon::after {
+  transform: rotate(-45deg);
+}
+
 .nav-links {
-  column-gap: var(--space-xl);
-  row-gap: 0;
-  padding-block-start: var(--space-md);
+  position: fixed;
+  inset: var(--header-block-size) 0 0;
+  z-index: 120;
+  display: grid;
+  align-content: start;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: var(--space-sm) var(--page-padding) max(20px, env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
   scroll-padding-block: var(--space-sm);
+  background: var(--surface-content);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 6px;
+  pointer-events: none;
+  transition: opacity var(--duration-menu) var(--ease-premium),
+    translate var(--duration-menu) var(--ease-premium),
+    visibility 0s linear var(--duration-menu);
 }
 
-.nav-links a {
-  min-block-size: 48px;
-  padding-block: 8px;
-  padding-inline: var(--space-md);
-  border-radius: 0;
-  font-size: var(--type-subsection);
-  font-weight: 500;
-  white-space: normal;
-  overflow-wrap: break-word;
+.nav-links.open {
+  visibility: visible;
+  transition-property: opacity, translate;
+  transition-delay: 0s;
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
 }
 
-html[data-reading-mode] .nav-links:not(:has(.menu-destination)) a[aria-current="page"],
-html[data-reading-mode] .nav-links a.menu-destination {
-  background: transparent;
+:is(.nav-links, .menu-button).close-immediately {
+  transition: none;
+}
+
+.nav-links a,
+.nav-links .nav-mobile-only {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--control-height);
+  padding: 6px 0;
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.nav-links a:focus-visible {
+  outline-offset: -2px;
+}
+
+.nav-links > a {
+  font-family: var(--serif);
   font-weight: 600;
 }
 
-.nav-links a::after {
-  width: 1px;
+.nav-links .nav-disclosure,
+.nav-links .nav-direct::after {
+  display: none;
+}
+
+.nav-mobile-heading {
+  display: block;
+  padding-block-start: var(--space-md);
+  color: var(--muted);
+  font-size: var(--type-meta);
+  line-height: var(--leading-caption);
+  font-weight: 600;
+}
+
+.nav-group[data-current] > .nav-mobile-heading,
+.nav-links a[aria-current="page"],
+.nav-links a.menu-destination {
+  color: var(--editorial-accent);
+}
+
+.nav-links a[aria-current="page"],
+.nav-links a.menu-destination {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.nav-panel a {
+  padding-inline-start: var(--space-sm);
+}
+
+html:not(.js-enabled) .nav-links {
+  position: static;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-inline: 0;
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+
+html:not(.js-enabled) .menu-button {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .nav-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-xl);
+  }
 }
 
 main .control-field {
@@ -103,25 +200,6 @@ main .control-field:focus {
   border-color: var(--control-accent);
 }
 
-.back-to-top {
-  --button-edge: var(--mobile-field-edge);
-  inset-inline-end: max(var(--space-sm), env(safe-area-inset-right));
-  inset-block-end: calc(max(var(--space-sm), env(safe-area-inset-bottom)) + var(--back-to-top-clearance, 0px));
-  inline-size: var(--control-height);
-  block-size: var(--control-height);
-}
-
-.site-footer {
-  padding-block-end: calc(var(--control-height) + var(--space-md) + env(safe-area-inset-bottom));
-}
-
-@media (max-height: 540px) {
-  .nav-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-md);
-  }
-}
-
 @media (max-width: 820px) {
   :root {
     --layout-gap: clamp(12px, 3.5vw, 24px);
@@ -130,7 +208,7 @@ main .control-field:focus {
   }
 
   .page-hero {
-    padding-block: clamp(32px, 5vw, 42px) var(--space-xl);
+    padding-block: clamp(24px, 4vw, 36px) var(--space-lg);
   }
 
   .page-home .hero {

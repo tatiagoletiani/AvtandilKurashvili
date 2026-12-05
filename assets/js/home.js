@@ -1,4 +1,4 @@
-const { record } = window.SiteLocale;
+const { record, t } = window.SiteLocale;
 const { isPublicRecord, escapeHtml, verificationBadge } = window.ContentSecurity;
 const homeContent = window.SITE_CONTENT;
 
@@ -13,6 +13,14 @@ if (homeTimeline) {
   const selectedMoments = homeContent.biography.filter((entry) =>
     entry.year && isPublicRecord(entry),
   ).slice(0, 5).map(record);
+  const firstStatus = selectedMoments[0]?.verification;
+  const sharedStatus = firstStatus && selectedMoments.every((entry) => entry.verification === firstStatus);
+  const verificationNote = document.querySelector("#timeline-preview-verification");
+  if (sharedStatus) {
+    verificationNote.textContent = `${verificationNote.dataset.label} — ${t(homeContent.verificationLabels[firstStatus])}`;
+    verificationNote.hidden = false;
+  }
+
   homeTimeline.innerHTML = selectedMoments
     .map(
       (entry) => `
@@ -21,7 +29,7 @@ if (homeTimeline) {
           <div>
             <p class="meta">${escapeHtml(entry.categoryLabel)}</p>
             <h3>${escapeHtml(entry.title)}</h3>
-            ${verificationBadge(entry.verification)}
+            ${sharedStatus ? "" : verificationBadge(entry.verification)}
           </div>
         </article>
       `,

@@ -75,25 +75,48 @@
     }
   </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261204-content-scale">
-  <link rel="stylesheet" href="../assets/css/home-editorial.css?v=20261205-framing">
-  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261204-mobile-refined">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-editorial">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261205-footer-refined">
+  <link rel="stylesheet" href="../assets/css/home-editorial.css?v=20261205-responsive-qa">
+  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-unified-header">
+  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-hierarchy">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../data/content.en.js?v=20261205-final-copy"></script>
   <script defer src="../assets/js/localization.js?v=20261205-final-copy"></script>
-  <script defer src="../assets/js/main.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/main.js?v=20261205-unified-header"></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="./">Avtandil Kurashvili<small>Writer · Poet · Translator</small></a>
-      <nav class="language-switch" aria-label="Language"><a href="../" hreflang="ka" lang="ka" aria-label="KA — ქართული"><span>KA</span></a><a href="./" hreflang="en" lang="en" aria-label="EN — English" aria-current="page"><span>EN</span></a></nav>
-      <button class="reading-mode-toggle" type="button" aria-label="Reading mode — Night mode"><svg class="reading-mode-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="reading-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="reading-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg><span class="reading-compact-label">Mode</span><span class="day-mode-label">Night mode</span><span class="night-mode-label">Light mode</span></button><button class="menu-button control-button" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-button-icon" aria-hidden="true"></span><span class="menu-button-labels"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span></span></button>
+      <a class="brand" aria-current="page" href="./">Avtandil Kurashvili<small>Writer · Poet · Translator</small></a>
       <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
-        <a href="./" aria-current="page">Home</a><a href="biography.html">Biography</a><a href="books.html">Books</a><a href="poems.html">Poems</a><a href="awards.html">Awards</a><a href="archive.html">Archive</a><a href="media.html">Media</a><a href="press.html">Press</a><a href="contact.html">Contact</a>
+          <a class="nav-mobile-only" href="./" aria-current="page">Home</a>
+          <a class="nav-direct" href="biography.html">Biography</a>
+          <div class="nav-group">
+            <button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="nav-works">Works</button>
+            <span class="nav-mobile-heading" aria-hidden="true">Works</span>
+            <ul id="nav-works" class="nav-panel">
+              <li><a href="books.html">Books</a></li>
+              <li><a href="poems.html">Poems</a></li>
+            </ul>
+          </div>
+          <div class="nav-group">
+            <button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="nav-archive">Archive</button>
+            <span class="nav-mobile-heading" aria-hidden="true">Archive</span>
+            <ul id="nav-archive" class="nav-panel">
+              <li><a href="archive.html">Digital Archive</a></li>
+              <li><a href="awards.html">Awards</a></li>
+              <li><a href="media.html">Media</a></li>
+              <li><a href="press.html">Press</a></li>
+            </ul>
+          </div>
+          <a class="nav-mobile-only" href="contact.html">Contact</a>
       </nav>
+      <div class="header-tools">
+        <nav class="language-switch" aria-label="Language"><a href="../" hreflang="ka" lang="ka" aria-label="KA — ქართული" title="ქართული"><span>KA</span></a><a href="./" hreflang="en" lang="en" aria-label="EN — English" title="English" aria-current="page"><span>EN</span></a></nav>
+        <button class="reading-mode-toggle" type="button" aria-label="Reading mode — Night mode" title="Reading mode — Night mode"><svg class="reading-mode-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="reading-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="reading-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg></button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-button-icon" aria-hidden="true"></span><span class="menu-button-labels"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span></span></button>
+      </div>
     </div>
   </header>
 
@@ -124,7 +147,7 @@
                    fetchpriority="high" alt="Portrait of Avtandil Kurashvili" width="1440" height="1438">
             </picture>
           </div>
-          <figcaption><span>Portrait</span> Avtandil Kurashvili</figcaption>
+          <figcaption><span>Portrait</span> Photograph by Tatia Goletiani</figcaption>
         </figure>
       </div>
     </section>
@@ -132,22 +155,22 @@
     <section class="works-section" aria-labelledby="books-heading">
       <div class="container">
         <header class="works-heading">
-          <div class="section-rail"><p>Selected editions</p></div>
-          <h2 id="books-heading">Books as markers of time</h2>
-          <p>Unconfirmed details are marked.</p>
+          <div class="section-rail"><p>Books</p></div>
+          <h2 id="books-heading">Selected works</h2>
+          <p class="notice">Publication details are still being verified. English titles are provisional translations.</p>
         </header>
         <div class="book-catalogue curated-works">
           <article class="editorial-record book-entry reveal" data-featured-book="sinatlis-napiri">
             <div class="featured-cover"></div>
-            <div><p class="meta">Poetry</p><span class="verification-badge verification-placeholder">Verification pending</span><h3>The Shore of Light</h3><p class="meta">Provisional translation</p><p>Edition details are unconfirmed.</p></div>
+            <div class="book-entry-copy"><p class="meta">Poetry</p><h3>The Shore of Light</h3><p>Publication year unconfirmed.</p></div>
           </article>
           <article class="editorial-record book-entry reveal" data-featured-book="rkinis-qvavilebi">
             <div class="featured-cover"></div>
-            <div><p class="meta">Poetry</p><span class="verification-badge verification-placeholder">Verification pending</span><h3>Iron Flowers</h3><p class="meta">Provisional translation</p><p>Publication details are unconfirmed.</p></div>
+            <div class="book-entry-copy"><p class="meta">Poetry</p><h3>Iron Flowers</h3></div>
           </article>
           <article class="editorial-record book-entry reveal" data-featured-book="tsdomilta-dgesastsauli">
             <div class="featured-cover"></div>
-            <div><p class="meta">Fiction · Novel</p><span class="verification-badge verification-needs-review">Verification pending</span><h3>The Feast of the Errant</h3><p class="meta">Provisional translation</p><p>The novel is listed in the Georgian Biographical Dictionary.</p></div>
+            <div class="book-entry-copy"><p class="meta">Fiction · Novel</p><h3>The Feast of the Errant</h3><p>The novel is listed in the Georgian Biographical Dictionary.</p></div>
           </article>
         </div>
         <div class="works-action"><a class="button" href="books.html">Full catalogue</a></div>
@@ -158,25 +181,11 @@
       <div class="container timeline-preview-grid">
         <header>
           <div class="section-rail"><p>Timeline</p></div>
-          <h2 id="timeline-preview-heading">From the timeline</h2>
+          <h2 id="timeline-preview-heading">Life in milestones</h2>
+          <p id="timeline-preview-verification" class="notice" data-label="Timeline records" hidden></p>
           <a class="text-action" href="biography.html">Full timeline</a>
         </header>
         <div id="home-timeline-preview" class="home-timeline-preview"></div>
-      </div>
-    </section>
-
-    <section class="archive-gateway" aria-labelledby="archive-gateway-heading">
-      <div class="container archive-gateway-layout">
-        <p class="eyebrow">Digital collection</p>
-        <h2 id="archive-gateway-heading">Explore the archive</h2>
-        <nav class="archive-explorer" aria-label="Explore the archive">
-          <a href="biography.html"><span class="editorial-index" aria-hidden="true">01</span><strong>Biography</strong></a>
-          <a href="books.html"><span class="editorial-index" aria-hidden="true">02</span><strong>Books</strong></a>
-          <a href="poems.html"><span class="editorial-index" aria-hidden="true">03</span><strong>Poems</strong></a>
-          <a href="awards.html"><span class="editorial-index" aria-hidden="true">04</span><strong>Awards</strong></a>
-          <a href="archive.html"><span class="editorial-index" aria-hidden="true">05</span><strong>Archive</strong></a>
-          <a href="media.html"><span class="editorial-index" aria-hidden="true">06</span><strong>Media</strong></a>
-        </nav>
       </div>
     </section>
   </main>
@@ -186,27 +195,54 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <strong>Avtandil Kurashvili</strong>
-        <span>Literary archive · © <span data-current-year></span></span>
+        <span>Writer · Poet · Translator</span>
       </div>
-      <div class="notice footer-notice">Source details and publication rights are being reviewed.</div>
       <nav class="footer-navigation" aria-label="Footer navigation">
-        <a href="./" aria-current="page">Home</a>
-        <a href="biography.html">Biography</a>
-        <a href="books.html">Books</a>
-        <a href="poems.html">Poems</a>
-        <a href="awards.html">Awards</a>
-        <a href="archive.html">Archive</a>
-        <a href="media.html">Media</a>
-        <a href="press.html">Press</a>
-        <a href="contact.html">Contact</a>
+        <div class="footer-group">
+          <h2>The Author</h2>
+          <ul class="footer-links">
+            <li><a href="./" aria-current="page">Home</a></li>
+            <li><a href="biography.html">Biography</a></li>
+            <li><a href="awards.html">Awards</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Literary Works</h2>
+          <ul class="footer-links">
+            <li><a href="books.html">Books</a></li>
+            <li><a href="poems.html">Poems</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Collections</h2>
+          <ul class="footer-links">
+            <li><a href="archive.html">Digital Archive</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="press.html">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Information</h2>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="language-switch" role="group" aria-label="Language"><a href="../" hreflang="ka" lang="ka" aria-label="KA — ქართული" title="ქართული"><span>KA</span></a><a href="./" hreflang="en" lang="en" aria-label="EN — English" title="English" aria-current="page"><span>EN</span></a></div>
+        </div>
       </nav>
+      <div class="footer-base">
+        <div class="footer-meta">
+          <p>Literary archive · © <span data-current-year></span></p>
+          <p>Source details and publication rights are being reviewed.</p>
+        </div>
+        <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
 
   <script defer src="../assets/js/content-security.js?v=20261204-bilingual"></script>
-  <script defer src="../data/content.js?v=20261205-final-copy"></script>
+  <script defer src="../data/content.js?v=20261205-v1-final"></script>
   <script defer src="../assets/js/book-cover.js?v=20261205-editorial"></script>
-  <script defer src="../assets/js/home.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/home.js?v=20261205-hierarchy"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261204-bilingual"></script>
 </body>
 </html>

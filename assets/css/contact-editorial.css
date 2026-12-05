@@ -1,10 +1,10 @@
 /* Contact masthead, audience index and message draft. */
 .page-contact .contact-collection {
-  padding-block: var(--collection-start) var(--section-space);
+  padding-block: var(--collection-start) var(--section-space-compact);
 }
 
 .page-contact .contact-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-2xl) clamp(48px, 7vw, 112px);
 }
 
@@ -20,7 +20,7 @@
 }
 
 .page-contact .contact-audiences {
-  margin-bottom: var(--space-lg);
+  margin-bottom: 0;
 }
 
 .page-contact .contact-audiences li {
@@ -35,9 +35,11 @@
   line-height: var(--leading-meta);
 }
 
-.page-contact .contact-context > .notice {
+.page-contact .contact-availability {
   max-width: 38ch;
+  margin-block: var(--space-lg) 0;
   padding-inline-start: var(--space-md);
+  align-self: start;
 }
 
 .page-contact #contact-draft {
@@ -109,7 +111,11 @@
 @media (max-width: 959px) {
   .page-contact .contact-grid {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-xl);
+    row-gap: var(--space-lg);
+  }
+
+  .page-contact .contact-availability {
+    margin-block-start: 0;
   }
 }
 

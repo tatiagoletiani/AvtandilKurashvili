@@ -97,12 +97,12 @@
 }
 
 .page-press .press-record-lead {
-  padding-block: clamp(32px, 4vw, 56px);
+  padding-block: clamp(24px, 3vw, 40px);
 }
 
 .page-press .press-record-lead h2 {
-  max-width: 25ch;
-  font-size: clamp(1.625rem, 2.95vw, 2.75rem);
+  max-width: 31ch;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
 }
 
 .page-press .press-list > .empty-state {

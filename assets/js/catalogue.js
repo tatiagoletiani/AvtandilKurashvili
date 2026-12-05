@@ -106,9 +106,8 @@ const renderCatalogue = () => {
               <span class="book-publication-year">${escapeHtml(renderBookYear(book))}</span>
             </div>
             ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ""}
-            ${language === "ka" ? details : ""}
           </div>
-          ${language === "en" ? details : ""}
+          ${details}
         </article>
       `;
     })

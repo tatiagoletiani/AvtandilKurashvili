@@ -147,25 +147,48 @@
     }
   </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261204-content-scale">
-  <link rel="stylesheet" href="../assets/css/books-editorial.css?v=20261204-motion-final">
-  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261204-mobile-refined">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-editorial">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261205-internal-review">
+  <link rel="stylesheet" href="../assets/css/books-editorial.css?v=20261205-internal-review">
+  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-internal-review">
+  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-internal-review">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../data/content.en.js?v=20261205-final-copy"></script>
   <script defer src="../assets/js/localization.js?v=20261205-final-copy"></script>
-  <script defer src="../assets/js/main.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/main.js?v=20261205-unified-header"></script>
 </head>
 <body class="page-shell page-books">
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="./">Avtandil Kurashvili<small>Writer · Poet · Translator</small></a>
-      <nav class="language-switch" aria-label="Language"><a href="../pages/books.html" hreflang="ka" lang="ka" aria-label="KA — ქართული"><span>KA</span></a><a href="books.html" hreflang="en" lang="en" aria-label="EN — English" aria-current="page"><span>EN</span></a></nav>
-      <button class="reading-mode-toggle" type="button" aria-label="Reading mode — Night mode"><svg class="reading-mode-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="reading-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="reading-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg><span class="reading-compact-label">Mode</span><span class="day-mode-label">Night mode</span><span class="night-mode-label">Light mode</span></button><button class="menu-button control-button" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-button-icon" aria-hidden="true"></span><span class="menu-button-labels"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span></span></button>
       <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
-        <a href="./">Home</a><a href="biography.html">Biography</a><a href="books.html" aria-current="page">Books</a><a href="poems.html">Poems</a><a href="awards.html">Awards</a><a href="archive.html">Archive</a><a href="media.html">Media</a><a href="press.html">Press</a><a href="contact.html">Contact</a>
+          <a class="nav-mobile-only" href="./">Home</a>
+          <a class="nav-direct" href="biography.html">Biography</a>
+          <div class="nav-group" data-current>
+            <button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="nav-works">Works</button>
+            <span class="nav-mobile-heading" aria-hidden="true">Works</span>
+            <ul id="nav-works" class="nav-panel">
+              <li><a href="books.html" aria-current="page">Books</a></li>
+              <li><a href="poems.html">Poems</a></li>
+            </ul>
+          </div>
+          <div class="nav-group">
+            <button type="button" class="nav-disclosure" aria-expanded="false" aria-controls="nav-archive">Archive</button>
+            <span class="nav-mobile-heading" aria-hidden="true">Archive</span>
+            <ul id="nav-archive" class="nav-panel">
+              <li><a href="archive.html">Digital Archive</a></li>
+              <li><a href="awards.html">Awards</a></li>
+              <li><a href="media.html">Media</a></li>
+              <li><a href="press.html">Press</a></li>
+            </ul>
+          </div>
+          <a class="nav-mobile-only" href="contact.html">Contact</a>
       </nav>
+      <div class="header-tools">
+        <nav class="language-switch" aria-label="Language"><a href="../pages/books.html" hreflang="ka" lang="ka" aria-label="KA — ქართული" title="ქართული"><span>KA</span></a><a href="books.html" hreflang="en" lang="en" aria-label="EN — English" title="English" aria-current="page"><span>EN</span></a></nav>
+        <button class="reading-mode-toggle" type="button" aria-label="Reading mode — Night mode" title="Reading mode — Night mode"><svg class="reading-mode-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path class="reading-moon" d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/><g class="reading-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></g></svg></button>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="menu-button-icon" aria-hidden="true"></span><span class="menu-button-labels"><span class="menu-open-label">Menu</span><span class="menu-close-label">Close</span></span></button>
+      </div>
     </div>
   </header>
 
@@ -241,26 +264,53 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <strong>Avtandil Kurashvili</strong>
-        <span>Literary archive · © <span data-current-year></span></span>
+        <span>Writer · Poet · Translator</span>
       </div>
-      <div class="notice footer-notice">Source details and publication rights are being reviewed.</div>
       <nav class="footer-navigation" aria-label="Footer navigation">
-        <a href="./">Home</a>
-        <a href="biography.html">Biography</a>
-        <a href="books.html" aria-current="page">Books</a>
-        <a href="poems.html">Poems</a>
-        <a href="awards.html">Awards</a>
-        <a href="archive.html">Archive</a>
-        <a href="media.html">Media</a>
-        <a href="press.html">Press</a>
-        <a href="contact.html">Contact</a>
+        <div class="footer-group">
+          <h2>The Author</h2>
+          <ul class="footer-links">
+            <li><a href="./">Home</a></li>
+            <li><a href="biography.html">Biography</a></li>
+            <li><a href="awards.html">Awards</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Literary Works</h2>
+          <ul class="footer-links">
+            <li><a href="books.html" aria-current="page">Books</a></li>
+            <li><a href="poems.html">Poems</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Collections</h2>
+          <ul class="footer-links">
+            <li><a href="archive.html">Digital Archive</a></li>
+            <li><a href="media.html">Media</a></li>
+            <li><a href="press.html">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Information</h2>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="language-switch" role="group" aria-label="Language"><a href="../pages/books.html" hreflang="ka" lang="ka" aria-label="KA — ქართული" title="ქართული"><span>KA</span></a><a href="books.html" hreflang="en" lang="en" aria-label="EN — English" title="English" aria-current="page"><span>EN</span></a></div>
+        </div>
       </nav>
+      <div class="footer-base">
+        <div class="footer-meta">
+          <p>Literary archive · © <span data-current-year></span></p>
+          <p>Source details and publication rights are being reviewed.</p>
+        </div>
+        <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
   <script defer src="../assets/js/content-security.js?v=20261204-bilingual"></script>
-  <script defer src="../data/content.js?v=20261205-final-copy"></script>
+  <script defer src="../data/content.js?v=20261205-v1-final"></script>
   <script defer src="../assets/js/book-cover.js?v=20261205-editorial"></script>
-  <script defer src="../assets/js/catalogue.js?v=20261205-final-copy"></script>
+  <script defer src="../assets/js/catalogue.js?v=20261205-internal-review"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261204-bilingual"></script>
 </body>
 </html>
