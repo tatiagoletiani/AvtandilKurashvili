@@ -85,47 +85,34 @@ window.SITE_CONTENT = {
   ],
   "books": [
     {
-      "id": "sinatlis-napiri",
-      "publicationYearDisputed": true,
-      "title": "სინათლის ნაპირი",
-      "category": "პოეზია",
-      "genre": "პოეზია",
-      "type": "კრებული",
-      "description": "ლექსების კრებული. გამოცემის ბიბლიოგრაფიული მონაცემები დასაზუსტებელია.",
-      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
-      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
-      "verification": "needs-review",
-      "publisher": "გამომცემლობა დასაზუსტებელია",
-      "translations": "ცნობები დასაზუსტებელია",
-      "recognition": "ცნობები დასაზუსტებელია",
-      "cover": "",
+      "id": "khuttomeuli",
+      "title": "ხუთტომეული",
+      "genre": "collected-works",
       "coverStyle": "forest",
-      "pdf": ""
-    },
-    {
-      "id": "rkinis-qvavilebi",
-      "title": "რკინის ყვავილები",
-      "category": "პოეზია",
-      "genre": "პოეზია",
+      "description": "ავთანდილ ყურაშვილის თხზულებათა ხუთტომეული, ტომები I–V.",
       "type": "კრებული",
-      "description": "კრებული მოხსენიებულია საქართველოს ბიოგრაფიულ ლექსიკონში. გამოცემის მონაცემები დასაზუსტებელია.",
-      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
-      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
-      "verification": "needs-review",
-      "publisher": "გამომცემლობა დასაზუსტებელია",
-      "translations": "ცნობები დასაზუსტებელია",
-      "recognition": "ცნობები დასაზუსტებელია",
-      "cover": "",
-      "coverStyle": "burgundy",
-      "pdf": ""
+      "ownerSupplied": true,
+      "en": {
+        "title": "Five-Volume Collected Works",
+        "description": "Avtandil Kurashvili’s collected works in five volumes, I–V."
+      },
+      "verification": "needs-review"
     },
     {
       "id": "tsdomilta-dgesastsauli",
       "title": "ცდომილთა დღესასწაული",
+      "genre": "novels",
+      "coverStyle": "cream",
+      "description": "რომანი შესულია ხუთტომეულის III ტომში და მოხსენიებულია საქართველოს ბიოგრაფიულ ლექსიკონში.",
+      "volume": "iii",
+      "ownerSupplied": true,
+      "en": {
+        "title": "The Feast of the Errant",
+        "description": "The novel is included in Volume III and listed in the Georgian Biographical Dictionary.",
+        "source": "Georgian Biographical Dictionary"
+      },
       "category": "პროზა",
-      "genre": "პროზა",
       "type": "რომანი",
-      "description": "რომანი მოხსენიებულია საქართველოს ბიოგრაფიულ ლექსიკონში.",
       "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
       "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
       "verification": "needs-review",
@@ -133,21 +120,180 @@ window.SITE_CONTENT = {
       "translations": "ცნობები დასაზუსტებელია",
       "recognition": "ცნობები დასაზუსტებელია",
       "cover": "",
-      "coverStyle": "cream",
       "pdf": ""
+    },
+    {
+      "id": "samotkhis-sigije",
+      "title": "სამოთხის სიგიჟე",
+      "genre": "novels",
+      "coverStyle": "burgundy",
+      "description": "რომანი შესულია ხუთტომეულის IV ტომში.",
+      "type": "რომანი",
+      "volume": "iv",
+      "ownerSupplied": true,
+      "en": {
+        "title": "The Madness of Paradise",
+        "description": "The novel is included in Volume IV of the collected works."
+      },
+      "verification": "needs-review"
+    },
+    {
+      "id": "sinatlis-napiri",
+      "title": "სინათლის ნაპირი",
+      "genre": "poetry-collections",
+      "coverStyle": "forest",
+      "description": "ლექსების კრებული. გამოცემის თარიღთან დაკავშირებით წყაროებში განსხვავებული ცნობებია.",
+      "ownerYear": 1976,
+      "aliases": [
+        "The Shore of Light"
+      ],
+      "references": [
+        {
+          "url": "https://dspace.nplg.gov.ge/bitstream/1234/577667/1/Gazetis_Statiebis_Matiane_1974_N19.pdf#page=54",
+          "ka": "1974 წლის საგაზეთო ბიბლიოგრაფია, ჩანაწერი №18530",
+          "en": "1974 newspaper bibliography, entry no. 18530"
+        }
+      ],
+      "editionNote": {
+        "ka": "ავტორისგან მოწოდებული ცნობით, გამოცემის წელია 1976. ბიოგრაფიულ ლექსიკონშიც მითითებულია 1976, ხოლო 1974 წლის საგაზეთო ბიბლიოგრაფიაში მოხსენიებულია 1974 წლის გამოცემა (თბილისი, „საბჭოთა საქართველო“). გამოცემებს შორის კავშირი დასაზუსტებელია.",
+        "en": "The author supplied 1976, which also appears in the Georgian Biographical Dictionary. A 1974 newspaper bibliography cites a 1974 edition (Tbilisi, Sabchota Sakartvelo). The relationship between the editions remains unconfirmed."
+      },
+      "ownerSupplied": true,
+      "en": {
+        "title": "Shore of Light",
+        "description": "A poetry collection with conflicting evidence about its publication year."
+      },
+      "publicationYearDisputed": true,
+      "category": "პოეზია",
+      "type": "კრებული",
+      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
+      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
+      "verification": "needs-review",
+      "publisher": "გამომცემლობა დასაზუსტებელია",
+      "translations": "ცნობები დასაზუსტებელია",
+      "recognition": "ცნობები დასაზუსტებელია",
+      "cover": "",
+      "pdf": ""
+    },
+    {
+      "id": "aq-am-samotkheshi",
+      "title": "აქ, ამ სამოთხეში",
+      "genre": "poetry-collections",
+      "coverStyle": "cream",
+      "description": "ლექსებისა და პოემების კრებული, გამოცემული ქუთაისში.",
+      "type": "კრებული",
+      "ownerYear": 1989,
+      "ownerSupplied": true,
+      "en": {
+        "title": "Here, in This Paradise",
+        "description": "A collection of poetry and longer verse published in Kutaisi."
+      },
+      "verification": "needs-review"
+    },
+    {
+      "id": "gamochnda-mitsa",
+      "title": "გამოჩნდა მიწა",
+      "genre": "poetry-collections",
+      "coverStyle": "burgundy",
+      "description": "ლექსების კრებული.",
+      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
+      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
+      "type": "კრებული",
+      "ownerSupplied": true,
+      "en": {
+        "title": "Land Appeared",
+        "description": "A poetry collection.",
+        "source": "Georgian Biographical Dictionary"
+      },
+      "verification": "needs-review"
+    },
+    {
+      "id": "rkinis-qvavilebi",
+      "title": "რკინის ყვავილები",
+      "genre": "poetry-collections",
+      "coverStyle": "burgundy",
+      "description": "კრებული მოხსენიებულია საქართველოს ბიოგრაფიულ ლექსიკონში. გამოცემის მონაცემები დასაზუსტებელია.",
+      "ownerSupplied": true,
+      "en": {
+        "title": "Iron Flowers",
+        "description": "Listed in the Georgian Biographical Dictionary. Edition details remain unconfirmed.",
+        "source": "Georgian Biographical Dictionary"
+      },
+      "category": "პოეზია",
+      "type": "კრებული",
+      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
+      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
+      "verification": "needs-review",
+      "publisher": "გამომცემლობა დასაზუსტებელია",
+      "translations": "ცნობები დასაზუსტებელია",
+      "recognition": "ცნობები დასაზუსტებელია",
+      "cover": "",
+      "pdf": ""
+    },
+    {
+      "id": "marad-da-marad",
+      "title": "მარად და მარად",
+      "genre": "poetry-collections",
+      "coverStyle": "forest",
+      "description": "ლექსების კრებული.",
+      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
+      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
+      "type": "კრებული",
+      "ownerSupplied": true,
+      "en": {
+        "title": "Forever and Ever",
+        "description": "A poetry collection.",
+        "source": "Georgian Biographical Dictionary"
+      },
+      "verification": "needs-review"
+    },
+    {
+      "id": "sizmar-balada",
+      "title": "სიზმარ-ბალადა",
+      "genre": "poetry-collections",
+      "coverStyle": "cream",
+      "description": "ლექსების კრებული.",
+      "type": "კრებული",
+      "ownerSupplied": true,
+      "en": {
+        "title": "Dream-Ballad",
+        "description": "A poetry collection."
+      },
+      "verification": "needs-review"
+    },
+    {
+      "id": "khat-pepela",
+      "title": "ხატ-პეპელა",
+      "genre": "poetry-collections",
+      "coverStyle": "burgundy",
+      "description": "ლექსების კრებული.",
+      "type": "კრებული",
+      "ownerSupplied": true,
+      "en": {
+        "title": "Icon-Butterfly",
+        "description": "A poetry collection."
+      },
+      "verification": "needs-review"
     },
     {
       "id": "sikvdili-sinatlea",
       "title": "სიკვდილი სინათლეა",
+      "genre": "poetry-collections",
+      "coverStyle": "forest",
+      "description": "ქუთაისის საჯარო ბიბლიოთეკის კატალოგში აღწერილია საიუბილეო გამოცემა.",
+      "ownerSupplied": true,
+      "en": {
+        "title": "Death Is Light",
+        "description": "The Kutaisi Public Library catalogue documents a jubilee edition.",
+        "source": "Kutaisi Public Library catalogue"
+      },
       "documentedEdition": {
         "year": 2003,
         "label": "საიუბილეო გამოცემა",
         "publisher": "პეგასი"
       },
       "category": "პოეზია",
-      "genre": "პოეზია",
       "type": "კრებული",
-      "description": "ქუთაისის საჯარო ბიბლიოთეკის კატალოგში აღწერილია საიუბილეო გამოცემა.",
       "source": "ქუთაისის საჯარო ბიბლიოთეკის კატალოგი",
       "sourceUrl": "https://opacqutaisi.gela.org.ge/cgi-bin/koha/opac-detail.pl?biblionumber=12714",
       "verification": "needs-review",
@@ -155,10 +301,142 @@ window.SITE_CONTENT = {
       "translations": "ცნობები დასაზუსტებელია",
       "recognition": "ცნობები დასაზუსტებელია",
       "cover": "",
-      "coverStyle": "forest",
       "pdf": ""
+    },
+    {
+      "id": "aitsa-baitsa",
+      "title": "აიცა-ბაიცა",
+      "genre": "childrens-literature",
+      "coverStyle": "cream",
+      "description": "საბავშვო ლექსებისა და სალექსო ნაწარმოებების კრებული.",
+      "type": "კრებული",
+      "ownerYear": 2018,
+      "ownerSupplied": true,
+      "en": {
+        "title": "Aitsa-Baitsa",
+        "description": "A collection of poems and verses for children."
+      },
+      "verification": "needs-review"
+    },
+    {
+      "id": "beladis-saidumlo-mrcheveli",
+      "title": "ბელადის საიდუმლო მრჩეველი",
+      "genre": "translations",
+      "coverStyle": "forest",
+      "description": "ვლადიმერ უსპენსკის ისტორიული რომანის ხუთტომიანი ქართული თარგმანი.",
+      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
+      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
+      "type": "რომანი",
+      "originalAuthor": "uspensky",
+      "ownerSupplied": true,
+      "en": {
+        "title": "The Secret Counselor of the Leader",
+        "description": "A five-volume Georgian translation of Vladimir Uspensky’s historical novel.",
+        "source": "Georgian Biographical Dictionary"
+      },
+      "verification": "needs-review"
+    },
+    {
+      "id": "nu-dagvashoreb",
+      "title": "ნუ დაგვაშორებ ჩვენ ღმერთო, ნუ დაგვაშორებ",
+      "genre": "translations",
+      "coverStyle": "burgundy",
+      "description": "ელვირა გორიუხინას დოკუმენტური წიგნის ქართული თარგმანი აფხაზეთის ომზე.",
+      "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
+      "sourceUrl": "https://www.nplg.gov.ge/bios/ka/00019410/",
+      "originalAuthor": "goryukhina",
+      "ownerSupplied": true,
+      "en": {
+        "title": "Do Not Separate Us, O God, Do Not Separate Us",
+        "description": "A Georgian translation of Elvira Goryukhina’s documentary book about the War in Abkhazia.",
+        "source": "Georgian Biographical Dictionary"
+      },
+      "verification": "needs-review"
     }
   ],
+  "literary": {
+    "authors": {
+      "byron": {
+        "ka": "ლორდ ბაირონი",
+        "en": "Lord Byron"
+      },
+      "blok": {
+        "ka": "ალექსანდრე ბლოკი",
+        "en": "Alexander Blok"
+      },
+      "mayakovsky": {
+        "ka": "ვლადიმერ მაიაკოვსკი",
+        "en": "Vladimir Mayakovsky"
+      },
+      "shinkuba": {
+        "ka": "ბაგრატ შინკუბა",
+        "en": "Bagrat Shinkuba"
+      },
+      "uspensky": {
+        "ka": "ვლადიმერ უსპენსკი",
+        "en": "Vladimir Uspensky"
+      },
+      "goryukhina": {
+        "ka": "ელვირა გორიუხინა",
+        "en": "Elvira Goryukhina"
+      }
+    },
+    "volumes": [
+      {
+        "id": "i",
+        "number": "I",
+        "category": "verse"
+      },
+      {
+        "id": "ii",
+        "number": "II",
+        "category": "verse"
+      },
+      {
+        "id": "iii",
+        "number": "III",
+        "category": "novel-and-translation",
+        "book": "tsdomilta-dgesastsauli",
+        "translation": "byron-iii"
+      },
+      {
+        "id": "iv",
+        "number": "IV",
+        "category": "novel-and-translation",
+        "book": "samotkhis-sigije",
+        "translation": "byron-iv"
+      },
+      {
+        "id": "v",
+        "number": "V",
+        "category": "literary-writings"
+      }
+    ],
+    "poetryTranslations": [
+      {
+        "id": "byron-iii",
+        "author": "byron",
+        "volume": "iii"
+      },
+      {
+        "id": "byron-iv",
+        "author": "byron",
+        "volume": "iv"
+      },
+      {
+        "id": "blok",
+        "author": "blok"
+      },
+      {
+        "id": "mayakovsky",
+        "author": "mayakovsky"
+      },
+      {
+        "id": "shinkuba",
+        "author": "shinkuba"
+      }
+    ]
+  },
   "poems": [],
   "awards": [
     {
@@ -337,5 +615,7 @@ window.SITE_CONTENT = {
       "verification": "verified",
       "file": ""
     }
-  ]
+  ],
+  "quotations": [],
+  "statistics": []
 };

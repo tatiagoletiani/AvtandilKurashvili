@@ -83,3 +83,6 @@ reader.addEventListener("cancel", (event) => {
   event.preventDefault();
   closeReader();
 });
+
+window.Literary.renderPoetry(document.querySelector("#poetry-index-records"),
+  document.querySelector("#poetry-category"), document.querySelector("#poetry-index-status"));

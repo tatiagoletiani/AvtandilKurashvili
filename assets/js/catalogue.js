@@ -1,5 +1,5 @@
-const { language, t, count, record, lower, fieldLabel, titleNote } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { language, t, count, lower, fieldLabel } = window.SiteLocale;
+const { escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
 const catalogueRoot = document.querySelector("#catalogue");
 const searchInput = document.querySelector("#book-search");
 const genreSelect = document.querySelector("#book-genre");
@@ -11,19 +11,20 @@ const emptyState = document.querySelector("#catalogue-empty");
 const coverDialog = document.querySelector("#cover-dialog");
 const coverDialogArt = document.querySelector("#cover-dialog-art");
 const coverDialogTitle = document.querySelector("#cover-dialog-title");
-const catalogueContent = window.SITE_CONTENT;
-const catalogueBooks = catalogueContent.books.filter(isPublicRecord).map(record);
+const { local, works: catalogueBooks, categories, volumeLabel, bookId, volumeId, poetryId, link,
+  targetId, revealTarget, renderVolumes } = window.Literary;
+renderVolumes(document.querySelector("#collected-volumes"));
 const { create: createBookCover, documentedYear } = window.BookCovers;
 const hasBibliographicDetail = (value) => typeof value === "string" && Boolean(value.trim()) &&
   value !== t("ცნობები დასაზუსტებელია");
-const documentedDecade = (book) => {
-  const year = documentedYear(book);
+const catalogueDecade = (book) => {
+  const year = book.ownerYear ?? documentedYear(book);
   return year ? String(Math.floor(year / 10) * 10) : "unknown";
 };
 
-const decades = [...new Set(catalogueBooks.map(documentedDecade))].sort();
+const decades = [...new Set(catalogueBooks.map(catalogueDecade))].sort();
 decades.forEach((decade) => {
-  decadeSelect.add(new Option(decade === "unknown" ? t("წელი დასაზუსტებელია") : language === "en" ? `${decade}s` : `${decade}-იანი წლები`, decade));
+  decadeSelect.add(new Option(decade === "unknown" ? local("უცნობი წელი", "Year unconfirmed") : language === "en" ? `${decade}s` : `${decade}-იანი წლები`, decade));
 });
 
 const addCatalogueOptions = (select, field) => {
@@ -36,17 +37,18 @@ const addCatalogueOptions = (select, field) => {
   }
 };
 
-addCatalogueOptions(genreSelect, "genre");
+Object.entries(categories).forEach(([value, label]) => genreSelect.add(new Option(label, value)));
 addCatalogueOptions(typeSelect, "type");
 
 const openCoverPreview = (book, trigger) => {
   coverDialogArt.replaceChildren(createBookCover(book, { eager: true }));
-  coverDialogTitle.textContent = [book.title, titleNote(book)].filter(Boolean).join(" · ");
+  coverDialogTitle.textContent = book.title;
   if (window.MotionSystem) window.MotionSystem.openDialog(coverDialog, trigger);
   else coverDialog.showModal();
 };
 
 const renderBookYear = (book) => {
+  if (book.ownerYear) return `${book.ownerYear} · ${local("ავტორის ცნობით", "As supplied by the author")}`;
   if (book.publicationYearDisputed) return t("გამოცემის წელი დაუდგენელია");
   const year = documentedYear(book);
   if (!year) return t("გამოცემის წელი დასაზუსტებელია");
@@ -60,9 +62,10 @@ const renderCatalogue = () => {
   const decade = decadeSelect.value;
   const type = typeSelect.value;
   const books = catalogueBooks.filter((book) => {
-    const matchesSearch = !query || [book.title, book.originalTitle].some((title) => lower(title).includes(query));
-    const matchesGenre = genre === "all" || book.genre === genre;
-    const matchesDecade = decade === "all" || documentedDecade(book) === decade;
+    const matchesSearch = !query || [book.title, book.originalTitle, book.en?.title, ...(book.aliases || [])].some((title) => lower(title).includes(query));
+    const matchesGenre = genre === "all" || book.genre === genre ||
+      (genre === "literary-writings" && book.id === "khuttomeuli");
+    const matchesDecade = decade === "all" || catalogueDecade(book) === decade;
     const matchesType = type === "all" || book.type === type;
     return matchesSearch && matchesGenre && matchesDecade && matchesType;
   });
@@ -73,10 +76,26 @@ const renderCatalogue = () => {
     .map((book) => {
       const source = sourceUrl(book.sourceUrl);
       const pdf = pdfUrl(book.pdf) || sourceUrl(book.pdf);
+      const related = [
+        book.id === "khuttomeuli" ? link(genre === "literary-writings" ? "#volume-v" : "#collected-works",
+          genre === "literary-writings" ? volumeLabel("v") : local("ტომების ნახვა", "Explore the volumes")) : "",
+        book.volume ? link(`#${volumeId(book.volume)}`, volumeLabel(book.volume)) : "",
+        ["poetry-collections", "childrens-literature"].includes(book.genre)
+          ? link(`poems.html#${poetryId(book.id)}`, local("პოეზიის სარჩევი", "Poetry index")) : "",
+      ].filter(Boolean);
+      const references = (book.references || []).map((reference) => {
+        const url = sourceUrl(reference.url);
+        return url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(reference[language])} ↗</a>` : "";
+      }).filter(Boolean);
+      const year = renderBookYear(book);
+      const hasKnownYear = book.ownerYear || documentedYear(book);
       const details = `
             <details class="record-details">
               <summary class="control-button">${t("ბიბლიოგრაფიული ცნობები")}</summary>
               <dl>
+                ${!hasKnownYear ? `<div><dt>${local("გამოცემის თარიღი", "Publication date")}</dt><dd>${escapeHtml(year)}</dd></div>` : ""}
+                ${book.editionNote ? `<div><dt>${local("გამოცემის თარიღი", "Publication date")}</dt><dd>${escapeHtml(book.editionNote[language])}</dd></div>` : ""}
+                ${book.ownerSupplied ? `<div><dt>${local("ცნობების სტატუსი", "Editorial status")}</dt><dd>${verificationBadge(book.verification)} <span>${local("ახალი ცნობები მოწოდებულია ავტორისგან.", "New information was supplied by the author.")}</span></dd></div>` : `<div><dt>${local("სტატუსი", "Status")}</dt><dd>${verificationBadge(book.verification)}</dd></div>`}
                 ${language === "en" && book.originalTitle && book.originalTitle !== book.title
                   ? `<div><dt>Original Georgian title</dt><dd lang="ka">${escapeHtml(book.originalTitle)}</dd></div>` : ""}
                 <div><dt>${t("გამომცემლობა")}</dt><dd>${escapeHtml(book.documentedEdition?.publisher || book.publisher || t("გამომცემლობა დასაზუსტებელია"))}</dd></div>
@@ -85,6 +104,7 @@ const renderCatalogue = () => {
                 <div><dt>${t("წყარო")}</dt><dd>${source
                   ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(book.source || t("წყაროს ნახვა"))} ↗</a>`
                   : escapeHtml(book.source || t("წყარო დასაზუსტებელია"))}</dd></div>
+                ${references.map((reference) => `<div><dt>${local("დამატებითი წყარო", "Additional source")}</dt><dd>${reference}</dd></div>`).join("")}
               </dl>
               <div class="record-actions">
                 ${
@@ -96,16 +116,15 @@ const renderCatalogue = () => {
             </details>
       `;
       return `
-        <article class="editorial-record catalogue-record reveal visible">
+        <article class="editorial-record catalogue-record reveal visible" id="${escapeHtml(bookId(book.id))}" tabindex="-1">
           <div class="catalogue-record-main">
-            ${book.genre || book.type ? `<p class="meta">${["genre", "type"].filter((field) => book[field]).map((field) => escapeHtml(fieldLabel(book, field))).join(" · ")}</p>` : ""}
+            ${book.genre || book.type ? `<p class="meta">${escapeHtml(categories[book.genre] || fieldLabel(book, "type"))}</p>` : ""}
             <h2>${escapeHtml(book.title)}</h2>
-            ${titleNote(book) ? `<p class="meta catalogue-title-note">${titleNote(book)}</p>` : ""}
-            <div class="record-source book-record-status">
-              ${verificationBadge(book.verification)}
-              <span class="book-publication-year">${escapeHtml(renderBookYear(book))}</span>
-            </div>
+            ${hasKnownYear ? `<div class="record-source book-record-status">
+              <span class="book-publication-year">${escapeHtml(year)}</span>
+            </div>` : ""}
             ${book.description ? `<p>${escapeHtml(book.description)}</p>` : ""}
+            ${related.length ? `<p class="literary-related">${related.join(" · ")}</p>` : ""}
           </div>
           ${details}
         </article>
@@ -144,4 +163,17 @@ coverDialog?.addEventListener("cancel", (event) => {
   else coverDialog.close();
 });
 
+const followCatalogueTarget = () => {
+  if (catalogueBooks.some(({ id }) => bookId(id) === targetId())) {
+    if (!document.getElementById(targetId())) {
+      searchInput.value = "";
+      genreSelect.value = decadeSelect.value = typeSelect.value = "all";
+      scheduleCatalogueRender();
+    }
+  }
+  revealTarget();
+};
+
+window.addEventListener("hashchange", followCatalogueTarget);
+document.addEventListener("DOMContentLoaded", followCatalogueTarget, { once: true });
 renderCatalogue();

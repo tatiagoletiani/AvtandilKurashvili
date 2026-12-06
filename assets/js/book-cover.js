@@ -36,7 +36,7 @@
       const year = documentedYear(book);
       const face = makeElement("span", "book-cover-face");
       face.append(
-        makeElement("span", "book-cover-author", author),
+        makeElement("span", "book-cover-author", book.coverAuthor || author),
         " ",
         makeElement("span", "book-cover-title", book.title),
       );

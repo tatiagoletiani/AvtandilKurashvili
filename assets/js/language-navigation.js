@@ -13,7 +13,7 @@
   };
 
   if (current === "en") save(current);
-  const selects = [...document.querySelectorAll("#book-genre, #book-decade, #book-type, #archive-category")];
+  const selects = [...document.querySelectorAll("#book-genre, #book-decade, #book-type, #archive-category, #poetry-category")];
   const groups = ["timeline", "media", "press"];
   const params = new URLSearchParams(location.search);
   const rememberClick = (event) => {
@@ -47,10 +47,14 @@
     if (event.target instanceof Element && event.target.closest("[data-timeline-filter], [data-media-filter], [data-press-filter]")) updateLinks();
   });
   document.addEventListener("change", updateLinks);
+  document.addEventListener("literary:context", updateLinks);
   window.addEventListener("hashchange", updateLinks);
   document.addEventListener("reset", () => requestAnimationFrame(updateLinks));
   for (const select of selects) {
-    const value = params.get(select.id);
+    const requested = params.get(select.id);
+    const legacyGenres = { "პოეზია": "poetry-collections", "პროზა": "novels" };
+    const value = select.id === "book-genre" && Object.hasOwn(legacyGenres, requested)
+      ? legacyGenres[requested] : requested;
     if (value && [...select.options].some((option) => option.value === value)) {
       select.value = value;
       select.dispatchEvent(new Event("change"));

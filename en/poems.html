@@ -6,12 +6,12 @@
   <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Avtandil Kurashvili’s Poetry — Published Works</title>
-  <meta name="description" content="Find Avtandil Kurashvili’s poems in Georgian on Apinazhi and Litclub.">
+  <meta name="description" content="Explore Avtandil Kurashvili’s original poetry collections, translated poetry and links to published texts.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="Avtandil Kurashvili — Literary Archive">
   <meta property="og:title" content="Avtandil Kurashvili’s Poetry — Published Works">
-  <meta property="og:description" content="Find Avtandil Kurashvili’s poems in Georgian on Apinazhi and Litclub.">
+  <meta property="og:description" content="Explore Avtandil Kurashvili’s original poetry collections, translated poetry and links to published texts.">
   <meta property="og:url" content="https://tatiagoletiani.github.io/AvtandilKurashvili/en/poems.html">
   <meta property="og:image" content="https://tatiagoletiani.github.io/AvtandilKurashvili/assets/images/social-preview-en.png">
   <meta property="og:image:type" content="image/png">
@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="Avtandil Kurashvili — Literary Archive">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Avtandil Kurashvili’s Poetry — Published Works">
-  <meta name="twitter:description" content="Find Avtandil Kurashvili’s poems in Georgian on Apinazhi and Litclub.">
+  <meta name="twitter:description" content="Explore Avtandil Kurashvili’s original poetry collections, translated poetry and links to published texts.">
   <meta name="twitter:image" content="https://tatiagoletiani.github.io/AvtandilKurashvili/assets/images/social-preview-en.png">
   <meta name="twitter:image:alt" content="Avtandil Kurashvili — Literary Archive">
   <link rel="canonical" href="https://tatiagoletiani.github.io/AvtandilKurashvili/en/poems.html">
@@ -37,7 +37,7 @@
       "@id": "https://tatiagoletiani.github.io/AvtandilKurashvili/en/poems.html#webpage",
       "url": "https://tatiagoletiani.github.io/AvtandilKurashvili/en/poems.html",
       "name": "Avtandil Kurashvili’s Poetry — Published Works",
-      "description": "Find Avtandil Kurashvili’s poems in Georgian on Apinazhi and Litclub.",
+      "description": "Explore Avtandil Kurashvili’s original poetry collections, translated poetry and links to published texts.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://tatiagoletiani.github.io/AvtandilKurashvili/#website"
@@ -96,6 +96,7 @@
   <link rel="stylesheet" href="../assets/css/poems-editorial.css?v=20261204-content-scale">
   <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-internal-review">
   <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-internal-review">
+  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261206-literary-final">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../data/content.en.js?v=20261205-final-copy"></script>
   <script defer src="../assets/js/localization.js?v=20261205-final-copy"></script>
@@ -143,9 +144,49 @@
           <p class="eyebrow">Reading room</p>
           <h1>Poems</h1>
         </div>
-        <p class="page-intro">Publications featuring poems by Avtandil Kurashvili.</p>
+        <p class="page-intro">Explore Avtandil Kurashvili’s original poetry collections, translated poetry and links to published texts.</p>
       </div>
     </header>
+    <section class="container literary-index" id="poetry-collections" tabindex="-1" aria-labelledby="poetry-index-heading">
+      <header>
+        <h2 id="poetry-index-heading">Poetry index</h2>
+        <p class="notice">Collection contents and individual translation titles are being catalogued. English book titles are provisional translations.</p>
+      </header>
+      <div class="filter-fields">
+        <label>
+          <span>Poetry category</span>
+          <select class="control-field control-select" id="poetry-category">
+            <option value="all">All categories</option>
+            <option value="original">Original poetry</option>
+            <option value="children">Children’s poetry</option>
+            <option value="translated">Translated poetry</option>
+          </select>
+        </label>
+      </div>
+      <p class="results-status" id="poetry-index-status" role="status"></p>
+      <aside class="poetry-volume-reference" aria-labelledby="poetry-volume-heading">
+        <h3 id="poetry-volume-heading">Longer poems and prose poetry</h3>
+        <p class="meta">Volumes I and II contain longer poems and prose poetry. The placement of individual works remains to be confirmed.</p>
+        <p class="literary-related"><a href="books.html#volume-i">Volume I</a> · <a href="books.html#volume-ii">Volume II</a></p>
+      </aside>
+      <div id="poetry-index-records"></div>
+      <noscript>
+        <ul>
+          <li id="poetry-sinatlis-napiri"><a href="books.html#book-sinatlis-napiri">Shore of Light</a></li>
+          <li id="poetry-aq-am-samotkheshi"><a href="books.html#book-aq-am-samotkheshi">Here, in This Paradise</a></li>
+          <li id="poetry-gamochnda-mitsa"><a href="books.html#book-gamochnda-mitsa">Land Appeared</a></li>
+          <li id="poetry-rkinis-qvavilebi"><a href="books.html#book-rkinis-qvavilebi">Iron Flowers</a></li>
+          <li id="poetry-marad-da-marad"><a href="books.html#book-marad-da-marad">Forever and Ever</a></li>
+          <li id="poetry-sizmar-balada"><a href="books.html#book-sizmar-balada">Dream-Ballad</a></li>
+          <li id="poetry-khat-pepela"><a href="books.html#book-khat-pepela">Icon-Butterfly</a></li>
+          <li id="poetry-sikvdili-sinatlea"><a href="books.html#book-sikvdili-sinatlea">Death Is Light</a></li>
+          <li id="poetry-aitsa-baitsa"><a href="books.html#book-aitsa-baitsa">Aitsa-Baitsa</a></li>
+          <li id="translation-byron-iii"><a href="books.html#volume-iii">Lord Byron · Volume III</a></li>
+          <li id="translation-byron-iv"><a href="books.html#volume-iv">Lord Byron · Volume IV</a></li>
+          <li>Alexander Blok, Vladimir Mayakovsky and Bagrat Shinkuba</li>
+        </ul>
+      </noscript>
+    </section>
     <section class="page-content poetry-content">
       <div class="container poetry-grid">
         <p id="poems-availability" class="notice">Follow the links below to read the poems in Georgian.</p>
@@ -222,7 +263,9 @@
     </div>
   </footer>
   <script defer src="../assets/js/content-security.js?v=20261204-bilingual"></script>
-  <script defer src="../data/content.js?v=20261205-v1-final"></script><script defer src="../assets/js/poems.js?v=20261204-bilingual"></script>
-  <script defer src="../assets/js/language-navigation.js?v=20261204-bilingual"></script>
+  <script defer src="../data/content.js?v=20261206-literary-v11"></script>
+  <script defer src="../assets/js/literary.js?v=20261206-literary-final"></script>
+  <script defer src="../assets/js/poems.js?v=20261206-literary-v11"></script>
+  <script defer src="../assets/js/language-navigation.js?v=20261206-literary-v11"></script>
 </body>
 </html>
