@@ -2,12 +2,13 @@
 
 A contemporary bilingual literary website dedicated to preserving and presenting the literary legacy of Georgian poet, writer and translator Avtandil Kurashvili.
 
-**Version 1.0 · Published · Georgian / English**
+**Version 1.2 · Georgian / English**
 
 ## Live Website
 
-- [Georgian Version — ქართული](https://tatiagoletiani.github.io/AvtandilKurashvili/)
-- [English Version](https://tatiagoletiani.github.io/AvtandilKurashvili/en/)
+- [Georgian Version — ქართული](https://avtandilkurashvili.com/)
+- [English Version](https://avtandilkurashvili.com/en/)
+- [Bilingual sitemap](https://avtandilkurashvili.com/sitemap.xml)
 
 ## Project Overview
 
@@ -33,7 +34,9 @@ The visual identity combines contemporary editorial design with the character of
 - Bilingual Georgian and English experience
 - 18 interconnected pages across both languages
 - Responsive desktop, tablet and mobile layouts
-- Literary catalogue and collection filtering
+- 14-record literary catalogue with search and filtering
+- Expandable index to the five-volume collected works
+- Poetry index covering original collections, children’s poetry and translations
 - Biographical timeline and archival records
 - Keyboard-accessible navigation
 - Reduced-motion support
@@ -85,7 +88,7 @@ OpenAI Codex was used to support implementation, debugging, technical refinement
 
 ## Future Development
 
-Version 1.0 establishes the foundation for an expanding literary archive. Future updates will include additional literary works, verified bibliographic information, historical photographs and archival materials.
+The archive continues to grow as literary works, verified bibliographic information and archival materials become available. English literary titles remain provisional, and the catalogue identifies edition details that still need confirmation.
 
 ## Design & Development
 
