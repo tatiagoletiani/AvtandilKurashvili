@@ -266,6 +266,11 @@ a {
   outline-offset: 4px;
 }
 
+/* Structural focus destinations leave the visible indicator to the next control. */
+:where(main, section, article)[tabindex="-1"]:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--burgundy-800);
   color: var(--warm-white);
