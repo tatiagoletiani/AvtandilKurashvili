@@ -118,7 +118,6 @@
   --ease-standard: cubic-bezier(.4, 0, .2, 1);
   --duration-fast: 200ms;
   --duration-menu: 320ms;
-  --duration-nav-active: 300ms;
   --duration-disclosure: 300ms;
   --duration-dialog: 220ms;
   --fast: var(--duration-fast) var(--ease-standard);
@@ -3005,79 +3004,30 @@ html[data-reading-mode="dark"] .editorial-ridge {
     transition-property: none;
   }
 
-  @view-transition {
-    navigation: auto;
-  }
-
-  .site-header {
-    view-transition-name: site-header;
-  }
-
   ::view-transition {
-    background: var(--surface-content);
     pointer-events: none;
   }
 
-  ::view-transition-group(root),
-  ::view-transition-group(site-header),
-  ::view-transition-group(site-menu) {
+  ::view-transition-group(root) {
     animation: none;
   }
 
   ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-old(site-menu) {
+  ::view-transition-new(root) {
     mix-blend-mode: normal;
   }
 
-  ::view-transition-old(root),
-  ::view-transition-old(site-menu) {
-    animation: page-motion-out 220ms ease-in forwards;
+  /* The outgoing viewport stays opaque beneath the incoming viewport.
+     The header, hero and open menu dissolve together without exposing the canvas. */
+  ::view-transition-old(root) {
+    animation: none;
   }
 
   ::view-transition-new(root) {
-    opacity: 0;
-    animation: page-motion-in 600ms var(--ease-premium) 220ms forwards;
+    animation: page-crossfade 850ms cubic-bezier(.45, 0, .25, 1) both;
   }
 
-  ::view-transition-old(site-header) {
-    animation: navigation-out var(--duration-nav-active) var(--ease-standard) 220ms both;
-    mix-blend-mode: plus-lighter;
-  }
-
-  ::view-transition-new(site-header) {
-    animation: navigation-in var(--duration-nav-active) var(--ease-standard) 220ms both;
-    mix-blend-mode: plus-lighter;
-  }
-
-  @media (max-width: 1024px) {
-    html:active-view-transition .nav-links.menu-departing {
-      view-transition-name: site-menu;
-    }
-
-    /* Keep the page covered during the menu's outgoing fade. */
-    html:active-view-transition .menu-open:has(.menu-departing)
-      :is(main, .site-footer, .scroll-progress, .back-to-top) {
-      visibility: hidden;
-    }
-  }
-
-  @keyframes page-motion-out {
-    from { opacity: 1; transform: translateY(0); }
-    to { opacity: 0; transform: translateY(-5px); }
-  }
-
-  @keyframes page-motion-in {
-    from { opacity: 0; transform: translateY(var(--page-enter-offset, 12px)); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes navigation-out {
-    from { opacity: 1; }
-    to { opacity: 0; }
-  }
-
-  @keyframes navigation-in {
+  @keyframes page-crossfade {
     from { opacity: 0; }
     to { opacity: 1; }
   }

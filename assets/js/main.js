@@ -33,7 +33,6 @@
     navLinks.classList.toggle("close-immediately", closeImmediately);
     menuButton.classList.toggle("close-immediately", closeImmediately);
     navLinks.classList.toggle("open", open);
-    if (!open) navLinks.classList.remove("menu-departing");
     navLinks.inert = !open && mobileMenuQuery.matches;
     navLinks.setAttribute("aria-hidden", String(!open && mobileMenuQuery.matches));
     menuButton.setAttribute("aria-expanded", String(open));
@@ -124,13 +123,7 @@
     if (!mobileMenuQuery.matches) return;
     if (menuDestination && navLinks.classList.contains("open") &&
         event.activation?.entry?.url === menuDestination.href) {
-      // Capture the menu as the outgoing surface while retaining the scroll lock.
-      if (event.viewTransition) {
-        navLinks.classList.add("menu-departing");
-        // Match the incoming control in the header snapshots so its labels do not overlap.
-        menuButton.classList.add("close-immediately");
-        menuButton.setAttribute("aria-expanded", "false");
-      }
+      // Keep the open menu in the outgoing viewport snapshot through navigation.
       return;
     }
     setMenuState(false, { immediate: true });
