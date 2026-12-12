@@ -101,7 +101,7 @@
 /* Standalone abstract artwork for the single-record edition. */
 .page-awards .recognition-art {
   --art-forest: var(--forest-900);
-  --art-burgundy: var(--burgundy-800);
+  --art-burgundy: var(--burgundy);
   position: relative;
   display: none;
   grid-column: 9 / -1;
@@ -113,7 +113,7 @@
 
 html[data-reading-mode="dark"] .page-awards .recognition-art {
   --art-forest: #718c7a;
-  --art-burgundy: color-mix(in srgb, var(--burgundy-800) 69%, var(--accent-on-dark));
+  --art-burgundy: color-mix(in srgb, var(--burgundy) 69%, var(--accent-on-dark));
 }
 
 .page-awards .recognition-grid:has(#awards:not([hidden]) > .award-record:only-child) .recognition-art {

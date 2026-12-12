@@ -4,6 +4,89 @@ window.SITE_CONTENT = {
     "needs-review": "გადასამოწმებელია",
     "placeholder": "სამუშაო ჩანაწერი"
   },
+  "literary": {
+    "authors": {
+      "byron": {
+        "ka": "ლორდ ბაირონი",
+        "en": "Lord Byron"
+      },
+      "blok": {
+        "ka": "ალექსანდრე ბლოკი",
+        "en": "Alexander Blok"
+      },
+      "mayakovsky": {
+        "ka": "ვლადიმერ მაიაკოვსკი",
+        "en": "Vladimir Mayakovsky"
+      },
+      "shinkuba": {
+        "ka": "ბაგრატ შინკუბა",
+        "en": "Bagrat Shinkuba"
+      },
+      "uspensky": {
+        "ka": "ვლადიმერ უსპენსკი",
+        "en": "Vladimir Uspensky"
+      },
+      "goryukhina": {
+        "ka": "ელვირა გორიუხინა",
+        "en": "Elvira Goryukhina"
+      }
+    },
+    "volumes": [
+      {
+        "id": "i",
+        "number": "I",
+        "category": "verse"
+      },
+      {
+        "id": "ii",
+        "number": "II",
+        "category": "verse"
+      },
+      {
+        "id": "iii",
+        "number": "III",
+        "category": "novel-and-translation",
+        "book": "tsdomilta-dgesastsauli",
+        "translation": "byron-iii"
+      },
+      {
+        "id": "iv",
+        "number": "IV",
+        "category": "novel-and-translation",
+        "book": "samotkhis-sigije",
+        "translation": "byron-iv"
+      },
+      {
+        "id": "v",
+        "number": "V",
+        "category": "literary-writings"
+      }
+    ],
+    "poetryTranslations": [
+      {
+        "id": "byron-iii",
+        "author": "byron",
+        "volume": "iii"
+      },
+      {
+        "id": "byron-iv",
+        "author": "byron",
+        "volume": "iv"
+      },
+      {
+        "id": "blok",
+        "author": "blok"
+      },
+      {
+        "id": "mayakovsky",
+        "author": "mayakovsky"
+      },
+      {
+        "id": "shinkuba",
+        "author": "shinkuba"
+      }
+    ]
+  },
   "biography": [
     {
       "title": "დაბადება",
@@ -111,6 +194,9 @@ window.SITE_CONTENT = {
         "description": "The novel is included in Volume III and listed in the Georgian Biographical Dictionary.",
         "source": "Georgian Biographical Dictionary"
       },
+      "date": "1990",
+      "year": 1990,
+      "decade": "1990",
       "category": "პროზა",
       "type": "რომანი",
       "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
@@ -164,6 +250,9 @@ window.SITE_CONTENT = {
         "description": "A poetry collection with conflicting evidence about its publication year."
       },
       "publicationYearDisputed": true,
+      "date": "1976",
+      "year": 1976,
+      "decade": "1970",
       "category": "პოეზია",
       "type": "კრებული",
       "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
@@ -219,6 +308,9 @@ window.SITE_CONTENT = {
         "description": "Listed in the Georgian Biographical Dictionary. Edition details remain unconfirmed.",
         "source": "Georgian Biographical Dictionary"
       },
+      "date": "1984",
+      "year": 1984,
+      "decade": "1980",
       "category": "პოეზია",
       "type": "კრებული",
       "source": "საქართველოს ბიოგრაფიული ლექსიკონი",
@@ -287,6 +379,9 @@ window.SITE_CONTENT = {
         "description": "The Kutaisi Public Library catalogue documents a jubilee edition.",
         "source": "Kutaisi Public Library catalogue"
       },
+      "date": "2023",
+      "year": 2023,
+      "decade": "2020",
       "documentedEdition": {
         "year": 2003,
         "label": "საიუბილეო გამოცემა",
@@ -354,89 +449,6 @@ window.SITE_CONTENT = {
       "verification": "needs-review"
     }
   ],
-  "literary": {
-    "authors": {
-      "byron": {
-        "ka": "ლორდ ბაირონი",
-        "en": "Lord Byron"
-      },
-      "blok": {
-        "ka": "ალექსანდრე ბლოკი",
-        "en": "Alexander Blok"
-      },
-      "mayakovsky": {
-        "ka": "ვლადიმერ მაიაკოვსკი",
-        "en": "Vladimir Mayakovsky"
-      },
-      "shinkuba": {
-        "ka": "ბაგრატ შინკუბა",
-        "en": "Bagrat Shinkuba"
-      },
-      "uspensky": {
-        "ka": "ვლადიმერ უსპენსკი",
-        "en": "Vladimir Uspensky"
-      },
-      "goryukhina": {
-        "ka": "ელვირა გორიუხინა",
-        "en": "Elvira Goryukhina"
-      }
-    },
-    "volumes": [
-      {
-        "id": "i",
-        "number": "I",
-        "category": "verse"
-      },
-      {
-        "id": "ii",
-        "number": "II",
-        "category": "verse"
-      },
-      {
-        "id": "iii",
-        "number": "III",
-        "category": "novel-and-translation",
-        "book": "tsdomilta-dgesastsauli",
-        "translation": "byron-iii"
-      },
-      {
-        "id": "iv",
-        "number": "IV",
-        "category": "novel-and-translation",
-        "book": "samotkhis-sigije",
-        "translation": "byron-iv"
-      },
-      {
-        "id": "v",
-        "number": "V",
-        "category": "literary-writings"
-      }
-    ],
-    "poetryTranslations": [
-      {
-        "id": "byron-iii",
-        "author": "byron",
-        "volume": "iii"
-      },
-      {
-        "id": "byron-iv",
-        "author": "byron",
-        "volume": "iv"
-      },
-      {
-        "id": "blok",
-        "author": "blok"
-      },
-      {
-        "id": "mayakovsky",
-        "author": "mayakovsky"
-      },
-      {
-        "id": "shinkuba",
-        "author": "shinkuba"
-      }
-    ]
-  },
   "poems": [],
   "awards": [
     {

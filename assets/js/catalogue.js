@@ -15,6 +15,17 @@ const { local, works: catalogueBooks, categories, volumeLabel, bookId, volumeId,
   targetId, revealTarget, renderVolumes } = window.Literary;
 renderVolumes(document.querySelector("#collected-volumes"));
 const { create: createBookCover, documentedYear } = window.BookCovers;
+const seenCovers = new Set();
+const catalogueCoverObserver = typeof window.IntersectionObserver === "function"
+  ? new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      seenCovers.add(target.dataset.bookId);
+      target.setAttribute("data-cover-seen", "");
+      observer.unobserve(target);
+    }
+  }, { threshold: .16 })
+  : null;
 const hasBibliographicDetail = (value) => typeof value === "string" && Boolean(value.trim()) &&
   value !== t("ცნობები დასაზუსტებელია");
 const catalogueDecade = (book) => {
@@ -72,6 +83,7 @@ const renderCatalogue = () => {
 
   status.textContent = count(books.length, "ნაპოვნია {count} წიგნი", "book", "books");
   emptyState.hidden = books.length > 0;
+  catalogueCoverObserver?.disconnect();
   catalogueRoot.innerHTML = books
     .map((book) => {
       const source = sourceUrl(book.sourceUrl);
@@ -95,7 +107,9 @@ const renderCatalogue = () => {
               <dl>
                 ${!hasKnownYear ? `<div><dt>${local("გამოცემის თარიღი", "Publication date")}</dt><dd>${escapeHtml(year)}</dd></div>` : ""}
                 ${book.editionNote ? `<div><dt>${local("გამოცემის თარიღი", "Publication date")}</dt><dd>${escapeHtml(book.editionNote[language])}</dd></div>` : ""}
-                ${book.ownerSupplied ? `<div><dt>${local("ცნობების სტატუსი", "Editorial status")}</dt><dd>${verificationBadge(book.verification)} <span>${local("ახალი ცნობები მოწოდებულია ავტორისგან.", "New information was supplied by the author.")}</span></dd></div>` : `<div><dt>${local("სტატუსი", "Status")}</dt><dd>${verificationBadge(book.verification)}</dd></div>`}
+                <div><dt>${local("ცნობების სტატუსი", "Editorial status")}</dt><dd>${verificationBadge(book.verification)}
+                  ${book.ownerSupplied ? `<span>${local("ცნობები მოწოდებულია ავტორისგან.", "Information supplied by the author.")}</span>` : ""}
+                </dd></div>
                 ${language === "en" && book.originalTitle && book.originalTitle !== book.title
                   ? `<div><dt>Original Georgian title</dt><dd lang="ka">${escapeHtml(book.originalTitle)}</dd></div>` : ""}
                 <div><dt>${t("გამომცემლობა")}</dt><dd>${escapeHtml(book.documentedEdition?.publisher || book.publisher || t("გამომცემლობა დასაზუსტებელია"))}</dd></div>
@@ -106,13 +120,7 @@ const renderCatalogue = () => {
                   : escapeHtml(book.source || t("წყარო დასაზუსტებელია"))}</dd></div>
                 ${references.map((reference) => `<div><dt>${local("დამატებითი წყარო", "Additional source")}</dt><dd>${reference}</dd></div>`).join("")}
               </dl>
-              <div class="record-actions">
-                ${
-                  pdf
-                    ? `<a class="button" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">${t("PDF-ის ნახვა ↗")}</a>`
-                    : `<p class="notice">${t("PDF ჯერ არ არის ხელმისაწვდომი.")}</p>`
-                }
-              </div>
+              ${pdf ? `<div class="record-actions"><a class="button" href="${escapeHtml(pdf)}" target="_blank" rel="noopener noreferrer">${t("PDF-ის ნახვა ↗")}</a></div>` : ""}
             </details>
       `;
       return `
@@ -133,7 +141,12 @@ const renderCatalogue = () => {
     .join("");
 
   books.forEach((book, index) => {
-    catalogueRoot.children[index].prepend(createBookCover(book, { onPreview: openCoverPreview }));
+    const cover = createBookCover(book, { onPreview: openCoverPreview });
+    catalogueRoot.children[index].prepend(cover);
+    if (catalogueCoverObserver && !seenCovers.has(book.id)) {
+      cover.style.setProperty("--catalogue-cover-delay", `${index % 4 * 75}ms`);
+      catalogueCoverObserver.observe(cover);
+    }
   });
 };
 

@@ -82,7 +82,7 @@
   </script>
   <link rel="preload" href="../assets/fonts/noto-serif-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/noto-sans-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="../assets/images/favicon.svg">
+  <link rel="icon" href="../assets/images/favicon.svg?v=20261210-muted-burgundy">
   <script>
     {
       const root = document.documentElement;
@@ -95,12 +95,12 @@
     }
   </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261206-interaction-v111">
-  <link rel="stylesheet" href="../assets/css/biography-editorial.css?v=20261205-tight-crop">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212-release-a11y">
+  <link rel="stylesheet" href="../assets/css/biography-editorial.css?v=20261210-hero-portrait">
   <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-internal-review">
   <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-internal-review">
   <link rel="expect" href="#site-shell-ready" blocking="render">
-  <script defer src="../assets/js/localization.js?v=20261205-final-copy"></script>
+  <script defer src="../assets/js/localization.js?v=20261211-editorial-notes"></script>
   <script defer src="../assets/js/main.js?v=20261205-unified-header"></script>
 </head>
 <body class="page-shell page-biography">
@@ -165,13 +165,13 @@
           <picture>
             <source type="image/webp"
                     srcset="../assets/images/author-portrait-sofa-320.webp 320w, ../assets/images/author-portrait-sofa-480.webp 480w, ../assets/images/author-portrait-sofa-640.webp 640w, ../assets/images/author-portrait-sofa-768.webp 768w, ../assets/images/author-portrait-sofa-960.webp 960w, ../assets/images/author-portrait-sofa-1280.webp 1280w, ../assets/images/author-portrait-sofa-1440.webp 1440w"
-                    sizes="(max-width: 700px) min(480px, calc(100vw - clamp(32px, 10vw, 56px))), (max-width: 900px) calc(38.33vw - 10px), (min-width: 1025px) min(440px, calc(38.33vw - 12px)), calc(30.67vw - 11px)">
+                    sizes="(max-width: 700px) min(64vw, 220px), clamp(190px, 24vw, 260px)">
             <img src="../assets/images/author-portrait-sofa-640.jpg"
                  srcset="../assets/images/author-portrait-sofa-640.jpg 640w, ../assets/images/author-portrait-sofa-1440.jpg 1440w"
-                 sizes="(max-width: 700px) min(480px, calc(100vw - clamp(32px, 10vw, 56px))), (max-width: 900px) calc(38.33vw - 10px), (min-width: 1025px) min(440px, calc(38.33vw - 12px)), calc(30.67vw - 11px)"
-                 fetchpriority="high" alt="ავთანდილ ყურაშვილის პორტრეტი" width="1440" height="1438">
+                 sizes="(max-width: 700px) min(64vw, 220px), clamp(190px, 24vw, 260px)"
+                 decoding="async" alt="ავთანდილ ყურაშვილის პორტრეტი" width="1440" height="1438">
           </picture>
-          <figcaption class="biography-caption"><span>პორტრეტი</span> ფოტო — თათია გოლეთიანი</figcaption>
+          <figcaption class="biography-caption">ფოტო — თათია გოლეთიანი</figcaption>
         </figure>
       </div>
     </div>
@@ -181,7 +181,6 @@
         <header class="biography-timeline-header biography-grid">
           <div class="biography-timeline-intro">
             <h2 id="timeline-heading" class="editorial-section-heading">ქრონოლოგია</h2>
-            <div class="notice"><strong>სარედაქციო შენიშვნა:</strong> გადასამოწმებელი ცნობები მონიშნულია.</div>
           </div>
           <div class="timeline-toolbar">
             <p id="timeline-filter-label">ქრონოლოგიის თემები</p>
@@ -254,16 +253,17 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>ლიტერატურული არქივი · © <span data-current-year></span></p>
-          <p>მასალების წყაროები და გამოქვეყნების უფლებები ეტაპობრივად მოწმდება.</p>
+          <p><a href="books.html#editorial-notes">სარედაქციო შენიშვნები</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="ზემოთ დაბრუნება" title="ზემოთ დაბრუნება"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
-  <script defer src="../assets/js/content-security.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/content-security.js?v=20261211-editorial-details"></script>
   <script defer src="../data/content.js?v=20261205-final-copy"></script>
-  <script defer src="../assets/js/biography.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/biography.js?v=20261211-editorial-notes"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/editorial-motion.js?v=20261212-pause"></script>
 </body>
 </html>

@@ -239,7 +239,7 @@
   </script>
   <link rel="preload" href="../assets/fonts/noto-serif-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/noto-sans-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="../assets/images/favicon.svg">
+  <link rel="icon" href="../assets/images/favicon.svg?v=20261210-muted-burgundy">
   <script>
     {
       const root = document.documentElement;
@@ -252,13 +252,13 @@
     }
   </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261206-interaction-v111">
-  <link rel="stylesheet" href="../assets/css/books-editorial.css?v=20261206-literary-final">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212-release-a11y">
+  <link rel="stylesheet" href="../assets/css/books-editorial.css?v=20261211-book-motion">
   <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-internal-review">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-internal-review">
-  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261206-literary-final">
+  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261210-cover-refinement">
+  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261210-quiet-edition">
   <link rel="expect" href="#site-shell-ready" blocking="render">
-  <script defer src="../assets/js/localization.js?v=20261205-final-copy"></script>
+  <script defer src="../assets/js/localization.js?v=20261211-editorial-notes"></script>
   <script defer src="../assets/js/main.js?v=20261205-unified-header"></script>
 </head>
 <body class="page-shell page-books">
@@ -310,7 +310,6 @@
 
     <section class="page-content catalogue-section">
       <div class="container">
-        <div class="notice">ათწლეულის ფილტრი ეყრდნობა დოკუმენტირებულ ან ავტორის მიერ მოწოდებულ წელს. თარიღების სტატუსი მითითებულია ჩანაწერებში.</div>
         <p class="literary-related"><a class="collection-jump" href="#collected-works">ხუთტომეულის სარჩევი ↓</a></p>
         <form id="catalogue-controls" class="filter-fields" role="search">
           <label>
@@ -379,6 +378,12 @@
             </ol>
           </noscript>
         </section>
+        <aside class="notice" id="editorial-notes" tabindex="-1" aria-labelledby="editorial-notes-label">
+          <strong id="editorial-notes-label">სარედაქციო შენიშვნები</strong>
+          <p>წიგნებისა და სტატიების სათაურების ინგლისური თარგმანები პირობითია.</p>
+          <p>ათწლეულის ფილტრი ეყრდნობა დოკუმენტირებულ ან ავტორის მიერ მოწოდებულ წლებს. თარიღები, წყაროები და ხელმისაწვდომი PDF ფაილები მითითებულია ბიბლიოგრაფიულ ცნობებში.</p>
+          <p>ზოგიერთი წყაროს შესახებ ცნობები და გამოქვეყნების უფლებები ჯერ დასადასტურებელია.</p>
+        </aside>
       </div>
     </section>
   </main>
@@ -431,17 +436,18 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>ლიტერატურული არქივი · © <span data-current-year></span></p>
-          <p>მასალების წყაროები და გამოქვეყნების უფლებები ეტაპობრივად მოწმდება.</p>
+          <p><a href="books.html#editorial-notes">სარედაქციო შენიშვნები</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="ზემოთ დაბრუნება" title="ზემოთ დაბრუნება"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
-  <script defer src="../assets/js/content-security.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/content-security.js?v=20261211-editorial-details"></script>
   <script defer src="../data/content.js?v=20261206-literary-v11"></script>
   <script defer src="../assets/js/book-cover.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/literary.js?v=20261206-literary-final"></script>
-  <script defer src="../assets/js/catalogue.js?v=20261206-literary-final"></script>
+  <script defer src="../assets/js/literary.js?v=20261211-editorial-anchor"></script>
+  <script defer src="../assets/js/catalogue.js?v=20261211-book-motion"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261206-literary-v11"></script>
+  <script defer src="../assets/js/editorial-motion.js?v=20261212-pause"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 const { t, count, record, lower, fieldLabel } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, editorialDetails } = window.ContentSecurity;
 const documentsRoot = document.querySelector("#documents");
 const archiveContent = window.SITE_CONTENT;
 const archiveSearch = document.querySelector("#archive-search");
@@ -57,9 +57,9 @@ const renderDocuments = () => {
             <h2>${escapeHtml(documentRecord.title)}</h2>
             ${documentRecord.description ? `<p>${escapeHtml(documentRecord.description)}</p>` : ""}
             <div class="record-source">
-              ${verificationBadge(documentRecord.verification)}
               <span>${t("წყარო:")} ${escapeHtml(documentRecord.source || t("წყარო დასაზუსტებელია"))}</span>
             </div>
+            ${editorialDetails(documentRecord)}
           </div>
           <div class="document-access">
             <p class="meta document-availability">${localPdf(documentRecord)

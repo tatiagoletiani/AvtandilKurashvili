@@ -5,6 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0ipsx3f8kbaA2rL6ytkVW6PcWYFebOLsrVgDcF8X/uY='; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
   <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title>Avtandil Kurashvili — Biography, Books and Poetry</title>
   <meta name="description" content="Explore Avtandil Kurashvili’s life and books, find his published poetry, and browse archival sources on his work.">
   <meta property="og:type" content="website">
@@ -60,9 +62,7 @@
   ]
 }
   </script>
-  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="../assets/images/favicon.svg">
+  <link rel="icon" href="../assets/images/favicon.svg?v=20261210-muted-burgundy">
   <script>
     {
       const root = document.documentElement;
@@ -75,15 +75,15 @@
     }
   </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261206-interaction-v111">
-  <link rel="stylesheet" href="../assets/css/home-editorial.css?v=20261205-responsive-qa">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212-release-a11y">
+  <link rel="stylesheet" href="../assets/css/home-editorial.css?v=20261212-release">
   <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-unified-header">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-hierarchy">
-  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261206-literary-final">
+  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261210-cover-refinement">
+  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261210-quiet-edition">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../data/content.en.js?v=20261205-final-copy"></script>
-  <script defer src="../assets/js/localization.js?v=20261205-final-copy"></script>
-  <script defer src="../assets/js/main.js?v=20261205-unified-header"></script>
+  <script defer src="../assets/js/localization.js?v=20261211-editorial-notes"></script>
+  <script defer src="../assets/js/main.js?v=20261210-hero-portrait"></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -122,9 +122,12 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-stage">
-        <div class="hero-copy">
+    <section class="mountain-hero" aria-labelledby="hero-title">
+      <img class="mountain-hero-image" src="../assets/images/hero-mountain-fog.jpg"
+           srcset="../assets/images/hero-mountain-fog-900.jpg 900w, ../assets/images/hero-mountain-fog.jpg 1536w"
+           sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="container mountain-hero-stage">
+        <div class="mountain-hero-copy">
           <p class="eyebrow">A Georgian literary archive</p>
           <h1 id="hero-title">Avtandil Kurashvili</h1>
           <p class="lead">Poet, fiction writer, translator and literary journal editor.</p>
@@ -133,32 +136,19 @@
             <a class="button secondary" href="biography.html">Read the biography</a>
           </div>
         </div>
-        <figure class="hero-portrait">
-          <div class="hero-image-wrap">
-            <picture>
-              <source media="(min-width: 1424px)" type="image/webp"
-                      srcset="../assets/images/author-portrait-sofa-768.webp 768w, ../assets/images/author-portrait-sofa-960.webp 960w, ../assets/images/author-portrait-sofa-1280.webp 1280w, ../assets/images/author-portrait-sofa-1440.webp 1440w"
-                      sizes="min(648px, calc(46vw - clamp(8px, 1vw, 16px)))">
-              <source type="image/webp"
-                      srcset="../assets/images/author-portrait-sofa-320.webp 320w, ../assets/images/author-portrait-sofa-480.webp 480w, ../assets/images/author-portrait-sofa-640.webp 640w, ../assets/images/author-portrait-sofa-768.webp 768w, ../assets/images/author-portrait-sofa-960.webp 960w, ../assets/images/author-portrait-sofa-1280.webp 1280w, ../assets/images/author-portrait-sofa-1440.webp 1440w"
-                      sizes="(max-width: 680px) calc(100vw - clamp(32px, 10vw, 56px)), (min-width: 1025px) min(648px, calc(46vw - clamp(8px, 1vw, 16px))), min(536px, calc(38.33vw - 10px))">
-              <img src="../assets/images/author-portrait-sofa-640.jpg"
-                   srcset="../assets/images/author-portrait-sofa-640.jpg 640w, ../assets/images/author-portrait-sofa-1440.jpg 1440w"
-                   sizes="(max-width: 680px) calc(100vw - clamp(32px, 10vw, 56px)), (min-width: 1025px) min(648px, calc(46vw - clamp(8px, 1vw, 16px))), min(536px, calc(38.33vw - 10px))"
-                   fetchpriority="high" alt="Portrait of Avtandil Kurashvili" width="1440" height="1438">
-            </picture>
-          </div>
-          <figcaption><span>Portrait</span> Photograph by Tatia Goletiani</figcaption>
-        </figure>
+        <a class="mountain-hero-next" href="#books-heading">Selected works<span aria-hidden="true"></span></a>
+        <button class="hero-motion-toggle" type="button" aria-pressed="false" aria-label="Pause mountain, fog and mountain-line motion" title="Pause mountain, fog and mountain-line motion" data-resume-title="Resume mountain, fog and mountain-line motion" hidden>
+          <span class="motion-pause" aria-hidden="true"></span><span class="motion-play" aria-hidden="true"></span>
+        </button>
       </div>
     </section>
 
+    <span id="site-shell-ready" hidden></span>
     <section class="works-section" aria-labelledby="books-heading">
       <div class="container">
         <header class="works-heading">
           <div class="section-rail"><p>Books</p></div>
-          <h2 id="books-heading">Selected works</h2>
-          <p class="notice">English titles are provisional translations.</p>
+          <h2 id="books-heading" tabindex="-1">Selected works</h2>
         </header>
         <div class="book-catalogue curated-works">
           <article class="editorial-record book-entry reveal" data-featured-book="tsdomilta-dgesastsauli">
@@ -174,7 +164,12 @@
             <div class="book-entry-copy"><p class="meta">Collected works · I–V</p><h3><a href="books.html#collected-works">Five-Volume Collected Works</a></h3></div>
           </article>
         </div>
-        <div class="works-action"><a class="button" href="books.html">Full catalogue</a></div>
+        <div class="works-action">
+          <a class="button" href="books.html">Full catalogue</a>
+          <button class="control-button featured-motion-toggle" type="button" aria-pressed="false" aria-label="Pause floating covers" title="Pause floating covers" data-resume-title="Resume floating covers" hidden>
+            <span class="motion-pause" aria-hidden="true"></span><span class="motion-play" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -183,14 +178,16 @@
         <header>
           <div class="section-rail"><p>Timeline</p></div>
           <h2 id="timeline-preview-heading">Life in milestones</h2>
-          <p id="timeline-preview-verification" class="notice" data-label="Timeline records" hidden></p>
           <a class="text-action" href="biography.html">Full timeline</a>
+          <details id="timeline-preview-verification" class="editorial-details" hidden>
+            <summary>About these dates</summary>
+            <p class="meta" data-label="Timeline records"></p>
+          </details>
         </header>
         <div id="home-timeline-preview" class="home-timeline-preview"></div>
       </div>
     </section>
   </main>
-  <span id="site-shell-ready" hidden></span>
 
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -233,17 +230,18 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>Literary archive · © <span data-current-year></span></p>
-          <p>Source details and publication rights are being reviewed.</p>
+          <p><a href="books.html#editorial-notes">Editorial notes</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
-  <script defer src="../assets/js/content-security.js?v=20261204-bilingual"></script>
+  <script defer src="../assets/js/content-security.js?v=20261211-editorial-details"></script>
   <script defer src="../data/content.js?v=20261206-literary-v11"></script>
   <script defer src="../assets/js/book-cover.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/home.js?v=20261205-hierarchy"></script>
+  <script defer src="../assets/js/home.js?v=20261212-pause"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261206-literary-v11"></script>
+  <script defer src="../assets/js/editorial-motion.js?v=20261212-pause"></script>
 </body>
 </html>

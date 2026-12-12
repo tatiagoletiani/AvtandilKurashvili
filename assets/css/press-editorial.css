@@ -14,13 +14,6 @@
   align-self: start;
 }
 
-.page-press .press-tools > .notice {
-  max-width: 42ch;
-  margin: 0 0 var(--space-lg);
-  padding-inline-start: var(--space-md);
-  line-height: var(--leading-body);
-}
-
 .page-press .press-filters {
   display: grid;
   max-width: 16rem;

@@ -2,7 +2,7 @@ html[lang="en"] {
   --type-display: clamp(2.4rem, 5.2vw, 5rem);
 }
 
-html[lang="en"] :is(.hero h1, .book-cover-title) {
+html[lang="en"] .hero h1 {
   text-wrap: balance;
 }
 
@@ -17,15 +17,6 @@ html[lang="en"] .book-cover-title {
   font-size: var(--type-meta);
 }
 
-
-/* English concept covers share a title baseline beneath the geometric rule. */
-html[lang="en"] .book-cover-title {
-  position: absolute;
-  grid-row: auto;
-  inset: 61% 12% auto;
-  font-size: clamp(11px, 8.5cqi, 26px);
-  line-height: 1.13;
-}
 
 html[lang="en"] .page-books .catalogue-record-main h2 {
   margin-block: 4px 2px;

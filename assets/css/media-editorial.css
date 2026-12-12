@@ -15,16 +15,8 @@
   margin-bottom: var(--space-sm);
 }
 
-.page-media .media-tools > .notice {
-  grid-column: 1 / 4;
-  max-width: 42ch;
-  margin: 0;
-  padding-inline-start: var(--space-md);
-  line-height: var(--leading-body);
-}
-
 .page-media .media-controls {
-  grid-column: 5 / -1;
+  grid-column: 1 / -1;
   min-width: 0;
 }
 
@@ -214,12 +206,6 @@
 
   .page-media .media-open:hover img {
     transform: scale(1.012);
-  }
-}
-
-@media (max-width: 900px) {
-  .page-media :is(.media-tools > .notice, .media-controls) {
-    grid-column: 1 / -1;
   }
 }
 

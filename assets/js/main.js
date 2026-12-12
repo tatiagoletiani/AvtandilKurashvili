@@ -8,6 +8,7 @@
   const root = document.documentElement;
   const body = document.body;
   const siteHeader = document.querySelector(".site-header");
+  const mountainHero = document.querySelector(".mountain-hero");
   const navLinks = siteHeader.querySelector("#primary-nav");
   const menuButton = siteHeader.querySelector(".menu-button");
   const readingModeButton = siteHeader.querySelector(".reading-mode-toggle");
@@ -191,6 +192,10 @@
 
   const syncScrollState = () => {
     scrollFrame = 0;
+    if (mountainHero) {
+      const headerEdge = siteHeader.getBoundingClientRect().bottom;
+      siteHeader.toggleAttribute("data-past-hero", mountainHero.getBoundingClientRect().bottom <= headerEdge);
+    }
     const scrollY = window.scrollY;
     const scrollable = scrollY > 0 ? root.scrollHeight - window.innerHeight : 0;
     const ratio = scrollable > 0 ? Math.min(scrollY / scrollable, 1) : 0;
@@ -207,6 +212,7 @@
   syncScrollState();
   window.addEventListener("scroll", requestScrollSync, { passive: true });
   window.addEventListener("resize", requestScrollSync, { passive: true });
+  if (mountainHero) window.addEventListener("pageshow", requestScrollSync);
   backToTop?.addEventListener("click", (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

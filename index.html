@@ -5,6 +5,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0ipsx3f8kbaA2rL6ytkVW6PcWYFebOLsrVgDcF8X/uY='; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
   <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preload" href="assets/fonts/noto-serif-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-serif-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title>ავთანდილ ყურაშვილი — ბიოგრაფია, წიგნები და ლექსები</title>
   <meta name="description" content="გაეცანით ავთანდილ ყურაშვილის ბიოგრაფიასა და წიგნებს, იპოვეთ გამოქვეყნებული ლექსების ბმულები და ნახეთ მისი ცხოვრებისა და შემოქმედების საარქივო მასალები.">
   <meta property="og:type" content="website">
@@ -60,9 +64,7 @@
     ]
   }
   </script>
-  <link rel="preload" href="assets/fonts/noto-serif-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/noto-sans-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="icon" href="assets/images/favicon.svg?v=20261210-muted-burgundy">
   <script>
     {
       const root = document.documentElement;
@@ -75,14 +77,14 @@
     }
   </script>
   <script defer src="assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261206-interaction-v111">
-  <link rel="stylesheet" href="assets/css/home-editorial.css?v=20261205-responsive-qa">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261212-release-a11y">
+  <link rel="stylesheet" href="assets/css/home-editorial.css?v=20261212-release">
   <link rel="stylesheet" media="(max-width: 1024px)" href="assets/css/mobile-editorial.css?v=20261205-unified-header">
-  <link rel="stylesheet" href="assets/css/bilingual.css?v=20261205-hierarchy">
-  <link rel="stylesheet" href="assets/css/literary-editorial.css?v=20261206-literary-final">
+  <link rel="stylesheet" href="assets/css/bilingual.css?v=20261210-cover-refinement">
+  <link rel="stylesheet" href="assets/css/literary-editorial.css?v=20261210-quiet-edition">
   <link rel="expect" href="#site-shell-ready" blocking="render">
-  <script defer src="assets/js/localization.js?v=20261205-final-copy"></script>
-  <script defer src="assets/js/main.js?v=20261205-unified-header"></script>
+  <script defer src="assets/js/localization.js?v=20261211-editorial-notes"></script>
+  <script defer src="assets/js/main.js?v=20261210-hero-portrait"></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">მთავარ შინაარსზე გადასვლა</a>
@@ -121,9 +123,12 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-stage">
-        <div class="hero-copy">
+    <section class="mountain-hero" aria-labelledby="hero-title">
+      <img class="mountain-hero-image" src="assets/images/hero-mountain-fog.jpg"
+           srcset="assets/images/hero-mountain-fog-900.jpg 900w, assets/images/hero-mountain-fog.jpg 1536w"
+           sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="container mountain-hero-stage">
+        <div class="mountain-hero-copy">
           <p class="eyebrow">ქართული ლიტერატურის ციფრული არქივი</p>
           <h1 id="hero-title">ავთანდილ ყურაშვილი</h1>
           <p class="lead">პოეტი, პროზაიკოსი, მთარგმნელი და ლიტერატურული გამოცემის რედაქტორი.</p>
@@ -132,32 +137,19 @@
             <a class="button secondary" href="pages/biography.html">ბიოგრაფიის ნახვა</a>
           </div>
         </div>
-        <figure class="hero-portrait">
-          <div class="hero-image-wrap">
-            <picture>
-              <source media="(min-width: 1424px)" type="image/webp"
-                      srcset="assets/images/author-portrait-sofa-768.webp 768w, assets/images/author-portrait-sofa-960.webp 960w, assets/images/author-portrait-sofa-1280.webp 1280w, assets/images/author-portrait-sofa-1440.webp 1440w"
-                      sizes="min(648px, calc(46vw - clamp(8px, 1vw, 16px)))">
-              <source type="image/webp"
-                      srcset="assets/images/author-portrait-sofa-320.webp 320w, assets/images/author-portrait-sofa-480.webp 480w, assets/images/author-portrait-sofa-640.webp 640w, assets/images/author-portrait-sofa-768.webp 768w, assets/images/author-portrait-sofa-960.webp 960w, assets/images/author-portrait-sofa-1280.webp 1280w, assets/images/author-portrait-sofa-1440.webp 1440w"
-                      sizes="(max-width: 680px) calc(100vw - clamp(32px, 10vw, 56px)), (min-width: 1025px) min(648px, calc(46vw - clamp(8px, 1vw, 16px))), min(536px, calc(38.33vw - 10px))">
-              <img src="assets/images/author-portrait-sofa-640.jpg"
-                   srcset="assets/images/author-portrait-sofa-640.jpg 640w, assets/images/author-portrait-sofa-1440.jpg 1440w"
-                   sizes="(max-width: 680px) calc(100vw - clamp(32px, 10vw, 56px)), (min-width: 1025px) min(648px, calc(46vw - clamp(8px, 1vw, 16px))), min(536px, calc(38.33vw - 10px))"
-                   fetchpriority="high" alt="ავთანდილ ყურაშვილის პორტრეტი" width="1440" height="1438">
-            </picture>
-          </div>
-          <figcaption><span>პორტრეტი</span> ფოტო — თათია გოლეთიანი</figcaption>
-        </figure>
+        <a class="mountain-hero-next" href="#books-heading">რჩეული ნაწარმოებები<span aria-hidden="true"></span></a>
+        <button class="hero-motion-toggle" type="button" aria-pressed="false" aria-label="მთების, ნისლისა და მთის ხაზების მოძრაობის შეჩერება" title="მთების, ნისლისა და მთის ხაზების მოძრაობის შეჩერება" data-resume-title="მთების, ნისლისა და მთის ხაზების მოძრაობის გაგრძელება" hidden>
+          <span class="motion-pause" aria-hidden="true"></span><span class="motion-play" aria-hidden="true"></span>
+        </button>
       </div>
     </section>
 
+    <span id="site-shell-ready" hidden></span>
     <section class="works-section" aria-labelledby="books-heading">
       <div class="container">
         <header class="works-heading">
           <div class="section-rail"><p>წიგნები</p></div>
-          <h2 id="books-heading">რჩეული ნაწარმოებები</h2>
-          <p class="notice">ხუთტომეულის განახლებული ცნობები მოწოდებულია ავტორისგან.</p>
+          <h2 id="books-heading" tabindex="-1">რჩეული ნაწარმოებები</h2>
         </header>
         <div class="book-catalogue curated-works">
           <article class="editorial-record book-entry reveal" data-featured-book="tsdomilta-dgesastsauli">
@@ -173,7 +165,12 @@
             <div class="book-entry-copy"><p class="meta">თხზულებათა კრებული · I–V</p><h3><a href="pages/books.html#collected-works">ხუთტომეული</a></h3></div>
           </article>
         </div>
-        <div class="works-action"><a class="button" href="pages/books.html">სრული კატალოგი</a></div>
+        <div class="works-action">
+          <a class="button" href="pages/books.html">სრული კატალოგი</a>
+          <button class="control-button featured-motion-toggle" type="button" aria-pressed="false" aria-label="წიგნების მოძრაობის შეჩერება" title="წიგნების მოძრაობის შეჩერება" data-resume-title="წიგნების მოძრაობის გაგრძელება" hidden>
+            <span class="motion-pause" aria-hidden="true"></span><span class="motion-play" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -182,14 +179,16 @@
         <header>
           <div class="section-rail"><p>ქრონოლოგია</p></div>
           <h2 id="timeline-preview-heading">ცხოვრების ეტაპები</h2>
-          <p id="timeline-preview-verification" class="notice" data-label="ჩანაწერების სტატუსი" hidden></p>
           <a class="text-action" href="pages/biography.html">სრული ქრონოლოგია</a>
+          <details id="timeline-preview-verification" class="editorial-details" hidden>
+            <summary>თარიღების შესახებ</summary>
+            <p class="meta" data-label="ჩანაწერების სტატუსი"></p>
+          </details>
         </header>
         <div id="home-timeline-preview" class="home-timeline-preview"></div>
       </div>
     </section>
   </main>
-  <span id="site-shell-ready" hidden></span>
 
   <footer class="site-footer">
     <div class="container footer-grid">
@@ -232,17 +231,18 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>ლიტერატურული არქივი · © <span data-current-year></span></p>
-          <p>მასალების წყაროები და გამოქვეყნების უფლებები ეტაპობრივად მოწმდება.</p>
+          <p><a href="pages/books.html#editorial-notes">სარედაქციო შენიშვნები</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="ზემოთ დაბრუნება" title="ზემოთ დაბრუნება"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
-  <script defer src="assets/js/content-security.js?v=20261204-bilingual"></script>
+  <script defer src="assets/js/content-security.js?v=20261211-editorial-details"></script>
   <script defer src="data/content.js?v=20261206-literary-v11"></script>
   <script defer src="assets/js/book-cover.js?v=20261206-literary-v11"></script>
-  <script defer src="assets/js/home.js?v=20261205-hierarchy"></script>
+  <script defer src="assets/js/home.js?v=20261212-pause"></script>
   <script defer src="assets/js/language-navigation.js?v=20261206-literary-v11"></script>
+  <script defer src="assets/js/editorial-motion.js?v=20261212-pause"></script>
 </body>
 </html>

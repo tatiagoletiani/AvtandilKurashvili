@@ -16,6 +16,7 @@ const renderTimeline = (category = "all") => {
   timelineRoot.innerHTML = entries
     .map((entry, index) => {
       const description = entry.description?.trim();
+      const hasDetails = Boolean(description) || entry.verification === "needs-review";
       const url = sourceUrl(entry.sourceUrl);
       const detailId = `timeline-detail-${index}`;
       const sourceId = `timeline-source-${index}`;
@@ -26,7 +27,7 @@ const renderTimeline = (category = "all") => {
             : `<span class="editorial-index timeline-date-unknown">${escapeHtml(entry.date || t("წელი დასაზუსტებელია"))}</span>`}
           <div>
             <p class="meta">${escapeHtml(entry.categoryLabel)}</p>
-            <h3>${description ? `
+            <h3>${hasDetails ? `
               <button
                 class="timeline-toggle"
                 type="button"
@@ -37,13 +38,16 @@ const renderTimeline = (category = "all") => {
                 <span class="timeline-indicator control-indicator" aria-hidden="true">+</span>
               </button>
             ` : escapeHtml(entry.title)}</h3>
-            ${description ? `
+            ${hasDetails ? `
               <div id="${detailId}" class="timeline-detail" inert>
-                <div class="timeline-detail-inner"><p>${escapeHtml(entry.description)}</p></div>
+                <div class="timeline-detail-inner">
+                  ${description ? `<p>${escapeHtml(description)}</p>` : ""}
+                  <p class="meta">${verificationBadge(entry.verification)}</p>
+                </div>
               </div>
             ` : ""}
             <div class="record-source timeline-record-meta">
-              ${verificationBadge(entry.verification)}
+              ${hasDetails ? "" : verificationBadge(entry.verification)}
               <div class="source-reference">
                 <span id="${sourceId}">${t("წყარო:")} ${escapeHtml(entry.source || t("წყარო დასაზუსტებელია"))}</span>
                 ${url

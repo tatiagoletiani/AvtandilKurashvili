@@ -46,7 +46,7 @@
   const targetId = () => location.hash.slice(1);
   const revealTarget = () => {
     const target = document.getElementById(targetId());
-    if (!target || !target.matches(".literary-disclosure, .literary-index, .catalogue-record")) return;
+    if (!target || !target.matches(".literary-disclosure, .literary-index, .catalogue-record, #editorial-notes")) return;
     const details = target.matches("details") ? target : target.querySelector(".record-details");
     if (details && !details.open) {
       const summary = details.querySelector("summary");
@@ -89,7 +89,7 @@
       } else {
         body = `<p class="meta">${categories["literary-writings"]}</p>${note(
           "ცალკეული წერილების სათაურები დასაზუსტებელია.",
-          "Individual essay titles are being catalogued.",
+          "Individual essay titles remain unconfirmed.",
         )}${link("#book-khuttomeuli", local("ხუთტომეულის ჩანაწერი კატალოგში", "Collected works catalogue record"))}`;
       }
       return disclosure(volumeId(volume.id), volumeLabel(volume.number), heading, body);
@@ -115,7 +115,7 @@
               <p>${local("ქართული თარგმანი — ავთანდილ ყურაშვილი.", "Georgian translation by Avtandil Kurashvili.")}</p>
               ${entry.volume
                 ? note("ლექსის სათაური დასაზუსტებელია.", "The poem title remains to be confirmed.") + link(`books.html#${volumeId(entry.volume)}`, volumeLabel(entry.volume))
-                : note("თარგმნილი ნაწარმოებების სათაურები დასაზუსტებელია.", "Individual translation titles are being catalogued.")}`);
+                : note("თარგმნილი ნაწარმოებების სათაურები დასაზუსტებელია.", "Individual translation titles remain unconfirmed.")}`);
           }
           return disclosure(poetryId(entry.id), "", entry.title, `
             <p>${escapeHtml(entry.description)}</p>${contentsNote}

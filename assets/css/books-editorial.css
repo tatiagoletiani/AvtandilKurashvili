@@ -28,7 +28,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  gap: var(--space-xl) var(--layout-gap);
+  gap: var(--space-lg) var(--layout-gap);
   padding-top: var(--space-lg);
 }
 
@@ -36,11 +36,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
+  inline-size: 100%;
+  max-inline-size: 17.5rem;
+  justify-self: center;
   padding-block: 0 var(--space-md);
 }
 
 .page-books .catalogue-record > .book-cover {
-  width: min(100%, 264px);
+  inline-size: min(100%, 210px);
 }
 
 .page-books .catalogue-record > .book-cover:not(:has(.book-cover-caption)) {
@@ -149,14 +152,36 @@
   overflow-wrap: anywhere;
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .page-books .cover-preview {
-    transition: transform var(--control-motion), outline-color var(--control-motion);
+@media (prefers-reduced-motion: no-preference) {
+  .page-books #catalogue .book-cover[data-cover-seen] {
+    animation: catalogue-cover-arrival 680ms var(--ease-premium) var(--catalogue-cover-delay) both;
   }
 
-  .page-books .cover-preview:hover {
-    transform: translateY(-2px);
+  .page-books #catalogue .cover-preview :is(.book-cover-face, .book-cover-image) {
+    transition: transform var(--cover-duration) var(--ease-premium),
+      box-shadow var(--cover-duration) var(--ease-premium);
   }
+
+  .page-books #catalogue .cover-preview:focus-visible :is(.book-cover-face, .book-cover-image) {
+    transform: translateY(-8px);
+    box-shadow: var(--cover-shadow-lifted);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .page-books #catalogue .cover-preview {
+    transition: outline-color var(--control-motion);
+  }
+
+  .page-books #catalogue .cover-preview:hover :is(.book-cover-face, .book-cover-image) {
+    transform: translateY(-8px);
+    box-shadow: var(--cover-shadow-lifted);
+  }
+}
+
+@keyframes catalogue-cover-arrival {
+  from { opacity: .68; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (max-width: 1279px) {
@@ -237,9 +262,5 @@
 @media (max-width: 374px) {
   .page-books :is(.interactive-catalogue, #catalogue-controls) {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-books .catalogue-record > .book-cover {
-    width: min(100%, 224px);
   }
 }
