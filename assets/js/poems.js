@@ -1,5 +1,5 @@
 const { t, record } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, sourceUrl } = window.ContentSecurity;
 const poemList = document.querySelector("#poem-list");
 const reader = document.querySelector("#poetry-reader");
 const readerTitle = document.querySelector("#poetry-reader-title");
@@ -12,7 +12,6 @@ const publishedPoems = poetryContent.poems.map(record).filter((poem) =>
     typeof poem.text === "string" && poem.text.trim(),
 );
 poemList.hidden = publishedPoems.length === 0;
-document.querySelector("#poems-availability").hidden = publishedPoems.length > 0;
 document.querySelector("#reader-previous").disabled = publishedPoems.length < 2;
 document.querySelector("#reader-next").disabled = publishedPoems.length < 2;
 let readerIndex = 0;
@@ -26,7 +25,6 @@ poemList.innerHTML = publishedPoems
           ${poem.date || poem.publication ? `<p class="meta">${[poem.date, poem.publication].filter(Boolean).map(escapeHtml).join(" · ")}</p>` : ""}
           <h2>${escapeHtml(poem.title)}</h2>
           ${poem.description ? `<p>${escapeHtml(poem.description)}</p>` : ""}
-          ${verificationBadge(poem.verification)}
         </div>
         <button class="record-action poem-open control-button" type="button" aria-haspopup="dialog" data-poem-index="${index}">${t("წაკითხვა →")}</button>
       </article>
@@ -43,7 +41,7 @@ const renderReader = () => {
   readerTitle.textContent = poem.title;
   readerText.lang = poem.textLanguage || "ka";
   readerText.textContent = poem.text;
-  readerSource.innerHTML = `${verificationBadge(poem.verification)} <span>${poem.publication ? `${escapeHtml(poem.publication)} · ` : ""}${t("წყარო:")} ${source}</span>`;
+  readerSource.innerHTML = `<span>${poem.publication ? `${escapeHtml(poem.publication)} · ` : ""}${t("წყარო:")} ${source}</span>`;
   readerPosition.textContent = `${readerIndex + 1} / ${publishedPoems.length}`;
 };
 

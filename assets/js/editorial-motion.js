@@ -35,70 +35,12 @@
   addRidge(document.querySelector(".works-section"), "works");
   addRidge(document.querySelector(".timeline-preview-grid > header"), "timeline");
 
-  const root = document.documentElement;
-  const preference = "mountain-motion-paused";
-  const hero = document.querySelector(".mountain-hero");
-  let motionToggle = hero?.querySelector(".hero-motion-toggle");
-  if (masthead && typeof window.IntersectionObserver === "function") {
-    const english = root.lang === "en";
-    motionToggle = document.createElement("button");
-    motionToggle.type = "button";
-    motionToggle.className = "editorial-ridge-toggle";
-    motionToggle.title = english ? "Pause mountain-line motion" : "მთის ხაზების ანიმაციის შეჩერება";
-    motionToggle.dataset.resumeTitle = english ? "Resume mountain-line motion" : "მთის ხაზების ანიმაციის გაგრძელება";
-    motionToggle.setAttribute("aria-label", motionToggle.title);
-    for (const icon of ["motion-pause", "motion-play"]) {
-      const shape = document.createElement("span");
-      shape.className = icon;
-      shape.setAttribute("aria-hidden", "true");
-      motionToggle.append(shape);
-    }
-    masthead.append(motionToggle);
-  }
-
-  if (motionToggle) {
-    const pauseTitle = motionToggle.title;
-    function setPaused(paused) {
-      root.toggleAttribute("data-mountain-motion-paused", paused);
-      hero?.classList.toggle("motion-paused", paused);
-      motionToggle.setAttribute("aria-pressed", String(paused));
-      motionToggle.title = paused ? motionToggle.dataset.resumeTitle : pauseTitle;
-    }
-    function readPaused() {
-      try {
-        return localStorage.getItem(preference) === "true";
-      } catch {
-        return root.hasAttribute("data-mountain-motion-paused");
-      }
-    }
-    setPaused(readPaused());
-    motionToggle.hidden = false;
-    motionToggle.addEventListener("click", () => {
-      const paused = !root.hasAttribute("data-mountain-motion-paused");
-      setPaused(paused);
-      try {
-        localStorage.setItem(preference, String(paused));
-      } catch {
-        // The control remains usable on this page if storage is unavailable.
-      }
-    });
-    window.addEventListener("pageshow", () => setPaused(readPaused()));
-    window.addEventListener("storage", (event) => {
-      if (event.key === preference || event.key === null) setPaused(readPaused());
-    });
-  }
-
   if (typeof window.IntersectionObserver === "function") {
     const ridgeThreshold = 0.12;
     const reveals = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target.classList.contains("ridge-motion-ready")) {
-          const visible = entry.intersectionRatio >= ridgeThreshold;
-          entry.target.classList.toggle("ridge-visible", visible);
-          if (visible) entry.target.classList.add("editorial-in-view");
-          continue;
-        }
         if (!entry.isIntersecting) continue;
+        if (entry.target.classList.contains("ridge-motion-ready") && entry.intersectionRatio < ridgeThreshold) continue;
         entry.target.classList.add("editorial-in-view");
         reveals.unobserve(entry.target);
       }
@@ -111,7 +53,7 @@
     if (reducedMotion.matches) return;
 
     for (const element of document.querySelectorAll(
-      ".book-entry, .works-heading, .timeline-preview-grid > header, .page-hero > .container, " +
+      ".timeline-preview-grid > header, .page-hero > .container, " +
       ".editorial-reading, .biography-timeline-header, .home-timeline-item, .interactive-timeline-item",
     )) reveals.observe(element);
 

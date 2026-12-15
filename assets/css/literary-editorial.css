@@ -21,24 +21,22 @@
   margin-block-start: 2rem;
 }
 
-.literary-index h3 {
-  margin-block-end: .75rem;
+#poetry-collections h3 {
+  font-size: calc(.8 * var(--type-subsection));
+  margin-block-end: 0;
 }
 
-.literary-disclosure {
-  border-block-start: 1px solid var(--line);
-}
-
-.literary-disclosure:last-child {
-  border-block-end: 1px solid var(--line);
+:is(#collected-volumes, [data-poetry-group]):not([hidden]) {
+  display: grid;
+  row-gap: var(--list-row-gap);
 }
 
 .literary-disclosure > summary {
   display: grid;
-  grid-template-columns: var(--literary-rail) minmax(0, 1fr) 1.25rem;
+  grid-template-columns: var(--literary-rail) minmax(0, 1fr);
   align-items: baseline;
   gap: .5rem 1rem;
-  padding-block: .875rem;
+  padding-block: var(--list-row-space);
   min-height: 44px;
   cursor: pointer;
   list-style: none;
@@ -48,17 +46,19 @@
   display: none;
 }
 
-.literary-row-label,
-.literary-indicator {
-  color: var(--editorial-accent);
-}
-
 .literary-row-label {
-  font-size: var(--type-meta);
+  color: var(--editorial-accent);
+  font-size: var(--type-list-label);
+  font-weight: var(--weight-list-label);
+  line-height: var(--leading-meta);
 }
 
-#collected-volumes .literary-row-label {
-  font-weight: 600;
+#collected-works {
+  margin-block-end: 0;
+}
+
+#collected-works-heading {
+  font-size: calc(.78 * var(--type-section));
 }
 
 .literary-disclosure > summary:is(:hover, :focus-visible) .literary-row-title {
@@ -77,19 +77,11 @@
 .literary-row-title {
   color: var(--heading-ink);
   font-family: var(--serif);
-  font-size: var(--type-item);
-  font-weight: 600;
+  font-size: var(--type-list-title);
+  font-weight: var(--weight-list-title);
+  line-height: var(--leading-heading);
   overflow-wrap: anywhere;
 }
-
-.literary-indicator {
-  font-size: var(--type-item);
-  line-height: 1;
-  text-align: center;
-}
-
-.literary-indicator::before { content: "+"; }
-.literary-disclosure[open] .literary-indicator::before { content: "−"; }
 
 .literary-panel {
   margin-inline-start: calc(var(--literary-rail) + 1rem);
@@ -103,38 +95,32 @@
 
 .literary-related,
 .literary-note {
-  font-size: var(--type-meta);
+  font-size: var(--type-list-label);
+  line-height: var(--leading-meta);
+}
+
+.literary-panel ul {
+  display: grid;
+  row-gap: var(--space-sm);
 }
 
 .literary-related a,
-.literary-panel a,
-.book-entry-copy h3 a {
+.literary-panel a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }
 
-.page-home .book-entry-copy h3 a:is(:hover, :focus-visible) {
-  color: var(--editorial-accent);
-  text-decoration-thickness: 2px;
+:is(#poetry-volume-heading, #poetry-index-records) {
+  margin-block-start: var(--space-md);
 }
 
-.page-books .collection-jump {
-  color: var(--editorial-accent);
-  font-weight: 600;
-}
-
-.poetry-volume-reference {
-  margin-block: 0 1.5rem;
+#poetry-volume-heading {
   max-width: 65ch;
 }
 
-.poetry-volume-reference > p {
-  margin-block: 0 .4rem;
-}
-
 #poetry-index-records .literary-disclosure:not(:has(.literary-row-label)) > summary {
-  grid-template-columns: minmax(0, 1fr) 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 #poetry-index-records .literary-disclosure:not(:has(.literary-row-label)) .literary-panel {
@@ -147,25 +133,8 @@
 
 @media (max-width: 540px) {
   .literary-disclosure > summary {
-    grid-template-columns: minmax(0, 1fr) 1.25rem;
-    gap: .2rem .75rem;
-  }
-
-  .literary-row-label {
-    grid-column: 1;
-  }
-
-  .literary-row-title {
-    grid-column: 1;
-  }
-
-  .literary-indicator {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  #poetry-index-records .literary-disclosure:not(:has(.literary-row-label)) .literary-indicator {
-    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--list-metadata-title-gap);
   }
 
   .literary-panel {

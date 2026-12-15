@@ -6,11 +6,6 @@ html[lang="en"] .hero h1 {
   text-wrap: balance;
 }
 
-html[lang="en"] .book-cover-title {
-  hyphens: auto;
-  overflow-wrap: anywhere;
-}
-
 #email-feedback {
   margin: 0;
   color: var(--editorial-accent);
@@ -18,38 +13,11 @@ html[lang="en"] .book-cover-title {
 }
 
 
-html[lang="en"] .page-books .catalogue-record-main h2 {
-  margin-block: 4px 2px;
-  line-height: 1.18;
-  text-wrap: pretty;
-}
-
 html[lang="en"] .page-books .catalogue-title-note {
   margin-block: 0 7px;
   color: var(--muted);
   font-size: var(--type-caption);
   font-weight: 400;
-}
-
-html[lang="en"] .page-books .book-record-status {
-  align-items: baseline;
-  margin-block-end: 8px;
-  font-size: var(--type-caption);
-  font-weight: 400;
-}
-
-html[lang="en"] .page-books .book-publication-year {
-  order: -1;
-}
-
-html[lang="en"] .page-books .book-record-status .verification-badge {
-  padding: 0;
-  border: 0;
-  font-weight: 400;
-}
-
-html[lang="en"] .page-books .book-record-status .verification-verified {
-  background: transparent;
 }
 
 @media (min-width: 1025px) {

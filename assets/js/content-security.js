@@ -40,23 +40,20 @@
     return url && /^[1-9]\d*w$/.test(width) && !extra ? `${url} ${width}` : "";
   }).filter(Boolean).join(", ") : "";
 
-  const verificationBadge = (value) => {
-    const status = ["verified", "needs-review", "placeholder"].includes(value) ? value : "placeholder";
-    return `<span class="verification-badge verification-${status}">${escapeHtml(window.SiteLocale.t(window.SITE_CONTENT.verificationLabels[status]))}</span>`;
-  };
+  const verificationNote = (status) => status === "needs-review"
+    ? (window.SiteLocale.language === "en"
+      ? "Some details in this record remain unconfirmed."
+      : "ჩანაწერის ზოგიერთი ცნობა ჯერ დაუდასტურებელია.")
+    : "";
 
-  const editorialDetails = ({ title, verification }, note) => {
-    const label = window.SiteLocale.language === "en" ? "Record details" : "ჩანაწერის ცნობები";
-    return `
-      <details class="editorial-details">
-        <summary aria-label="${label} — ${escapeHtml(title)}">${label}</summary>
-        <p class="meta">${verificationBadge(verification)}</p>
-        ${note ? `<p class="meta">${escapeHtml(note)}</p>` : ""}
-      </details>`;
-  };
+  const editorialNotes = (verification, note) =>
+    [verificationNote(verification), note]
+      .filter(Boolean)
+      .map((text) => `<p class="record-qualification">${escapeHtml(text)}</p>`)
+      .join("");
 
   const isPublicRecord = (record) => typeof record?.title === "string" && Boolean(record.title.trim()) &&
     record.public !== false && ["verified", "needs-review"].includes(record.verification);
 
-  window.ContentSecurity = Object.freeze({ escapeHtml, sourceUrl, imageUrl, imageSrcset, pdfUrl, verificationBadge, editorialDetails, isPublicRecord });
+  window.ContentSecurity = Object.freeze({ escapeHtml, sourceUrl, imageUrl, imageSrcset, pdfUrl, verificationNote, editorialNotes, isPublicRecord });
 })();

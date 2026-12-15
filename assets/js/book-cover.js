@@ -19,19 +19,10 @@
     return element;
   };
 
-  const create = (book, { onPreview, eager = false } = {}) => {
+  const create = (book, { eager = false, showConceptLabel = false } = {}) => {
     const cover = makeElement("figure", "book-cover");
     cover.dataset.bookId = book.id;
     cover.dataset.coverStyle = styles.has(book.coverStyle) ? book.coverStyle : "forest";
-    const frame = onPreview ? makeElement("button", "cover-preview control-preview") : cover;
-
-    if (onPreview) {
-      frame.type = "button";
-      frame.setAttribute("aria-haspopup", "dialog");
-      frame.addEventListener("click", () => onPreview(book, frame));
-      cover.append(frame);
-    }
-
     const showPlaceholder = () => {
       const year = documentedYear(book);
       const face = makeElement("span", "book-cover-face");
@@ -41,12 +32,8 @@
         makeElement("span", "book-cover-title", book.title),
       );
       if (year) face.append(" ", makeElement("span", "book-cover-year", year));
-      frame.replaceChildren(face);
-      cover.append(makeElement("figcaption", "book-cover-caption", placeholderLabel));
-      if (onPreview) {
-        frame.removeAttribute("aria-label");
-        frame.append(makeElement("span", "sr-only", ` — ${t("პირობითი ყდის გადიდება")}`));
-      }
+      cover.replaceChildren(face);
+      if (showConceptLabel) cover.append(makeElement("figcaption", "book-cover-caption", placeholderLabel));
     };
 
     const source = window.ContentSecurity.imageUrl(book.cover);
@@ -60,8 +47,7 @@
     image.loading = eager ? "eager" : "lazy";
     image.decoding = "async";
     image.addEventListener("error", showPlaceholder, { once: true });
-    frame.append(image);
-    if (onPreview) frame.setAttribute("aria-label", `${book.title} — ${t("ყდის გადიდება")}`);
+    cover.append(image);
     image.src = source;
     return cover;
   };

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <defs>
+    <mask id="barbs" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+      <path fill="#fff" d="M0 0h72v72H0z"/>
+      <path fill="none" stroke="#000" stroke-linecap="round" stroke-width=".66"
+        d="M27 42c1-8 3-14 8-20m-3 15c2-9 5-15 9-20m-4 14c2-7 5-13 9-17m-3 12c3-7 5-10 9-14m-25 31c6 0 12-2 17-6m-12 1c7-1 13-4 17-8m-12 2c7-1 13-5 17-9m-12 4c7-2 12-6 15-10"/>
+      <path fill="none" stroke="#000" stroke-linecap="round" stroke-width=".95"
+        d="M24 47C35 36 45 26 58 11"/>
+    </mask>
+  </defs>
+  <path fill="#f8f2e7" mask="url(#barbs)"
+    d="M24 47c-2-1-3-4-2-7l-4 5 4-9c2-5 5-9 9-13l-2 1c5-7 10-11 16-14l-2 2c6-4 13-6 19-6-2 5-4 9-7 13l3-2c-2 5-6 10-11 13l4-1c-4 5-9 8-15 11l4-1c-6 5-12 8-16 8z"/>
+  <path fill="none" stroke="#f8f2e7" stroke-linecap="round"
+    d="M13 57c10-9 20-19 29-29 6-7 12-13 16-18" stroke-width=".95"/>
+  <path fill="none" stroke="#f8f2e7" stroke-linecap="round" stroke-width="1.08"
+    d="M8 62c6-4 13-5 21-4 7 1 11 4 17 4 5 0 10-2 15-5"/>
+</svg>

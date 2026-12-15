@@ -207,10 +207,6 @@ main .control-field:focus {
     --section-space: clamp(40px, 7vw, 56px);
   }
 
-  .page-hero {
-    padding-block: clamp(24px, 4vw, 36px) var(--space-lg);
-  }
-
   .page-home .hero {
     padding-block: clamp(32px, 5vw, 48px);
   }
@@ -228,7 +224,7 @@ main .control-field:focus {
   }
 
   .page-home .curated-works {
-    gap: var(--space-lg) var(--layout-gap);
+    column-gap: var(--layout-gap);
   }
 
   .page-biography .biography-overview-band {
@@ -237,16 +233,6 @@ main .control-field:focus {
 
   .page-biography .timeline-section {
     padding-block: var(--section-space);
-  }
-
-  .page-biography .interactive-timeline-item {
-    padding-block: var(--space-lg);
-  }
-
-  .page-biography .timeline-toggle .timeline-indicator {
-    flex-basis: 34px;
-    min-block-size: 34px;
-    color: var(--editorial-accent);
   }
 
   .page-poems .poetry-reference {
@@ -268,12 +254,6 @@ main .control-field:focus {
 }
 
 @media (max-width: 680px) {
-  :root {
-    --type-masthead: clamp(1.625rem, 7vw, 2.25rem);
-    --type-record-heading: clamp(1.1875rem, 5.2vw, 1.5rem);
-    --type-record-index: clamp(1.25rem, 5.4vw, 1.5rem);
-  }
-
   .page-hero .page-intro {
     max-inline-size: 42ch;
   }
@@ -334,10 +314,6 @@ main .control-field:focus {
     grid-column: 2;
   }
 
-  .page-biography .interactive-timeline-item time {
-    font-size: clamp(1.625rem, 7vw, 2.25rem);
-  }
-
   .page-biography .timeline-record-meta {
     align-items: flex-start;
     flex-direction: column;
@@ -364,23 +340,6 @@ main .control-field:focus {
 
   .page-books .interactive-catalogue {
     column-gap: var(--space-md);
-  }
-
-  .page-books .record-details summary {
-    padding-inline: 4px;
-  }
-
-  .page-poems .poetry-reference {
-    line-height: 1.4;
-  }
-
-  .page-poems #poetry-reader-text {
-    font-size: clamp(1.125rem, 4.8vw, 1.25rem);
-    line-height: 1.8;
-  }
-
-  .page-awards .award-record h2 {
-    font-size: var(--type-section);
   }
 
   .page-awards .recognition-art {
@@ -414,19 +373,10 @@ main .control-field:focus {
   :is(.page-archive .document-row, .page-media .media-record, .page-press .press-record) {
     grid-template-columns: 2.125rem minmax(0, 1fr);
     column-gap: var(--space-sm);
-    padding-block: var(--space-lg);
   }
 
   .page-media .media-gallery > .media-card {
     gap: var(--space-md);
-  }
-
-  .page-press .press-record-lead h2 {
-    font-size: clamp(1.4375rem, 6vw, 1.75rem);
-  }
-
-  .page-contact .contact-audiences li {
-    padding-block: 12px;
   }
 
   .page-contact .contact-grid > :is(.contact-context, #contact-draft) {

@@ -82,8 +82,10 @@
   ]
 }
   </script>
-  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin-400-700.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin-400-600.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../assets/images/favicon.svg?v=20261210-muted-burgundy">
   <script>
     {
@@ -97,15 +99,15 @@
     }
   </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212-v2.0.1">
-  <link rel="stylesheet" href="../assets/css/poems-editorial.css?v=20261204-content-scale">
-  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-internal-review">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-internal-review">
-  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261210-quiet-edition">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261215-v2.0.2-mobile-performance">
+  <link rel="stylesheet" href="../assets/css/poems-editorial.css?v=20261215-v2.0.2-editorial-spacing">
+  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261214-v2.0.2-final-list-system">
+  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261215-v2.0.2-mobile-performance">
+  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261215-v2.0.2-mobile-performance">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../data/content.en.js?v=20261205-final-copy"></script>
   <script defer src="../assets/js/localization.js?v=20261211-editorial-notes"></script>
-  <script defer src="../assets/js/main.js?v=20261212-v2.0.1"></script>
+  <script defer src="../assets/js/main.js?v=20261215-v2.0.2-mobile-performance"></script>
 </head>
 <body class="page-shell page-poems">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -167,12 +169,8 @@
           </select>
         </label>
       </div>
-      <p class="results-status" id="poetry-index-status" role="status"></p>
-      <aside class="poetry-volume-reference" aria-labelledby="poetry-volume-heading">
-        <h3 id="poetry-volume-heading">Longer poems and prose poetry</h3>
-        <p class="meta">Volumes I and II contain longer poems and prose poetry. The placement of individual works remains to be confirmed.</p>
-        <p class="literary-related"><a href="books.html#volume-i">Volume I</a> · <a href="books.html#volume-ii">Volume II</a></p>
-      </aside>
+      <p class="sr-only" id="poetry-index-status" role="status"></p>
+      <h3 id="poetry-volume-heading">Longer poems and prose poetry</h3>
       <div id="poetry-index-records"></div>
       <noscript>
         <ul>
@@ -193,20 +191,19 @@
     </section>
     <section class="page-content poetry-content">
       <div class="container poetry-grid">
-        <p id="poems-availability" class="notice">Follow the links below to read the poems in Georgian.</p>
         <div id="poem-list" class="poem-list" hidden></div>
         <section class="editorial-reading poetry-references" aria-labelledby="poetry-sources-heading">
           <h2 id="poetry-sources-heading">Published works</h2>
           <ol class="reading-sources" role="list">
             <li>
-              <a class="poetry-reference" href="https://www.apinazhi.ge/article/757-ავთანდილ-ყურაშვილი-ლექსები" target="_blank" rel="noopener noreferrer">
+              <a class="poetry-reference" href="https://www.apinazhi.ge/article/757-ავთანდილ-ყურაშვილი-ლექსები" hreflang="ka" target="_blank" rel="noopener noreferrer">
                 <span class="editorial-index" aria-hidden="true">01</span>
                 <span>Poems in Apinazhi</span>
                 <span class="poetry-reference-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
-              <a class="poetry-reference" href="https://litclub.ge/works/?author=ყურაშვილი+ავთანდილ" target="_blank" rel="noopener noreferrer">
+              <a class="poetry-reference" href="https://litclub.ge/works/?author=ყურაშვილი+ავთანდილ" hreflang="ka" target="_blank" rel="noopener noreferrer">
                 <span class="editorial-index" aria-hidden="true">02</span>
                 <span>Works on Litclub</span>
                 <span class="poetry-reference-arrow" aria-hidden="true">↗</span>
@@ -260,17 +257,16 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>Literary archive · © <span data-current-year></span></p>
-          <p><a href="books.html#editorial-notes">Editorial notes</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
-  <script defer src="../assets/js/content-security.js?v=20261211-editorial-details"></script>
+  <script defer src="../assets/js/content-security.js?v=20261214-v2.0.2-editorial-cleanup"></script>
   <script defer src="../data/content.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/literary.js?v=20261211-editorial-anchor"></script>
-  <script defer src="../assets/js/poems.js?v=20261206-literary-v11"></script>
+  <script defer src="../assets/js/literary.js?v=20261215-v2.0.2-editorial-spacing"></script>
+  <script defer src="../assets/js/poems.js?v=20261215-v2.0.2-editorial-spacing"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/editorial-motion.js?v=20261212-pause"></script>
+  <script defer src="../assets/js/editorial-motion.js?v=20261214-v2.0.2-ridges"></script>
 </body>
 </html>

@@ -10,6 +10,25 @@
   </style>
   <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    {
+      const root = document.documentElement;
+      root.classList.add("js-enabled");
+      try {
+        root.dataset.readingMode = localStorage.getItem("reading-mode") === "dark" ? "dark" : "light";
+      } catch {
+        root.dataset.readingMode = "light";
+      }
+    }
+  </script>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin-400-700.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin-400-600.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261215-v2.0.2-mobile-performance">
+  <link rel="stylesheet" href="../assets/css/books-editorial.css?v=20261215-v2.0.2-mobile-performance">
+  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261214-v2.0.2-final-list-system">
+  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261215-v2.0.2-mobile-performance">
   <title>Avtandil Kurashvili’s Books — Catalogue</title>
   <meta name="description" content="Browse Avtandil Kurashvili’s novels, poetry collections, translations and five-volume collected works. The catalogue identifies bibliographic sources and unconfirmed details.">
   <meta property="og:type" content="website">
@@ -242,30 +261,12 @@
   ]
 }
   </script>
-  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../assets/images/favicon.svg?v=20261210-muted-burgundy">
-  <script>
-    {
-      const root = document.documentElement;
-      root.classList.add("js-enabled");
-      try {
-        root.dataset.readingMode = localStorage.getItem("reading-mode") === "dark" ? "dark" : "light";
-      } catch {
-        root.dataset.readingMode = "light";
-      }
-    }
-  </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212-v2.0.1">
-  <link rel="stylesheet" href="../assets/css/books-editorial.css?v=20261211-book-motion">
-  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-internal-review">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261210-cover-refinement">
-  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261210-quiet-edition">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../data/content.en.js?v=20261205-final-copy"></script>
   <script defer src="../assets/js/localization.js?v=20261211-editorial-notes"></script>
-  <script defer src="../assets/js/main.js?v=20261212-v2.0.1"></script>
+  <script defer src="../assets/js/main.js?v=20261215-v2.0.2-mobile-performance"></script>
 </head>
 <body class="page-shell page-books">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -316,7 +317,6 @@
 
     <section class="page-content catalogue-section">
       <div class="container">
-        <p class="literary-related"><a class="collection-jump" href="#collected-works">Explore the five-volume collected works ↓</a></p>
         <form id="catalogue-controls" class="filter-fields" role="search">
           <label>
             <span>Search by title</span>
@@ -344,7 +344,7 @@
           </label>
           <button class="control-button" id="reset-catalogue" type="reset">Clear filters</button>
         </form>
-        <p id="catalogue-status" class="results-status" role="status"></p>
+        <p id="catalogue-status" class="sr-only" role="status"></p>
         <div id="catalogue" data-pending-records class="interactive-catalogue"></div>
         <noscript>
           <ul>
@@ -371,7 +371,6 @@
         <section id="collected-works" tabindex="-1" class="literary-index" aria-labelledby="collected-works-heading">
           <header>
             <h2 id="collected-works-heading">Five-Volume Collected Works</h2>
-            <p class="notice">One collected edition in five volumes, I–V. The contents listed here are based on information supplied by the author.</p>
           </header>
           <div id="collected-volumes"></div>
           <noscript>
@@ -384,21 +383,23 @@
             </ol>
           </noscript>
         </section>
-        <aside class="notice" id="editorial-notes" tabindex="-1" aria-labelledby="editorial-notes-label">
-          <strong id="editorial-notes-label">Editorial notes</strong>
-          <p>English renderings of Georgian book and article titles are provisional.</p>
-          <p>The decade filter uses documented or author-supplied years. See each book’s bibliographic details for dates, sources and available PDFs.</p>
-          <p>Some source details and publication rights remain unconfirmed.</p>
-        </aside>
       </div>
     </section>
   </main>
   <span id="site-shell-ready" hidden></span>
 
   <dialog id="cover-dialog" class="cover-dialog" aria-labelledby="cover-dialog-title">
-    <button class="dialog-close control-button" type="button" autofocus aria-label="Close the enlarged book cover">Close ×</button>
-    <div id="cover-dialog-art"></div>
-    <p id="cover-dialog-title"></p>
+    <div class="book-dialog-header">
+      <button class="dialog-close control-button" type="button" autofocus aria-label="Close book details">Close ×</button>
+    </div>
+    <div class="book-dialog-layout">
+      <div id="cover-dialog-art"></div>
+      <div>
+        <p id="cover-dialog-category" class="meta"></p>
+        <h2 id="cover-dialog-title"></h2>
+        <div id="cover-dialog-details"></div>
+      </div>
+    </div>
   </dialog>
 
   <footer class="site-footer">
@@ -442,18 +443,17 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>Literary archive · © <span data-current-year></span></p>
-          <p><a href="books.html#editorial-notes">Editorial notes</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
-  <script defer src="../assets/js/content-security.js?v=20261211-editorial-details"></script>
+  <script defer src="../assets/js/content-security.js?v=20261214-v2.0.2-editorial-cleanup"></script>
   <script defer src="../data/content.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/book-cover.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/literary.js?v=20261211-editorial-anchor"></script>
-  <script defer src="../assets/js/catalogue.js?v=20261211-book-motion"></script>
+  <script defer src="../assets/js/book-cover.js?v=20261214-v2.0.2-book-dialog"></script>
+  <script defer src="../assets/js/literary.js?v=20261215-v2.0.2-editorial-spacing"></script>
+  <script defer src="../assets/js/catalogue.js?v=20261214-v2.0.2-volumes"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/editorial-motion.js?v=20261212-pause"></script>
+  <script defer src="../assets/js/editorial-motion.js?v=20261214-v2.0.2-ridges"></script>
 </body>
 </html>

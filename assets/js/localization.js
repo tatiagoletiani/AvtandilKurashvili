@@ -25,7 +25,7 @@
     const translated = { ...item, originalTitle: item.title, originalDescription: item.description };
     for (const field of fields) {
       if (typeof item[field] !== "string" && typeof overrides[field] !== "string") continue;
-      // The catalogue's editorial note explains these English renderings site-wide.
+      // The book details explain that these English renderings are provisional.
       const text = (overrides[field] ?? t(item[field])).replaceAll(" (provisional translation)", "");
       translated[field] = text === item[field] && /[ა-ჰ]/.test(text)
         ? `${text} (Georgian; English translation pending)` : text;

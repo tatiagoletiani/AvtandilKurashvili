@@ -26,13 +26,10 @@
 .page-contact .contact-audiences li {
   align-items: baseline;
   gap: var(--space-md);
-  padding-block: var(--space-md);
 }
 
 .page-contact .contact-audiences .editorial-index {
   min-width: 2ch;
-  font-size: var(--type-meta);
-  line-height: var(--leading-meta);
 }
 
 .page-contact .contact-availability {

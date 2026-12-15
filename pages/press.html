@@ -75,8 +75,10 @@
     ]
   }
   </script>
-  <link rel="preload" href="../assets/fonts/noto-serif-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/noto-sans-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-mkhedruli-400-700.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-georgian.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-mkhedruli-400-600.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-georgian.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../assets/images/favicon.svg?v=20261210-muted-burgundy">
   <script>
     {
@@ -90,13 +92,13 @@
     }
   </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212-v2.0.1">
-  <link rel="stylesheet" href="../assets/css/press-editorial.css?v=20261211-editorial-notes">
-  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-internal-review">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261205-internal-review">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261215-v2.0.2-mobile-performance">
+  <link rel="stylesheet" href="../assets/css/press-editorial.css?v=20261215-v2.0.2-editorial-spacing">
+  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261214-v2.0.2-final-list-system">
+  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261215-v2.0.2-mobile-performance">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../assets/js/localization.js?v=20261211-editorial-notes"></script>
-  <script defer src="../assets/js/main.js?v=20261212-v2.0.1"></script>
+  <script defer src="../assets/js/main.js?v=20261215-v2.0.2-mobile-performance"></script>
 </head>
 <body class="page-shell page-press">
   <a class="skip-link" href="#main">მთავარ შინაარსზე გადასვლა</a>
@@ -157,7 +159,7 @@
           </div>
         </div>
         <div class="press-index">
-          <p id="press-status" class="results-status" role="status"></p>
+          <p id="press-status" class="sr-only" role="status"></p>
           <div id="press-list" data-pending-records class="press-list"></div>
           <noscript>
             <ul>
@@ -215,16 +217,15 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>ლიტერატურული არქივი · © <span data-current-year></span></p>
-          <p><a href="books.html#editorial-notes">სარედაქციო შენიშვნები</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="ზემოთ დაბრუნება" title="ზემოთ დაბრუნება"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
-  <script defer src="../assets/js/content-security.js?v=20261211-editorial-details"></script>
+  <script defer src="../assets/js/content-security.js?v=20261214-v2.0.2-editorial-cleanup"></script>
   <script defer src="../data/content.js?v=20261205-final-copy"></script>
-  <script defer src="../assets/js/press.js?v=20261211-editorial-details"></script>
+  <script defer src="../assets/js/press.js?v=20261214-v2.0.2-editorial-cleanup"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261204-bilingual"></script>
-  <script defer src="../assets/js/editorial-motion.js?v=20261212-pause"></script>
+  <script defer src="../assets/js/editorial-motion.js?v=20261214-v2.0.2-ridges"></script>
 </body>
 </html>

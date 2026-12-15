@@ -1,5 +1,5 @@
 const { t, count, record } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, imageSrcset, imageUrl, sourceUrl, verificationBadge, editorialDetails } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, imageSrcset, imageUrl, sourceUrl, editorialNotes } = window.ContentSecurity;
 const mediaRoot = document.querySelector("#media-gallery");
 const mediaStatus = document.querySelector("#media-status");
 const mediaFilters = [...document.querySelectorAll("[data-media-filter]")];
@@ -28,11 +28,11 @@ let mediaIndex = 0;
 let currentCategory = "all";
 let galleryNeedsRefresh = false;
 
-const renderMediaSource = (item, showStatus = false) => `
+const renderMediaSource = (item) => `
     <div class="record-source">
-      ${showStatus ? verificationBadge(item.verification) : ""}
       <span><strong>${t("წყარო:")}</strong> ${escapeHtml(item.source || t("დასაზუსტებელია"))}</span>
     </div>
+    ${editorialNotes(item.verification)}
     ${hasLocalPhoto(item) && item.rights === "needs-review"
       ? `<p class="notice">${t("ფოტოს გამოქვეყნების ნებართვა დასადასტურებელია.")}</p>`
       : ""}
@@ -75,7 +75,7 @@ const renderLightbox = () => {
   lightboxTitle.textContent = item.title;
   lightboxDescription.hidden = !item.description;
   lightboxDescription.textContent = item.description ?? "";
-  lightboxSource.innerHTML = renderMediaSource(item, true) + renderMediaAction(item);
+  lightboxSource.innerHTML = renderMediaSource(item) + renderMediaAction(item);
   mediaPosition.textContent = `${mediaIndex + 1} / ${visiblePhotos.length}`;
   previousMedia.disabled = visiblePhotos.length < 2;
   nextMedia.disabled = visiblePhotos.length < 2;
@@ -130,14 +130,12 @@ const renderMedia = (category = "all") => {
         <figure class="editorial-record media-card media-card-${escapeHtml(item.category)}">
           <button class="media-open control-preview" type="button" aria-haspopup="dialog" data-media-index="${photoIndex++}" aria-label="${escapeHtml(item.title)} — ${t("ფოტოს გადიდება")}">
             ${renderThumbnail(item)}
-            <span class="media-zoom-mark" aria-hidden="true">+</span>
           </button>
           <figcaption class="catalogue-record-main">
             <p class="meta">${t("გალერეის ფოტო")} · ${item.categoryLabel ? `${escapeHtml(item.categoryLabel)} · ` : ""}<span class="media-date">${escapeHtml(item.date || t("თარიღი დასაზუსტებელია"))}</span></p>
             <h2>${escapeHtml(item.title)}</h2>
             ${item.description ? `<p class="record-description">${escapeHtml(item.description)}</p>` : ""}
             ${renderMediaSource(item)}
-            ${editorialDetails(item)}
           </figcaption>
         </figure>
       ` : `
@@ -148,7 +146,6 @@ const renderMedia = (category = "all") => {
             <h2>${escapeHtml(item.title)}</h2>
             ${item.description ? `<p class="record-description">${escapeHtml(item.description)}</p>` : ""}
             ${renderMediaSource(item)}
-            ${editorialDetails(item)}
             ${unavailablePhotos.has(imageUrl(item.image)) ? unavailableNotice : ""}
           </div>
           <div class="record-action">${renderMediaAction(item)}</div>

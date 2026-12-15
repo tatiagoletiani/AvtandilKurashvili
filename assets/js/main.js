@@ -202,7 +202,7 @@
     if (!scrollFrame) scrollFrame = requestAnimationFrame(syncScrollState);
   };
 
-  syncScrollState();
+  requestScrollSync();
   window.addEventListener("scroll", requestScrollSync, { passive: true });
   window.addEventListener("resize", requestScrollSync, { passive: true });
   if (mountainHero) window.addEventListener("pageshow", requestScrollSync);
@@ -244,43 +244,6 @@
     transition.finished.then(settle, settle);
   };
 
-  const enhanceDetails = (scope) => {
-    scope.querySelectorAll("details.record-details:not([data-motion-ready])").forEach((details) => {
-      const summary = details.querySelector(":scope > summary");
-      if (!summary) return;
-      details.dataset.motionReady = "true";
-      const expansion = document.createElement("div");
-      const inner = document.createElement("div");
-      expansion.className = "expansion-content";
-      inner.className = "expansion-content-inner";
-      while (summary.nextSibling) inner.append(summary.nextSibling);
-      expansion.append(inner);
-      details.append(expansion);
-      summary.setAttribute("aria-expanded", String(details.open));
-      expansion.inert = !details.open;
-      if (details.open) expansion.classList.add("is-open");
-      summary.addEventListener("click", (event) => {
-        event.preventDefault();
-        const opening = summary.getAttribute("aria-expanded") !== "true";
-        summary.setAttribute("aria-expanded", String(opening));
-        expansion.inert = !opening;
-        if (opening) {
-          closingTransitions.delete(expansion);
-          if (!details.open) {
-            details.open = true;
-            if (!reducedMotion.matches) expansion.getBoundingClientRect();
-          }
-          expansion.classList.add("is-open");
-        } else {
-          expansion.classList.remove("is-open");
-          finishAfterTransition(expansion, "grid-template-rows", () => {
-            details.open = false;
-          });
-        }
-      });
-    });
-  };
-
   const contentAnimations = new WeakMap();
   const supportsPageTransitionState = CSS.supports("selector(:active-view-transition)");
   const pageTransitionActive = () => supportsPageTransitionState && root.matches(":active-view-transition");
@@ -310,7 +273,6 @@
   const updateContent = (container, update) => {
     if (!container || typeof update !== "function") return;
     update();
-    enhanceDetails(container);
   };
 
   const dialogTriggers = new WeakMap();
@@ -326,20 +288,16 @@
     dialog.classList.add("is-open");
   };
 
-  document.addEventListener("close", ({ target }) => {
-    if (target.open) return;
-    const trigger = dialogTriggers.get(target);
-    if (trigger?.isConnected) trigger.focus({ preventScroll: true });
-    dialogTriggers.delete(target);
-  }, true);
-
   const closeDialog = (dialog) => {
     if (!dialog?.open || dialog.classList.contains("is-closing")) return;
     dialog.classList.remove("is-open");
     dialog.classList.add("is-closing");
     finishAfterTransition(dialog, "opacity", () => {
+      const trigger = dialogTriggers.get(dialog);
+      dialogTriggers.delete(dialog);
       if (dialog.open) dialog.close();
       dialog.classList.remove("is-open", "is-closing");
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     });
   };
 
@@ -353,7 +311,6 @@
 
   // Deferred page scripts populate the initial rows before this event.
   document.addEventListener("DOMContentLoaded", () => {
-    enhanceDetails(document);
     document.querySelectorAll("[data-pending-records]").forEach((element) => {
       element.removeAttribute("data-pending-records");
     });
@@ -366,12 +323,12 @@
       headerBlockSize = height;
       root.style.setProperty("--header-block-size", `${height}px`);
     };
-    syncHeaderBlockSize();
     if ("ResizeObserver" in window) {
       new ResizeObserver(([entry]) => {
         syncHeaderBlockSize(entry.borderBoxSize?.[0]?.blockSize);
       }).observe(siteHeader, { box: "border-box" });
     } else {
+      syncHeaderBlockSize();
       window.addEventListener("resize", () => syncHeaderBlockSize());
     }
   }

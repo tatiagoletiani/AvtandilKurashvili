@@ -1,5 +1,5 @@
 const { t, record } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, sourceUrl, editorialDetails } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, sourceUrl, editorialNotes } = window.ContentSecurity;
 const awardsRoot = document.querySelector("#awards");
 const awardsContent = window.SITE_CONTENT;
 const awardSource = (award) => sourceUrl(award.citation?.url) || sourceUrl(award.sourceUrl);
@@ -17,7 +17,7 @@ if (awardsRoot) {
   awardsRoot.innerHTML = supportedAwards
     .map(
       (award, index) => `
-        <article class="editorial-record award-record">
+        <article class="editorial-record award-record" data-verification="${escapeHtml(award.verification)}">
           <div class="award-kicker">
             <span class="editorial-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
             <p class="meta"><span class="award-date">${escapeHtml(award.date || t("წელი დასაზუსტებელია"))}</span>${award.category ? ` · <span class="award-category">${escapeHtml(t(award.category))}</span>` : ""}</p>
@@ -29,7 +29,7 @@ if (awardsRoot) {
           <div class="record-source">
             <a class="award-source" href="${escapeHtml(awardSource(award))}" target="_blank" rel="noopener noreferrer"><span>${award.citation?.label || award.source ? `${t("წყარო:")} ${escapeHtml(award.citation?.label || award.source)}` : t("წყაროს ნახვა")}</span> <span aria-hidden="true">↗</span></a>
           </div>
-          ${editorialDetails(award)}
+          ${award.citation?.note ? "" : editorialNotes(award.verification)}
         </article>
       `,
     )

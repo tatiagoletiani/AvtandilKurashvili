@@ -1,5 +1,5 @@
 const { t, count, record } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, sourceUrl, editorialDetails } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, sourceUrl, editorialNotes } = window.ContentSecurity;
 const pressRoot = document.querySelector("#press-list");
 const pressStatus = document.querySelector("#press-status");
 const pressFilters = [...document.querySelectorAll("[data-press-filter]")];
@@ -35,7 +35,7 @@ const renderPress = (category = "all") => {
             <div class="record-source">
               <span>${t("წყარო:")} ${escapeHtml(entry.source || t("დასაზუსტებელია"))}</span>
             </div>
-            ${editorialDetails(entry, entry.rightsNote)}
+            ${editorialNotes(entry.verification, entry.rightsNote)}
           </div>
           <div class="record-action">
             ${

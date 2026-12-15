@@ -31,7 +31,6 @@
       <summary aria-expanded="false" aria-controls="${escapeHtml(id)}-contents">
         ${label ? `<span class="literary-row-label">${escapeHtml(label)}</span>` : ""}
         <span class="literary-row-title">${escapeHtml(title)}</span>
-        <span class="literary-indicator" aria-hidden="true"></span>
       </summary>
       <div class="literary-panel" id="${escapeHtml(id)}-contents">${body}</div>
     </details>`;
@@ -46,15 +45,12 @@
   const targetId = () => location.hash.slice(1);
   const revealTarget = () => {
     const target = document.getElementById(targetId());
-    if (!target || !target.matches(".literary-disclosure, .literary-index, .catalogue-record, #editorial-notes")) return;
-    const details = target.matches("details") ? target : target.querySelector(".record-details");
+    if (!target || !target.matches(".literary-disclosure, .literary-index, .catalogue-record")) return;
+    const details = target.matches("details") ? target : null;
     if (details && !details.open) {
       const summary = details.querySelector("summary");
-      if (details.dataset.motionReady !== undefined) summary.click();
-      else {
-        details.open = true;
-        summary.setAttribute("aria-expanded", "true");
-      }
+      details.open = true;
+      summary.setAttribute("aria-expanded", "true");
     }
     const focusTarget = details?.querySelector("summary") || target;
     focusTarget.focus({ preventScroll: true });
@@ -98,6 +94,7 @@
   };
 
   const renderPoetry = (root, select, status) => {
+    const volumeHeading = document.querySelector("#poetry-volume-heading");
     const collections = works.filter((book) => ["poetry-collections", "childrens-literature"].includes(book.genre));
     const sections = [
       { key: "original", label: original, rows: collections.filter((book) => book.genre === "poetry-collections") },
@@ -127,7 +124,7 @@
     const filter = () => {
       const selected = sections.filter(({ key }) => select.value === "all" || select.value === key);
       for (const section of root.children) section.hidden = !selected.some(({ key }) => key === section.dataset.poetryGroup);
-      document.querySelector(".poetry-volume-reference").hidden = !selected.some(({ key }) => key === "original");
+      volumeHeading.hidden = !selected.some(({ key }) => key === "original");
       const count = selected.reduce((total, { rows }) => total + rows.length, 0);
       status.textContent = local(`ნაპოვნია ${count} ჩანაწერი`, `${count} ${count === 1 ? "entry" : "entries"} found`);
     };

@@ -1,5 +1,5 @@
 const { t, count, record, lower, fieldLabel } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, editorialDetails } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, pdfUrl, sourceUrl, editorialNotes } = window.ContentSecurity;
 const documentsRoot = document.querySelector("#documents");
 const archiveContent = window.SITE_CONTENT;
 const archiveSearch = document.querySelector("#archive-search");
@@ -12,6 +12,7 @@ const archiveAvailability = document.querySelector("#archive-availability");
 const publicDocuments = archiveContent.archiveDocuments.filter(isPublicRecord).map(record);
 archiveControls.hidden = publicDocuments.length === 0;
 archiveStatus.hidden = archiveControls.hidden;
+archiveAvailability.hidden = !archiveControls.hidden;
 if (archiveControls.hidden) {
   archiveAvailability.textContent = t("საარქივო ჩანაწერები ჯერ არ გამოქვეყნებულა.");
 }
@@ -59,7 +60,7 @@ const renderDocuments = () => {
             <div class="record-source">
               <span>${t("წყარო:")} ${escapeHtml(documentRecord.source || t("წყარო დასაზუსტებელია"))}</span>
             </div>
-            ${editorialDetails(documentRecord)}
+            ${editorialNotes(documentRecord.verification)}
           </div>
           <div class="document-access">
             <p class="meta document-availability">${localPdf(documentRecord)
@@ -96,7 +97,6 @@ if (configuredPdfs.size) {
     }
   })).then(() => {
     if (!availablePdfs.size) return;
-    archiveAvailability.hidden = true;
     renderDocuments();
   });
 }

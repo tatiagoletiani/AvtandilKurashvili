@@ -1,5 +1,5 @@
 const { t, count, record } = window.SiteLocale;
-const { isPublicRecord, escapeHtml, sourceUrl, verificationBadge } = window.ContentSecurity;
+const { isPublicRecord, escapeHtml, sourceUrl, verificationNote } = window.ContentSecurity;
 const timelineRoot = document.querySelector("#biography-timeline");
 const timelineStatus = document.querySelector("#timeline-status");
 const timelineFilters = [...document.querySelectorAll("[data-timeline-filter]")];
@@ -15,8 +15,8 @@ const renderTimeline = (category = "all") => {
 
   timelineRoot.innerHTML = entries
     .map((entry, index) => {
-      const description = entry.description?.trim();
-      const hasDetails = Boolean(description) || entry.verification === "needs-review";
+      const description = entry.description?.trim() || verificationNote(entry.verification);
+      const hasDetails = Boolean(description);
       const url = sourceUrl(entry.sourceUrl);
       const detailId = `timeline-detail-${index}`;
       const sourceId = `timeline-source-${index}`;
@@ -35,19 +35,16 @@ const renderTimeline = (category = "all") => {
                 aria-controls="${detailId}"
               >
                 <span>${escapeHtml(entry.title)}</span>
-                <span class="timeline-indicator control-indicator" aria-hidden="true">+</span>
               </button>
             ` : escapeHtml(entry.title)}</h3>
             ${hasDetails ? `
               <div id="${detailId}" class="timeline-detail" inert>
                 <div class="timeline-detail-inner">
-                  ${description ? `<p>${escapeHtml(description)}</p>` : ""}
-                  <p class="meta">${verificationBadge(entry.verification)}</p>
+                  <p>${escapeHtml(description)}</p>
                 </div>
               </div>
             ` : ""}
             <div class="record-source timeline-record-meta">
-              ${hasDetails ? "" : verificationBadge(entry.verification)}
               <div class="source-reference">
                 <span id="${sourceId}">${t("წყარო:")} ${escapeHtml(entry.source || t("წყარო დასაზუსტებელია"))}</span>
                 ${url
@@ -69,7 +66,6 @@ timelineRoot?.addEventListener("click", (event) => {
   const panel = document.getElementById(button.getAttribute("aria-controls"));
   const expanded = button.getAttribute("aria-expanded") === "true";
   button.setAttribute("aria-expanded", String(!expanded));
-  button.lastElementChild.textContent = expanded ? "+" : "−";
   panel.classList.toggle("is-open", !expanded);
   panel.inert = expanded;
 });

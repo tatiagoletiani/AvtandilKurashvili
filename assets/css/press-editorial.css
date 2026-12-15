@@ -33,21 +33,9 @@
   min-width: 0;
 }
 
-.page-press #press-status {
-  min-height: calc(var(--type-meta) * var(--leading-meta));
-  margin: 0 0 var(--space-sm);
-  font-variant-numeric: tabular-nums;
-}
-
 .page-press .press-record {
   grid-template-columns: clamp(2.5rem, 4.25vw, 3.75rem) minmax(0, 1fr) minmax(9.5rem, 0.24fr);
   gap: var(--space-sm) var(--layout-gap);
-  padding-block: clamp(24px, 2.8vw, 40px);
-}
-
-.page-press .press-number {
-  font-size: var(--type-record-index);
-  line-height: 1.15;
 }
 
 .page-press .press-record-meta {
@@ -64,13 +52,6 @@
   font-weight: 500;
 }
 
-.page-press .press-record h2 {
-  margin-block: 8px 12px;
-  font-size: var(--type-record-heading);
-  line-height: var(--leading-heading);
-  text-wrap: pretty;
-}
-
 .page-press .press-record-body > p.press-description {
   max-width: 60ch;
   color: var(--text-ink);
@@ -78,7 +59,6 @@
 
 .page-press .press-record .record-source {
   gap: 6px var(--space-sm);
-  margin-top: var(--space-md);
 }
 
 .page-press .press-record-body .notice {
@@ -89,13 +69,8 @@
   grid-column: 3;
 }
 
-.page-press .press-record-lead {
-  padding-block: clamp(24px, 3vw, 40px);
-}
-
 .page-press .press-record-lead h2 {
   max-width: 31ch;
-  font-size: clamp(1.5rem, 2.3vw, 2rem);
 }
 
 .page-press .press-list > .empty-state {

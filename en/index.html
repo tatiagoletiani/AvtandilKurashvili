@@ -10,8 +10,24 @@
   </style>
   <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    {
+      const root = document.documentElement;
+      root.classList.add("js-enabled");
+      try {
+        root.dataset.readingMode = localStorage.getItem("reading-mode") === "dark" ? "dark" : "light";
+      } catch {
+        root.dataset.readingMode = "light";
+      }
+    }
+  </script>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin-400-700.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-serif-georgian-latin.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin-400-600.woff2" media="(max-width: 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/noto-sans-georgian-latin.woff2" media="(width > 1024px)" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261215-v2.0.2-mobile-performance">
+  <link rel="stylesheet" href="../assets/css/home-editorial.css?v=20261215-v2.0.2-mobile-performance">
+  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261214-v2.0.2-final-list-system">
   <title>Avtandil Kurashvili — Biography, Books and Poetry</title>
   <meta name="description" content="Explore Avtandil Kurashvili’s life and books, find his published poetry, and browse archival sources on his work.">
   <meta property="og:type" content="website">
@@ -68,27 +84,11 @@
 }
   </script>
   <link rel="icon" href="../assets/images/favicon.svg?v=20261210-muted-burgundy">
-  <script>
-    {
-      const root = document.documentElement;
-      root.classList.add("js-enabled");
-      try {
-        root.dataset.readingMode = localStorage.getItem("reading-mode") === "dark" ? "dark" : "light";
-      } catch {
-        root.dataset.readingMode = "light";
-      }
-    }
-  </script>
   <script defer src="../assets/js/motion.js?v=20261203-performance"></script>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=20261212-v2.0.1">
-  <link rel="stylesheet" href="../assets/css/home-editorial.css?v=20261212-release">
-  <link rel="stylesheet" media="(max-width: 1024px)" href="../assets/css/mobile-editorial.css?v=20261205-unified-header">
-  <link rel="stylesheet" href="../assets/css/bilingual.css?v=20261210-cover-refinement">
-  <link rel="stylesheet" href="../assets/css/literary-editorial.css?v=20261210-quiet-edition">
   <link rel="expect" href="#site-shell-ready" blocking="render">
   <script defer src="../data/content.en.js?v=20261205-final-copy"></script>
   <script defer src="../assets/js/localization.js?v=20261211-editorial-notes"></script>
-  <script defer src="../assets/js/main.js?v=20261212-v2.0.1"></script>
+  <script defer src="../assets/js/main.js?v=20261215-v2.0.2-mobile-performance"></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -128,9 +128,14 @@
 
   <main id="main" tabindex="-1">
     <section class="mountain-hero" aria-labelledby="hero-title">
-      <img class="mountain-hero-image" src="../assets/images/hero-mountain-fog.jpg"
-           srcset="../assets/images/hero-mountain-fog-900.jpg 900w, ../assets/images/hero-mountain-fog.jpg 1536w"
-           sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+      <picture>
+        <source media="(max-width: 680px)" type="image/avif"
+                srcset="../assets/images/hero-mountain-fog-900.avif 900w, ../assets/images/hero-mountain-fog.avif 1536w"
+                sizes="100vw">
+        <img class="mountain-hero-image" src="../assets/images/hero-mountain-fog.jpg"
+             srcset="../assets/images/hero-mountain-fog-900.jpg 900w, ../assets/images/hero-mountain-fog.jpg 1536w"
+             sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high">
+      </picture>
       <div class="container mountain-hero-stage">
         <div class="mountain-hero-copy">
           <p class="eyebrow">A Georgian literary archive</p>
@@ -142,9 +147,6 @@
           </div>
         </div>
         <a class="mountain-hero-next" href="#books-heading">Selected works<span aria-hidden="true"></span></a>
-        <button class="hero-motion-toggle" type="button" aria-pressed="false" aria-label="Pause mountain, fog and mountain-line motion" title="Pause mountain, fog and mountain-line motion" data-resume-title="Resume mountain, fog and mountain-line motion" hidden>
-          <span class="motion-pause" aria-hidden="true"></span><span class="motion-play" aria-hidden="true"></span>
-        </button>
       </div>
     </section>
 
@@ -155,25 +157,24 @@
           <div class="section-rail"><p>Books</p></div>
           <h2 id="books-heading" tabindex="-1">Selected works</h2>
         </header>
-        <div class="book-catalogue curated-works">
-          <article class="editorial-record book-entry reveal" data-featured-book="tsdomilta-dgesastsauli">
-            <div class="featured-cover"></div>
-            <div class="book-entry-copy"><p class="meta">Novel · Volume III</p><h3><a href="books.html#book-tsdomilta-dgesastsauli">The Feast of the Errant</a></h3></div>
-          </article>
-          <article class="editorial-record book-entry reveal" data-featured-book="samotkhis-sigije">
-            <div class="featured-cover"></div>
-            <div class="book-entry-copy"><p class="meta">Novel · Volume IV</p><h3><a href="books.html#book-samotkhis-sigije">The Madness of Paradise</a></h3></div>
-          </article>
-          <article class="editorial-record book-entry reveal" data-featured-book="khuttomeuli">
-            <div class="featured-cover"></div>
-            <div class="book-entry-copy"><p class="meta">Collected works · I–V</p><h3><a href="books.html#collected-works">Five-Volume Collected Works</a></h3></div>
-          </article>
-        </div>
-        <div class="works-action">
-          <a class="button" href="books.html">Full catalogue</a>
-          <button class="control-button featured-motion-toggle" type="button" aria-pressed="false" aria-label="Pause floating covers" title="Pause floating covers" data-resume-title="Resume floating covers" hidden>
-            <span class="motion-pause" aria-hidden="true"></span><span class="motion-play" aria-hidden="true"></span>
-          </button>
+        <div class="works-layout">
+          <div class="book-catalogue curated-works">
+            <article class="editorial-record book-entry" data-featured-book="tsdomilta-dgesastsauli">
+              <div class="featured-cover"></div>
+              <div class="book-entry-copy"><h3><a href="books.html#book-tsdomilta-dgesastsauli">The Feast of the Errant</a></h3></div>
+            </article>
+            <article class="editorial-record book-entry" data-featured-book="samotkhis-sigije">
+              <div class="featured-cover"></div>
+              <div class="book-entry-copy"><h3><a href="books.html#book-samotkhis-sigije">The Madness of Paradise</a></h3></div>
+            </article>
+            <article class="editorial-record book-entry" data-featured-book="khuttomeuli">
+              <div class="featured-cover"></div>
+              <div class="book-entry-copy"><h3><a href="books.html#book-khuttomeuli">Five-Volume Collected Works</a></h3></div>
+            </article>
+          </div>
+          <div class="works-action">
+            <a class="button" href="books.html">View all</a>
+          </div>
         </div>
       </div>
     </section>
@@ -183,11 +184,6 @@
         <header>
           <div class="section-rail"><p>Timeline</p></div>
           <h2 id="timeline-preview-heading">Life in milestones</h2>
-          <a class="text-action" href="biography.html">Full timeline</a>
-          <details id="timeline-preview-verification" class="editorial-details" hidden>
-            <summary>About these dates</summary>
-            <p class="meta" data-label="Timeline records"></p>
-          </details>
         </header>
         <div id="home-timeline-preview" class="home-timeline-preview"></div>
       </div>
@@ -235,18 +231,17 @@
       <div class="footer-base">
         <div class="footer-meta">
           <p>Literary archive · © <span data-current-year></span></p>
-          <p><a href="books.html#editorial-notes">Editorial notes</a></p>
         </div>
         <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
-  <script defer src="../assets/js/content-security.js?v=20261211-editorial-details"></script>
+  <script defer src="../assets/js/content-security.js?v=20261214-v2.0.2-editorial-cleanup"></script>
   <script defer src="../data/content.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/book-cover.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/home.js?v=20261212-pause"></script>
+  <script defer src="../assets/js/book-cover.js?v=20261214-v2.0.2-book-dialog"></script>
+  <script defer src="../assets/js/home.js?v=20261214-v2.0.2-editorial-cleanup"></script>
   <script defer src="../assets/js/language-navigation.js?v=20261206-literary-v11"></script>
-  <script defer src="../assets/js/editorial-motion.js?v=20261212-pause"></script>
+  <script defer src="../assets/js/editorial-motion.js?v=20261214-v2.0.2-ridges"></script>
 </body>
 </html>

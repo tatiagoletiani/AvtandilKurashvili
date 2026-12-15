@@ -9,6 +9,10 @@
   padding-block: var(--collection-start) var(--section-space);
 }
 
+.page-media .media-gallery {
+  row-gap: var(--list-row-gap);
+}
+
 .page-media .media-tools {
   align-items: start;
   row-gap: var(--space-md);
@@ -25,12 +29,6 @@
   padding-inline: 12px;
 }
 
-.page-media #media-status {
-  min-height: calc(var(--type-meta) * var(--leading-meta));
-  margin: var(--space-sm) 0 0;
-  font-variant-numeric: tabular-nums;
-}
-
 .page-media .media-gallery > :is(.media-card, .media-record, .empty-state) {
   grid-column: 1 / -1;
 }
@@ -40,7 +38,6 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
   gap: var(--space-lg) var(--layout-gap);
-  padding-block: clamp(24px, 3.4vw, 48px);
 }
 
 .page-media .media-open {
@@ -60,22 +57,6 @@
   object-fit: contain;
 }
 
-.page-media .media-zoom-mark {
-  position: absolute;
-  inset-inline-end: var(--space-sm);
-  inset-block-end: var(--space-sm);
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--detail-radius);
-  background: var(--surface-content);
-  color: var(--heading-ink);
-  font-size: 1.25rem;
-  line-height: 1;
-  pointer-events: none;
-}
-
 .page-media .media-card > figcaption {
   grid-column: 7 / -1;
   max-width: var(--cover-measure);
@@ -85,12 +66,6 @@
   color: var(--muted);
 }
 
-.page-media .media-card h2 {
-  margin-block: 8px 12px;
-  font-size: var(--type-feature);
-  text-wrap: pretty;
-}
-
 .page-media :is(.media-card, .media-record) .record-description {
   max-width: 62ch;
   color: var(--text-ink);
@@ -98,7 +73,6 @@
 
 .page-media :is(.media-card, .media-record) .record-source {
   gap: 6px var(--space-sm);
-  margin-top: var(--space-md);
   overflow-wrap: anywhere;
 }
 
@@ -116,25 +90,9 @@
   grid-column: 1;
 }
 
-.page-media .media-gallery:has(> .media-card ~ .media-card) .media-card h2 {
-  font-size: var(--type-section);
-}
-
 .page-media .media-record {
   grid-template-columns: clamp(2.5rem, 4.25vw, 3.75rem) minmax(0, 1fr) minmax(8.5rem, 0.22fr);
   gap: var(--space-sm) var(--layout-gap);
-  padding-block: clamp(24px, 3vw, 40px);
-}
-
-.page-media .media-record > .editorial-index {
-  font-size: var(--type-record-index);
-  line-height: 1.15;
-}
-
-.page-media .media-record h2 {
-  margin-block: 8px 12px;
-  font-size: var(--type-record-heading);
-  text-wrap: pretty;
 }
 
 .page-media .media-record > .record-action {
@@ -230,10 +188,6 @@
 
   .page-media .media-open {
     width: min(100%, 480px);
-  }
-
-  .page-media .media-card h2 {
-    font-size: var(--type-section);
   }
 
   .page-media .media-gallery:has(> .media-card ~ .media-card) > .media-card {

@@ -35,9 +35,7 @@
 }
 
 .page-awards .award-record {
-  padding: clamp(20px, 2.5vw, 36px) 0;
-  border-inline: 0;
-  border-bottom: 1px solid var(--line);
+  padding-inline: 0;
 }
 
 .page-awards .award-kicker {
@@ -61,19 +59,9 @@
   color: var(--editorial-accent);
 }
 
-.page-awards .award-record:has(.verification-verified) .award-date {
+.page-awards .award-record[data-verification="verified"] .award-date {
   color: var(--heading-ink);
   font-weight: 600;
-}
-
-.page-awards .award-record h2 {
-  max-width: 20ch;
-  margin-block: 12px var(--space-md);
-  color: var(--heading-ink);
-  font-size: var(--type-feature);
-  font-weight: 600;
-  line-height: 1.14;
-  text-wrap: pretty;
 }
 
 .page-awards .award-record > p:not(.meta) {
@@ -91,7 +79,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  margin-top: var(--space-md);
 }
 
 .page-awards .award-source > span:last-child {

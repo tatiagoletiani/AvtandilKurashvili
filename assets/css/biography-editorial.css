@@ -32,7 +32,7 @@
 
 .page-biography .editorial-reading > p:first-of-type {
   font-family: var(--serif);
-  font-size: var(--type-lead);
+  font-size: var(--type-body);
 }
 
 .page-biography .editorial-reading .source-reference {
@@ -65,13 +65,12 @@
   transform-origin: center bottom;
 }
 
-.page-biography .biography-caption {
-  margin-block-start: var(--space-sm);
-  padding-block-start: var(--space-sm);
-  border-block-start: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--type-caption);
-  line-height: var(--leading-caption);
+@media (width > 700px) {
+  .page-biography .biography-portrait {
+    /* Keep the image aligned after the caption leaves the centered grid. */
+    position: relative;
+    inset-block-start: -1.0625rem;
+  }
 }
 
 .page-biography .timeline-section {
@@ -96,27 +95,13 @@
   margin: 0;
 }
 
-.page-biography .interactive-timeline {
-  border-top: 1px solid var(--line);
-}
-
-.page-biography .interactive-timeline::before,
-.page-biography .interactive-timeline-item > div::before {
-  content: none;
-}
-
 .page-biography .interactive-timeline-item {
-  grid-template-columns: minmax(7rem, 0.22fr) minmax(0, 1fr);
+  grid-template-columns: clamp(5.5rem, 12vw, 8rem) minmax(0, 1fr);
   gap: var(--space-sm) var(--layout-gap);
-  padding-block: clamp(24px, 3vw, 40px);
-  border-bottom: 1px solid var(--line);
 }
 
-.page-biography .interactive-timeline-item time {
+.page-biography .interactive-timeline-item > :is(time, .timeline-date-unknown) {
   color: var(--editorial-accent);
-  font-size: clamp(2.375rem, 3.8vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.04;
 }
 
 .page-biography .interactive-timeline-item .timeline-date-unknown {
@@ -124,23 +109,13 @@
   max-width: 12ch;
 }
 
-.page-biography .interactive-timeline-item > div {
-  padding: 0;
-  border: 0;
-}
-
 .page-biography .interactive-timeline-item h3 {
-  margin-block: 4px var(--space-sm);
-  font-size: var(--type-subsection);
+  margin-block-end: 4px;
   text-wrap: wrap;
 }
 
-.page-biography .timeline-toggle {
-  gap: var(--space-md);
-}
-
-.page-biography .timeline-toggle > span:first-child {
-  max-width: 54ch;
+.page-biography .timeline-toggle:is(:hover, :focus-visible) {
+  color: var(--editorial-accent);
 }
 
 .page-biography .timeline-detail-inner > p {
@@ -166,17 +141,6 @@
 @media (min-width: 1025px) {
   .page-biography .biography-overview-band {
     padding-block: clamp(32px, 4.2vw, 60px);
-  }
-
-  .page-biography .interactive-timeline-item {
-    padding-block: clamp(22px, 2.2vw, 32px);
-  }
-
-  .page-biography .timeline-indicator {
-    flex-basis: 36px;
-    min-height: 36px;
-    border-color: var(--field-boundary);
-    color: var(--editorial-accent);
   }
 }
 
